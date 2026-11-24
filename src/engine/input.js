@@ -63,6 +63,9 @@ export function createInput(canvas, handlers = {}) {
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('pointerleave', () => { if (activeId === null) pointer.inside = false; });
 
+  // Mouse wheel (desktop only; used to scroll the dev style sheet).
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); handlers.onWheel?.(e.deltaY); }, { passive: false });
+
   // Belt and braces against iOS gestures: no pinch, no long-press menu, no double-tap zoom.
   const block = (e) => e.preventDefault();
   for (const type of ['contextmenu', 'gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'selectstart', 'dragstart']) {

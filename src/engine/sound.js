@@ -1,0 +1,271 @@
+// Sound engine. Every sound is SYNTHESIZED with Web Audio from a small "recipe" function.
+// If a file assets/sounds/<name>.mp3 (or .wav) exists, it is used instead, so real recordings
+// can replace any synth sound later without code changes.
+//
+// Usage:  sound.play('success_jingle')            one-shots
+//         const h = sound.loop('interstitial_beat', { tempo: 1.2 }); h.set({ tempo: 1.5 }); h.stop();
+
+import { loadValue, saveValue } from './storage.js';
+
+let ctx = null;
+let master = null;          // master volume (user setting)
+let bus = null;             // gentle compressor so loud sounds never clip or sound harsh
+let noiseBuf = null;
+const overrides = new Map();   // name -> decoded AudioBuffer (if a file exists)
+
+const state = {
+  volume: loadValue('volume', 0.8),
+  muted: loadValue('muted', false),
+};
+
+function ensureContext() {
+  if (ctx) return ctx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  ctx = new AC();
+  bus = ctx.createDynamicsCompressor();
+  bus.threshold.value = -14; bus.ratio.value = 6; bus.attack.value = 0.003; bus.release.value = 0.15;
+  master = ctx.createGain();
+  master.gain.value = state.muted ? 0 : state.volume;
+  master.connect(bus).connect(ctx.destination);
+  // One second of white noise, reused by every noise-based recipe.
+  noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return ctx;
+}
+
+// ---------- Building blocks for recipes ----------
+// t = start offset in seconds from "now". vol is 0..1 before the master volume.
+
+function tone(out, { type = 'square', f = 440, f2 = null, t = 0, dur = 0.15, vol = 0.3, a = 0.004, vib = 0, lp = 0 }) {
+  const t0 = ctx.currentTime + t;
+  const osc = ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f, t0);
+  if (f2 !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(1, f2), t0 + dur);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + a);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  let node = osc;
+  if (lp) { const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = lp; osc.connect(flt); node = flt; }
+  node.connect(gain).connect(out);
+  if (vib) {   // wobbling pitch, used for the sad trombone
+    const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+    lfo.frequency.value = 6; lg.gain.value = vib;
+    lfo.connect(lg).connect(osc.frequency); lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+  }
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+}
+
+function noise(out, { t = 0, dur = 0.2, vol = 0.3, a = 0.003, ftype = 'bandpass', f = 2000, f2 = null, q = 1 }) {
+  const t0 = ctx.currentTime + t;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuf; src.loop = true;
+  const flt = ctx.createBiquadFilter();
+  flt.type = ftype; flt.Q.value = q;
+  flt.frequency.setValueAtTime(f, t0);
+  if (f2 !== null) flt.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t0 + dur);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + a);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(flt).connect(gain).connect(out);
+  src.start(t0, Math.random() * 0.5); src.stop(t0 + dur + 0.05);
+}
+
+const note = (semitonesFromA4) => 440 * Math.pow(2, semitonesFromA4 / 12);
+// Handy note numbers: C5 = 3, E5 = 7, G5 = 10, C6 = 15 (semitones from A4)
+const C5 = 3, D5 = 5, E5 = 7, G5 = 10, A5 = 12, C6 = 15, E6 = 19, G4 = -2, C4 = -9, E4 = -5;
+
+// ---------- One-shot recipes ----------
+// Each is (out, o) => void, where o = { pitch, vol } multipliers.
+const RECIPES = {
+  ui_tap: (out, o) => {
+    tone(out, { type: 'square', f: 620 * o.pitch, f2: 900 * o.pitch, dur: 0.07, vol: 0.18 });
+  },
+  ui_start: (out) => {
+    [C5, E5, G5].forEach((n, i) => tone(out, { type: 'square', f: note(n), t: i * 0.07, dur: 0.12, vol: 0.2 }));
+  },
+  badge_beep_ok: (out) => {
+    tone(out, { type: 'square', f: 1760, dur: 0.09, vol: 0.22 });
+    tone(out, { type: 'square', f: 2349, t: 0.13, dur: 0.16, vol: 0.22 });
+  },
+  badge_beep_error: (out) => {
+    tone(out, { type: 'square', f: 180, dur: 0.14, vol: 0.25 });
+    tone(out, { type: 'square', f: 150, t: 0.2, dur: 0.24, vol: 0.25 });
+  },
+  instruction_sting: (out) => {
+    // A slam: noise crack + dropping thud + a bright stab chord on top.
+    noise(out, { dur: 0.12, vol: 0.5, ftype: 'highpass', f: 1500 });
+    tone(out, { type: 'sine', f: 260, f2: 55, dur: 0.28, vol: 0.7 });
+    [C5, E5, G5].forEach((n) => tone(out, { type: 'sawtooth', f: note(n), dur: 0.22, vol: 0.1, lp: 3000 }));
+  },
+  timer_tick: (out, o) => {
+    tone(out, { type: 'sine', f: 1100 * o.pitch, f2: 700 * o.pitch, dur: 0.05, vol: 0.35 });
+    noise(out, { dur: 0.02, vol: 0.12, ftype: 'highpass', f: 3000 });
+  },
+  success_jingle: (out, o) => {
+    // The most important sound in the game: bright, rising, a little sparkly. Loudest of all.
+    const seq = [C5, E5, G5, C6];
+    seq.forEach((n, i) => {
+      tone(out, { type: 'square', f: note(n) * o.pitch, t: i * 0.075, dur: 0.18, vol: 0.2 });
+      tone(out, { type: 'triangle', f: note(n - 12) * o.pitch, t: i * 0.075, dur: 0.2, vol: 0.3 });
+    });
+    [C6, E6, G5 + 12].forEach((n) => tone(out, { type: 'sine', f: note(n) * o.pitch, t: 0.3, dur: 0.45, vol: 0.2 }));
+    tone(out, { type: 'sine', f: note(E6 + 5), f2: note(E6 + 12), t: 0.3, dur: 0.4, vol: 0.12 });
+    noise(out, { t: 0.3, dur: 0.35, vol: 0.08, ftype: 'highpass', f: 6000 });
+  },
+  fail_buzz: (out) => {
+    tone(out, { type: 'sawtooth', f: 160, f2: 95, dur: 0.4, vol: 0.28, lp: 900, vib: 8 });
+    tone(out, { type: 'square', f: 80, f2: 60, dur: 0.4, vol: 0.2, lp: 400 });
+  },
+  coffee_lost: (out) => {
+    [E5, C5, G4].forEach((n, i) => tone(out, { type: 'triangle', f: note(n), t: i * 0.08, dur: 0.14, vol: 0.28 }));
+    noise(out, { t: 0.2, dur: 0.3, vol: 0.18, ftype: 'bandpass', f: 1800, f2: 400, q: 2 });   // liquid glug
+  },
+  speed_up: (out) => {
+    tone(out, { type: 'square', f: 400, f2: 1400, dur: 0.28, vol: 0.18 });
+    tone(out, { type: 'square', f: 600, f2: 2000, t: 0.12, dur: 0.22, vol: 0.12 });
+  },
+  lunch_bell: (out) => {
+    // A bell = a few inharmonic sine partials with long decay. Struck twice.
+    [0, 0.45].forEach((t) => [1, 2.76, 5.4, 8.9].forEach((m, i) =>
+      tone(out, { type: 'sine', f: 880 * m, t, dur: 1.1 / (1 + i * 0.6), vol: 0.22 / (1 + i * 0.7) })));
+  },
+  day_complete: (out) => {
+    const mel = [[C5, 0], [E5, 0.12], [G5, 0.24], [C6, 0.36], [G5, 0.55], [C6, 0.67], [E6, 0.8]];
+    mel.forEach(([n, t]) => {
+      tone(out, { type: 'square', f: note(n), t, dur: 0.22, vol: 0.2 });
+      tone(out, { type: 'triangle', f: note(n - 12), t, dur: 0.24, vol: 0.3 });
+    });
+    [C5, E5, G5, C6].forEach((n) => tone(out, { type: 'sawtooth', f: note(n), t: 1.0, dur: 0.9, vol: 0.1, lp: 2500 }));
+  },
+  burnout: (out) => {
+    // Sad trombone: four sliding, wobbling notes going down, the last one droops.
+    [[-3, 0, 0.4], [-4, 0.45, 0.4], [-5, 0.9, 0.4]].forEach(([n, t, d]) =>
+      tone(out, { type: 'sawtooth', f: note(n), t, dur: d, vol: 0.3, lp: 700, vib: 4 }));
+    tone(out, { type: 'sawtooth', f: note(-6), f2: note(-14), t: 1.35, dur: 0.9, vol: 0.3, lp: 600, vib: 10 });
+  },
+  weekend: (out) => {
+    [C5, E5, G5, C6, E6, C6, G5, C6, E6, G5 + 12].forEach((n, i) => tone(out, { type: 'square', f: note(n), t: i * 0.09, dur: 0.14, vol: 0.18 }));
+    tone(out, { type: 'sine', f: 800, f2: 2400, t: 0.95, dur: 0.5, vol: 0.2 });          // party whistle
+    noise(out, { t: 1.4, dur: 0.6, vol: 0.12, ftype: 'highpass', f: 5000 });                // confetti
+  },
+  fx_sparkle: (out, o) => {
+    for (let i = 0; i < 4; i++) {
+      tone(out, { type: 'sine', f: (2200 + Math.random() * 2200) * o.pitch, t: i * 0.045 + Math.random() * 0.02, dur: 0.12, vol: 0.12 });
+    }
+  },
+  stamp_thunk: (out) => {
+    tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
+    noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
+  },
+};
+
+// ---------- Looping recipes ----------
+// Each factory returns { set(params), stop() }. Loops are scheduled a little ahead of time so they never glitch.
+const LOOPS = {
+  // Simple 4-on-the-floor beat with a bouncy bass. tempo 1.0 = 100 BPM; follows game speed.
+  interstitial_beat: (out, params) => {
+    let tempo = params.tempo ?? 1;
+    let step = 0;
+    let next = ctx.currentTime + 0.05;
+    const bass = [-21, -21, -14, -21, -18, -18, -14, -16];
+    const timer = setInterval(() => {
+      const stepLen = 60 / (100 * tempo) / 2;          // eighth notes
+      while (next < ctx.currentTime + 0.2) {
+        const t = next - ctx.currentTime;
+        if (step % 2 === 0) tone(out, { type: 'sine', f: 150, f2: 45, t, dur: 0.16, vol: 0.5 });          // kick
+        else noise(out, { t, dur: 0.05, vol: 0.12, ftype: 'highpass', f: 6000 });                         // hat
+        if (step % 4 === 2) noise(out, { t, dur: 0.1, vol: 0.2, ftype: 'bandpass', f: 1800, q: 0.8 });    // snare
+        tone(out, { type: 'triangle', f: note(bass[step % 8]), t, dur: stepLen * 0.9, vol: 0.22 });
+        next += stepLen; step++;
+      }
+    }, 25);
+    return {
+      set(p) { if (p.tempo !== undefined) tempo = p.tempo; },
+      stop() { clearInterval(timer); },
+    };
+  },
+};
+
+// ---------- Public API ----------
+export const sound = {
+  /** Call on the first pointerdown. iOS only lets audio start after a user gesture. */
+  unlock() {
+    const c = ensureContext();
+    if (c && c.state !== 'running') c.resume();
+  },
+
+  get volume() { return state.volume; },
+  get muted() { return state.muted; },
+  setVolume(v) {
+    state.volume = Math.min(1, Math.max(0, v)); saveValue('volume', state.volume);
+    if (master) master.gain.value = state.muted ? 0 : state.volume;
+  },
+  setMuted(m) {
+    state.muted = !!m; saveValue('muted', state.muted);
+    if (master) master.gain.value = state.muted ? 0 : state.volume;
+  },
+  toggleMute() { this.setMuted(!state.muted); return state.muted; },
+
+  names() { return Object.keys(RECIPES); },
+  loopNames() { return Object.keys(LOOPS); },
+  hasOverride(name) { return overrides.has(name); },
+
+  /** Look for assets/sounds/<name>.mp3 or .wav for each name. Missing files are simply ignored. */
+  async preload(names) {
+    const c = ensureContext();
+    if (!c) return;
+    await Promise.all(names.map(async (name) => {
+      for (const ext of ['mp3', 'wav']) {
+        try {
+          const res = await fetch(`./assets/sounds/${name}.${ext}`);
+          // A dev server may answer unknown URLs with an HTML page, so check it really is audio.
+          if (!res.ok || (res.headers.get('content-type') || '').includes('text/html')) continue;
+          overrides.set(name, await c.decodeAudioData(await res.arrayBuffer()));
+          return;
+        } catch (_) { /* try next */ }
+      }
+    }));
+  },
+
+  /** Play a one-shot sound by name. opts: pitch (multiplier), vol (multiplier). */
+  play(name, opts = {}) {
+    const c = ensureContext();
+    if (!c || state.muted) return;
+    if (c.state !== 'running') c.resume();
+    const o = { pitch: 1, vol: 1, ...opts };
+    const out = c.createGain();
+    out.gain.value = o.vol;
+    out.connect(master);
+    if (overrides.has(name)) {
+      const src = c.createBufferSource();
+      src.buffer = overrides.get(name);
+      src.playbackRate.value = o.pitch;
+      src.connect(out); src.start();
+      return;
+    }
+    const recipe = RECIPES[name];
+    if (!recipe) { console.warn('[sound] unknown sound', name); return; }
+    recipe(out, o);
+  },
+
+  /** Start a looping sound. Returns { set(params), stop() }. */
+  loop(name, params = {}) {
+    const c = ensureContext();
+    const noop = { set() {}, stop() {} };
+    if (!c || !LOOPS[name]) return noop;
+    if (c.state !== 'running') c.resume();
+    const out = c.createGain();
+    out.gain.value = 1;
+    out.connect(master);
+    const handle = LOOPS[name](out, params);
+    return {
+      set: (p) => handle.set(p),
+      stop: () => { handle.stop(); out.gain.setTargetAtTime(0, c.currentTime, 0.03); },
+    };
+  },
+};

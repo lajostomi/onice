@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="260" viewBox="0 0 700 260">
+<path d="M24 22 L172 14 L180 62 L34 70 Z" fill="#FFC93C" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="102" y="58" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="40" text-anchor="middle" fill="#1A1A1A" transform="rotate(-3 100 40)">THE</text>
+<path d="M60 200 Q40 236 120 232 L600 238 Q672 232 656 196 L640 160 L60 166 Z" fill="#7B5CFF"/>
+<path d="M60 200 Q40 236 120 232 L600 238 Q672 232 656 196 L640 160 L60 166 Z" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="350" y="162" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="110" textLength="600" lengthAdjust="spacingAndGlyphs" text-anchor="middle"
+  fill="#FF4B3E" stroke="#1A1A1A" stroke-width="16" paint-order="stroke" stroke-linejoin="round" transform="rotate(-2 350 130)">SATISFYING</text>
+<text x="350" y="222" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="54" textLength="500" lengthAdjust="spacingAndGlyphs" text-anchor="middle"
+  fill="#FFFDF6" stroke="#1A1A1A" stroke-width="10" paint-order="stroke" stroke-linejoin="round" transform="rotate(1.5 350 200)">OFFICE GAME</text>
+<path d="M656.0 10.0L663.8 32.2L686.0 40.0L663.8 47.8L656.0 70.0L648.2 47.8L626.0 40.0L648.2 32.2Z" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690.0 80.0L694.2 91.8L706.0 96.0L694.2 100.2L690.0 112.0L685.8 100.2L674.0 96.0L685.8 91.8Z" fill="#FFC93C" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+<path d="M110 40 L150 6 M290 40 L250 6" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="40" width="352" height="150" rx="22" fill="#FFC93C" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="54" width="324" height="122" rx="14" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="200" y="110" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="54" textLength="290" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#1A1A1A">LUNCH</text>
+<text x="200" y="160" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="54" textLength="290" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#FF4B3E" stroke="#1A1A1A" stroke-width="3" paint-order="stroke">BREAK</text>
+</svg>

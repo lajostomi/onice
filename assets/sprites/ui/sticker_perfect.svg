@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+<path d="M80.0 6.0L92.9 23.5L112.1 13.3L116.2 34.7L137.9 33.9L132.3 54.8L152.1 63.5L138.0 80.0L152.1 96.5L132.3 105.2L137.9 126.1L116.2 125.3L112.1 146.7L92.9 136.5L80.0 154.0L67.1 136.5L47.9 146.7L43.8 125.3L22.1 126.1L27.7 105.2L7.9 96.5L22.0 80.0L7.9 63.5L27.7 54.8L22.1 33.9L43.8 34.7L47.9 13.3L67.1 23.5Z" fill="#FFC93C" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="80" r="46" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-10 80 80)">
+<text x="80" y="86" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="30" textLength="76" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#FF4B3E">PERFECT</text>
+<path d="M80.0 45.0L82.6 52.4L90.5 52.6L84.3 57.4L86.5 64.9L80.0 60.5L73.5 64.9L75.7 57.4L69.5 52.6L77.4 52.4Z" fill="#FFC93C" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 100 H110" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

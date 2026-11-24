@@ -49,6 +49,17 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `fx_star` | 48 × 48 | centre | Win particle | 🤖 |
 | `fx_puff` | 96 × 96 | centre | Dust/smoke puff | 🤖 |
 
+**Drawing notes for the shared sprites** (these are what the code assumes):
+- `button_start`, `day_banner`: draw them **blank**, the label is written by the game in the display font.
+- `title_logo`, `lunch_sign`, `stamp_done`, `sticker_perfect`: the words are part of the drawing (my placeholders use a system font; yours can be lettered by hand).
+- `badge_reader`: the dark square recess at the top is where the light sprites go. Light centre = reader centre + (0, −70).
+- `badge_reader_light_*`: both lights must be the same size so one can replace the other.
+- `clock_hand_*`: draw pointing **straight up** with the flat bottom on the pivot. The little centre cap is drawn by the game on top.
+- `timer_bar_frame`: the middle must be **transparent** (the game draws the fill underneath). The opening is inset ~9 px from the outer edge.
+- `office_bg`: keep the centre/top clear. The clock, worker and message are drawn on top.
+- Worker poses are all the same canvas (240 × 320) with feet on the bottom edge, so they swap without jumping.
+- `fx_puff` is tinted white; make it a soft cloud shape.
+
 ### App icons — `assets/icons/`
 | File | Size (px) | Notes | Status |
 |---|---|---|---|
@@ -117,7 +128,9 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 ## Fonts — `assets/fonts/`
 | File | Use | Licence |
 |---|---|---|
-| *(chosen by Claude in step 2)* | Instructions, messages, titles | Must be free (OFL or similar), credited in CREDITS.md |
+| `LilitaOne-Regular.ttf` | Instructions, messages, titles (display font) | SIL OFL 1.1 — credited in CREDITS.md, licence in `assets/fonts/OFL.txt` |
+
+Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to draw or bundle.
 
 ---
 

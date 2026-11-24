@@ -1,0 +1,36 @@
+// The single source of truth for sprite sizes and anchors (mirrors ASSETS.md).
+// w/h are LOGICAL pixels (on the 1024×768 screen). Hand-drawn PNGs are drawn at 2× this size.
+// anchor: 'center' | 'top-left' | 'bottom-center'
+//
+// Games append their own sprites here as they are built (e.g. 'wipe-monitor/monitor').
+
+const C = 'center', TL = 'top-left', BC = 'bottom-center';
+
+export const SPRITE_SPECS = {
+  'ui/title_logo':             { w: 700,  h: 260, anchor: C },
+  'ui/button_start':           { w: 320,  h: 100, anchor: C },
+  'ui/badge_reader':           { w: 200,  h: 260, anchor: C },
+  'ui/badge_reader_light_red': { w: 40,   h: 40,  anchor: C },
+  'ui/badge_reader_light_green': { w: 40, h: 40,  anchor: C },
+  'ui/badge_card':             { w: 220,  h: 140, anchor: C },
+  'ui/rotate_device':          { w: 300,  h: 300, anchor: C },
+  'ui/office_bg':              { w: 1024, h: 768, anchor: TL },
+  'ui/worker_idle':            { w: 240,  h: 320, anchor: BC },
+  'ui/worker_happy':           { w: 240,  h: 320, anchor: BC },
+  'ui/worker_sad':             { w: 240,  h: 320, anchor: BC },
+  'ui/worker_burnt':           { w: 240,  h: 320, anchor: BC },
+  'ui/worker_weekend':         { w: 240,  h: 320, anchor: BC },
+  'ui/coffee_full':            { w: 64,   h: 64,  anchor: C },
+  'ui/coffee_empty':           { w: 64,   h: 64,  anchor: C },
+  'ui/clock_face':             { w: 160,  h: 160, anchor: C },
+  'ui/clock_hand_hour':        { w: 16,   h: 60,  anchor: BC },
+  'ui/clock_hand_minute':      { w: 12,   h: 76,  anchor: BC },
+  'ui/timer_bar_frame':        { w: 900,  h: 40,  anchor: C },
+  'ui/day_banner':             { w: 600,  h: 140, anchor: C },
+  'ui/lunch_sign':             { w: 400,  h: 200, anchor: C },
+  'ui/stamp_done':             { w: 260,  h: 140, anchor: C },
+  'ui/sticker_perfect':        { w: 160,  h: 160, anchor: C },
+  'ui/fx_sparkle':             { w: 64,   h: 64,  anchor: C },
+  'ui/fx_star':                { w: 48,   h: 48,  anchor: C },
+  'ui/fx_puff':                { w: 96,   h: 96,  anchor: C },
+};

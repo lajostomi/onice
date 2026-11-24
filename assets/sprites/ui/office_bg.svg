@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+<rect width="1024" height="768" fill="#E8DCC4"/>
+<rect x="0" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="64" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="128" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="192" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="256" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="320" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="384" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="448" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="512" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="576" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="640" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="704" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="768" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="832" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="896" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="960" y="0" width="32" height="470" fill="#E2D5B8"/><rect x="1024" y="0" width="32" height="470" fill="#E2D5B8"/>
+<rect x="0" y="470" width="1024" height="150" fill="#CDBB96"/>
+<path d="M0 470 H1024" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- window -->
+<rect x="630" y="60" width="320" height="290" rx="10" fill="#8FD0FF" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M670 240 q10 -34 44 -26 q16 -28 46 -6 q30 -6 30 26 Z" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M650 96 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/><path d="M650 134 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/><path d="M650 172 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/><path d="M650 210 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/><path d="M650 248 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/><path d="M650 286 H930" stroke="#1A1A1A" stroke-width="3" opacity="0.35"/>
+<path d="M790 60 V350 M630 205 H950" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="108" r="26" fill="#FFC93C" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- poster: motivational chart -->
+<rect x="70" y="80" width="190" height="230" rx="6" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 270 L140 220 L172 244 L230 140" fill="none" stroke="#FF4B3E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 140 l-4 22 m4 -22 l-22 4" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 112 H230 M100 132 H190" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- desk -->
+<rect x="0" y="600" width="1024" height="168" fill="#C68B59" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="0" y="600" width="1024" height="34" fill="#DBA474" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240 650 V768 M780 650 V768" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="320" y="676" width="150" height="32" rx="8" fill="#A8703F" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="395" cy="692" r="7" fill="#1A1A1A"/>
+<rect x="560" y="676" width="150" height="32" rx="8" fill="#A8703F" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="635" cy="692" r="7" fill="#1A1A1A"/>
+<!-- desk items: plant, monitor, mug -->
+<g stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M88 600 L96 540 H160 L168 600 Z" fill="#FF4B3E"/>
+  <path d="M128 540 Q96 480 78 470 Q92 520 128 540 Z M128 540 Q130 460 150 440 Q156 500 128 540 Z M128 540 Q168 490 196 494 Q170 530 128 540 Z" fill="#3DDC97"/>
+  <rect x="790" y="470" width="190" height="120" rx="10" fill="#FFFDF6"/>
+  <rect x="802" y="482" width="166" height="92" rx="4" fill="#4A5A6A"/>
+  <path d="M885 590 V610 M850 612 H920" />
+  <path d="M474 600 L478 566 H530 L534 600 Z" fill="#FFFDF6"/>
+  <path d="M534 576 q24 4 8 22 l-8 0" fill="none"/>
+</g>
+</svg>

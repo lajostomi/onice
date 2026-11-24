@@ -18,6 +18,15 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:8000/?dev>
 
+## Dev pages
+
+- `/?dev=style` — **style sheet**: every shared sprite (tap one to enlarge and see its anchor), a button for every
+  shared sound, and demos of shake, particles, squash & stretch and the display font. Drag or use the mouse wheel to scroll.
+
+**About the 404s in the browser console:** the game looks for an optional hand-drawn `name.png` before each
+`name.svg`, and for optional `assets/sounds/<name>.mp3/.wav` override files. Every one that doesn't exist shows as a
+harmless 404. They disappear as you add your own files.
+
 ## Open it on the iPad over Wi-Fi
 
 1. Put the computer and the iPad on the **same Wi-Fi network**.
@@ -36,8 +45,9 @@ Everything else works; the badge-in has a manual fallback. Once it's on GitHub P
 ```
 index.html  style.css  manifest.webmanifest
 src/main.js            boot, canvas scaling, screen manager
-src/engine/            input.js (pointer events → logical coords), loop.js, …
-src/screens/           title, runner, interstitial, … (test-screen.js is a temporary step-1 screen)
+src/engine/            input, loop, sprites (png→svg loader), sound (Web Audio synth), fx (juice), text, storage
+src/data/              sprite-specs.js (sizes + anchors, mirrors ASSETS.md)
+src/screens/           title (placeholder), style-sheet (dev), runner, interstitial, …
 src/games/             one file per microgame
 assets/                sprites, sounds, fonts, icons
 ```
