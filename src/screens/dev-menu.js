@@ -1,0 +1,57 @@
+// Dev panel (only with ?dev). A small collapsible HTML panel over the canvas.
+// It's a developer tool, so it is allowed to use the DOM; microgames never do.
+
+import { dev } from '../engine/dev.js';
+import { nav } from '../engine/nav.js';
+import { ALL_GAMES } from '../games/registry.js';
+import { startDay, startSingle } from './runner.js';
+import { createTitle } from './title.js';
+
+export function createDevMenu() {
+  const el = document.createElement('details');
+  el.id = 'devmenu';
+  el.innerHTML = `
+    <summary>DEV</summary>
+    <div class="row"><select id="dv-game">${ALL_GAMES.map((g) => `<option value="${g.id}">${g.day} · ${g.title}</option>`).join('')}</select>
+      <button id="dv-play">Play</button></div>
+    <label><input type="checkbox" id="dv-loop" checked> loop this game</label>
+    <div class="row"><span>speed</span><input type="range" id="dv-speed" min="0.5" max="3" step="0.05" value="1">
+      <b id="dv-speed-v">auto</b><button id="dv-auto">auto</button></div>
+    <label><input type="checkbox" id="dv-coffee"> infinite coffee</label>
+    <div class="row"><select id="dv-day">${[1, 2, 3, 4, 5].map((d) => `<option value="${d}">Day ${d}</option>`).join('')}</select>
+      <button id="dv-start">Start day</button></div>
+    <label><input type="checkbox" id="dv-fps"> show FPS</label>
+    <label><input type="checkbox" id="dv-trail"> pointer trail</label>
+    <label><input type="checkbox" id="dv-badge"> skip badge-in</label>
+    <button id="dv-title">Title screen</button>
+    <small>Keys: N next · W win · F fail</small>`;
+  const style = document.createElement('style');
+  style.textContent = `
+    #devmenu{position:fixed;top:6px;left:6px;z-index:20;background:rgba(26,26,26,.88);color:#fff;font:13px/1.4 system-ui,sans-serif;
+      padding:4px 8px;border-radius:8px;max-width:260px;touch-action:auto;user-select:none}
+    #devmenu summary{cursor:pointer;font-weight:700;letter-spacing:.1em}
+    #devmenu .row{display:flex;gap:6px;align-items:center;margin:4px 0}
+    #devmenu label{display:block;margin:3px 0}
+    #devmenu select,#devmenu button{font:inherit}
+    #devmenu input[type=range]{width:90px}
+    #devmenu small{opacity:.7;display:block;margin-top:4px}`;
+  document.head.appendChild(style);
+  document.body.appendChild(el);
+
+  const $ = (id) => el.querySelector('#' + id);
+  const blur = () => document.activeElement?.blur?.();    // so N/W/F keys keep reaching the game
+
+  $('dv-play').onclick = () => { startSingle($('dv-game').value); blur(); };
+  $('dv-loop').onchange = (e) => { dev.loopSingle = e.target.checked; blur(); };
+  $('dv-speed').oninput = (e) => { dev.speedOverride = parseFloat(e.target.value); $('dv-speed-v').textContent = 'x' + dev.speedOverride.toFixed(2); };
+  $('dv-speed').onchange = blur;
+  $('dv-auto').onclick = () => { dev.speedOverride = null; $('dv-speed-v').textContent = 'auto'; blur(); };
+  $('dv-coffee').onchange = (e) => { dev.infiniteCoffee = e.target.checked; blur(); };
+  $('dv-start').onclick = () => { startDay(parseInt($('dv-day').value, 10)); blur(); };
+  $('dv-fps').onchange = (e) => { dev.showFps = e.target.checked; blur(); };
+  $('dv-trail').onchange = (e) => { dev.showTrail = e.target.checked; blur(); };
+  $('dv-badge').checked = dev.skipBadge;
+  $('dv-badge').onchange = (e) => { dev.skipBadge = e.target.checked; blur(); };
+  $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
+  return el;
+}

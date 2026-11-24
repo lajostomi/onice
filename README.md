@@ -18,6 +18,21 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:8000/?dev>
 
+## Dev mode
+
+Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click to expand):
+- launch any single game (looping), set the speed (0.5–3.0), infinite coffee, start any day (1–5),
+  show FPS, draw the pointer trail, "skip badge-in" (used from step 9), back to the title.
+- Keys while playing: **N** next game (counts as a win) · **W** force win · **F** force fail. **Space** starts from the title.
+- Test-only URL extras: `?dev&ts=4` runs the game 4× faster, `?dev&seed=42` replays the same day.
+
+## How a day works
+
+15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
+speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).
+3 coffees: a fail loses one, 0 = burnout. The first game that crosses 12:30 triggers lunch (+1 coffee).
+Until real games exist for a day, the dummy `test-tap` game stands in (see `src/games/registry.js`).
+
 ## Dev pages
 
 - `/?dev=style` — **style sheet**: every shared sprite (tap one to enlarge and see its anchor), a button for every

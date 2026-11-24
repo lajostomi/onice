@@ -5,9 +5,12 @@ import { startLoop } from './engine/loop.js';
 import { loadSprites } from './engine/sprites.js';
 import { loadFonts } from './engine/text.js';
 import { sound } from './engine/sound.js';
+import { nav } from './engine/nav.js';
+import { dev } from './engine/dev.js';
 import { SPRITE_SPECS } from './data/sprite-specs.js';
 import { createTitle } from './screens/title.js';
 import { createStyleSheet } from './screens/style-sheet.js';
+import { createDevMenu } from './screens/dev-menu.js';
 
 const canvas = document.getElementById('game');
 const g = canvas.getContext('2d');
@@ -35,7 +38,8 @@ window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
 resize();
 
-// ---- Screen manager (tiny for now; grows in step 3) ----
+// ---- Screen manager ----
+// A screen is { background, enter?(), update(dt), draw(g), onDown/onMove/onUp/onWheel/onKey?, destroy?() }.
 const loading = {
   background: '#E8DCC4',
   update() {},
@@ -46,9 +50,14 @@ const loading = {
   },
 };
 let screen = loading;
-export function setScreen(next) { screen = next; }
+function setScreen(next) {
+  screen.destroy?.();
+  screen = next;
+  screen.enter?.();
+}
+nav.go = setScreen;
 
-createInput(canvas, {
+const input = createInput(canvas, {
   // iOS only starts audio inside a user gesture, so unlock on every press (it's a no-op once running).
   onDown: (p) => { sound.unlock(); screen.onDown?.(p); },
   onMove: (p) => screen.onMove?.(p),
@@ -56,11 +65,27 @@ createInput(canvas, {
   onWheel: (dy) => screen.onWheel?.(dy),
 });
 
+window.addEventListener('keydown', (e) => {
+  if (['SELECT', 'TEXTAREA'].includes(e.target.tagName) || e.repeat || e.metaKey || e.ctrlKey) return;
+  if (e.key === ' ') e.preventDefault();
+  sound.unlock();
+  screen.onKey?.(e.key);
+});
+
+// ---- Loop (+ dev overlays: FPS and pointer trail) ----
 let lastBackground = '';
 startLoop(
-  (dt) => screen.update(dt),
+  (dt) => {
+    dev.fps += (1 / Math.max(dt, 0.001) - dev.fps) * 0.05;
+    screen.update(dt * dev.timeScale);
+  },
   () => {
     screen.draw(g);
+    if (dev.showTrail && input.trail.length > 1) {
+      g.save(); g.strokeStyle = 'rgba(255,0,255,0.8)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
+      input.trail.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y))); g.stroke(); g.restore();
+    }
+    if (dev.showFps) { g.save(); g.fillStyle = '#000'; g.fillRect(LOGICAL_W - 130, LOGICAL_H - 34, 126, 30); g.fillStyle = '#0f0'; g.font = '700 20px monospace'; g.textAlign = 'right'; g.fillText(dev.fps.toFixed(0) + ' fps', LOGICAL_W - 12, LOGICAL_H - 12); g.restore(); }
     // Keep the letterbox bars the same colour as the screen.
     if (screen.background && screen.background !== lastBackground) {
       lastBackground = screen.background;
@@ -70,10 +95,10 @@ startLoop(
 );
 
 // ---- Load fonts, sprites and any override sounds, then show the right screen ----
-const devMode = new URLSearchParams(location.search).get('dev');
 await Promise.all([
   loadFonts(),
   loadSprites(Object.keys(SPRITE_SPECS)),
   sound.preload(sound.names()),
 ]);
-setScreen(devMode === 'style' ? createStyleSheet() : createTitle());
+if (dev.enabled) createDevMenu();
+setScreen(dev.styleSheet ? createStyleSheet() : createTitle());

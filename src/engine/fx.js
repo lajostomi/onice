@@ -53,8 +53,13 @@ export function createSquash() {
   s.hit = (strength = 1) => { s.v = -strength * 9; };      // negative = squash first
   s.update = (dt) => {
     const stiffness = 220, damping = 11;
-    s.v += (-stiffness * s.x - damping * s.v) * dt;
-    s.x += s.v * dt;
+    // Small sub-steps keep the spring stable even if a frame is long.
+    const steps = Math.max(1, Math.ceil(dt / 0.01));
+    for (let i = 0; i < steps; i++) {
+      const h = dt / steps;
+      s.v += (-stiffness * s.x - damping * s.v) * h;
+      s.x += s.v * h;
+    }
     s.sx = 1 - s.x * 0.5;      // wider when squashed
     s.sy = 1 + s.x * 0.5;
   };

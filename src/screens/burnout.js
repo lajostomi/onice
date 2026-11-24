@@ -1,0 +1,45 @@
+// Out of coffee. Sad trombone, smoking worker, retry the day.
+
+import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
+import { drawSprite } from '../engine/sprites.js';
+import { drawDisplayText, drawBodyText } from '../engine/text.js';
+import { createParticles, ease, shake } from '../engine/fx.js';
+import { createButtons } from '../engine/ui.js';
+import { sound } from '../engine/sound.js';
+import { nav } from '../engine/nav.js';
+import { DAY_NAMES, clockLabel, GAMES_PER_DAY } from '../engine/session.js';
+import { startDay } from './runner.js';
+import { createTitle } from './title.js';
+
+export function createBurnout(s) {
+  const particles = createParticles();
+  let t = 0, smoke = 0;
+  const buttons = createButtons([
+    { label: 'RETRY DAY', x: 330, y: 620, run: () => startDay(s.day) },
+    { label: 'TITLE', x: 700, y: 620, run: () => nav.go(createTitle()), size: 40, w: 280 },
+  ]);
+
+  return {
+    background: '#7A5C4D',
+    enter() { sound.play('burnout'); shake.add(10); },
+    onDown(p) { buttons.down(p); },
+    onUp(p) { buttons.up(p); },
+    update(dt) {
+      t += dt; shake.update(dt); particles.update(dt); buttons.update(dt);
+      smoke -= dt;
+      if (smoke < 0) { smoke = 0.25; particles.burst(W / 2 + 10, 205, { kind: 'puff', count: 1, speed: 40, gravity: -90, life: 1.4, size: 0.6 }); }
+    },
+    draw(g) {
+      g.fillStyle = this.background; g.fillRect(0, 0, W, H);
+      shake.apply(g);
+      const pop = ease.outBack(Math.min(1, t / 0.5));
+      drawDisplayText(g, 'BURNOUT', W / 2, 90, { size: 120, fill: '#FF4B3E', rot: -0.04, scale: pop, shadow: 8 });
+      drawBodyText(g, `${DAY_NAMES[s.day - 1]}, ${clockLabel(s.clock)} — task ${Math.min(s.gameIndex, GAMES_PER_DAY)} of ${GAMES_PER_DAY}`, W / 2, 160, { align: 'center', size: 26, fill: '#FFFDF6' });
+      drawSprite(g, 'ui/worker_burnt', W / 2, 565, { scale: 1.2, rot: Math.sin(t * 2) * 0.02 });
+      particles.draw(g);
+      drawDisplayText(g, 'Out of coffee. It happens.', W / 2, 700, { size: 36, rot: 0.02 });
+      buttons.draw(g);
+      shake.restore(g);
+    },
+  };
+}
