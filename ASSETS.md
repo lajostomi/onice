@@ -1,0 +1,160 @@
+# ASSETS.md — Exact asset list
+
+**This is the drawing checklist.** Claude Code keeps it in sync with the code: every sprite and sound the game loads is listed here,
+and nothing listed here is unused.
+
+## How replacing art works
+- Every sprite currently exists as an **SVG made by Claude** at the size below (logical px, 1024×768 screen).
+- To replace one with your own drawing: export a **PNG at 2× the listed size** with a transparent background,
+  name it **exactly** like the SVG (`monitor.png` next to `monitor.svg`), and drop it into the same folder. The game uses the PNG automatically.
+- **Anchor** = the point the code positions and rotates the sprite around. Keep your drawing's key point there.
+- Keep the thick black outline style (scale it 2× in your PNG: ~10 px lines at 2×).
+
+## How replacing sounds works
+- All sounds are synthesized in code. To replace one, put `<name>.mp3` (or `.wav`) into `assets/sounds/`. It's used automatically.
+- Loops (marked 🔁) should loop seamlessly.
+
+Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
+
+---
+
+## Shared UI — `assets/sprites/ui/`
+
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `title_logo` | 700 × 260 | centre | "THE SATISFYING OFFICE GAME" logo | 🤖 |
+| `button_start` | 320 × 100 | centre | Chunky button | 🤖 |
+| `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area | 🤖 |
+| `badge_reader_light_red` | 40 × 40 | centre | Light: waiting | 🤖 |
+| `badge_reader_light_green` | 40 × 40 | centre | Light: access granted | 🤖 |
+| `badge_card` | 220 × 140 | centre | The magnet card (lanyard hole at top) | 🤖 |
+| `rotate_device` | 300 × 300 | centre | "Rotate your iPad" illustration | 🤖 |
+| `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |
+| `worker_idle` | 240 × 320 | bottom-centre | Player character, neutral | 🤖 |
+| `worker_happy` | 240 × 320 | bottom-centre | Celebrating a win | 🤖 |
+| `worker_sad` | 240 × 320 | bottom-centre | After a fail | 🤖 |
+| `worker_burnt` | 240 × 320 | bottom-centre | Burnout screen (smoking, frazzled hair) | 🤖 |
+| `worker_weekend` | 240 × 320 | bottom-centre | Friday 17:00 ending (sunglasses) | 🤖 |
+| `coffee_full` | 64 × 64 | centre | Life: full cup | 🤖 |
+| `coffee_empty` | 64 × 64 | centre | Life: empty cup | 🤖 |
+| `clock_face` | 160 × 160 | centre | Office wall clock (HUD) | 🤖 |
+| `clock_hand_hour` | 16 × 60 | bottom-centre | Pivot = clock centre | 🤖 |
+| `clock_hand_minute` | 12 × 76 | bottom-centre | Pivot = clock centre | 🤖 |
+| `timer_bar_frame` | 900 × 40 | centre | Progress-bar frame (the fill is drawn in code) | 🤖 |
+| `day_banner` | 600 × 140 | centre | Ribbon behind "MONDAY" etc. | 🤖 |
+| `lunch_sign` | 400 × 200 | centre | "LUNCH BREAK" sign | 🤖 |
+| `stamp_done` | 260 × 140 | centre | Red "DONE" stamp | 🤖 |
+| `sticker_perfect` | 160 × 160 | centre | "PERFECT" sticker | 🤖 |
+| `fx_sparkle` | 64 × 64 | centre | Win particle | 🤖 |
+| `fx_star` | 48 × 48 | centre | Win particle | 🤖 |
+| `fx_puff` | 96 × 96 | centre | Dust/smoke puff | 🤖 |
+
+### App icons — `assets/icons/`
+| File | Size (px) | Notes | Status |
+|---|---|---|---|
+| `icon-180.png` | 180 × 180 | Apple touch icon (no transparency) | 🤖 |
+| `icon-192.png` | 192 × 192 | Manifest icon | 🤖 |
+| `icon-512.png` | 512 × 512 | Manifest icon | 🤖 |
+
+---
+
+## Monday
+
+### Wipe the Monitor — `assets/sprites/wipe-monitor/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `monitor` | 680 × 520 | centre | Monitor frame + stand, screen area left open (transparent) | 🤖 |
+| `wallpaper` | 560 × 360 | top-left | Cheesy sunset desktop shown under the dust | 🤖 |
+| `dust` | 560 × 360 | top-left | Dust texture; the code erases it where you rub | 🤖 |
+| `smudge` | 120 × 100 | centre | Stubborn fingerprint smudge (late-day) | 🤖 |
+| `cloth` | 140 × 110 | centre | Cleaning cloth following the finger | 🤖 |
+
+### Tick the To-Do List — `assets/sprites/todo-list/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `notepad` | 540 × 660 | centre | Lined notepad with spiral top | 🤖 |
+| `checkbox_empty` | 64 × 64 | centre | Hand-drawn box | 🤖 |
+| `tick_mark` | 72 × 72 | centre | Checkmark (drawn on with a reveal animation) | 🤖 |
+| `pen` | 60 × 220 | bottom-centre (tip) | Pen hovering near the finger | 🤖 |
+*(Item text is rendered with the font, no assets.)*
+
+### Tidy the Pens — `assets/sprites/tidy-pens/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `desk_top` | 1024 × 768 | top-left | Top-down desk surface | 🤖 |
+| `case_back` | 320 × 200 | centre | Open pencil case, back half (drawn behind the pens) | 🤖 |
+| `case_front` | 320 × 120 | centre | Front lip (drawn over the pens inside) | 🤖 |
+| `case_closed` | 320 × 160 | centre | Zipped-up case (finish) | 🤖 |
+| `pen_blue` | 40 × 220 | centre | | 🤖 |
+| `pen_red` | 40 × 220 | centre | | 🤖 |
+| `pen_black` | 40 × 220 | centre | | 🤖 |
+| `pencil_yellow` | 40 × 220 | centre | | 🤖 |
+| `highlighter_green` | 56 × 200 | centre | | 🤖 |
+
+### Inbox Zero — `assets/sprites/inbox-zero/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `laptop` | 920 × 640 | centre | Laptop with open screen area | 🤖 |
+| `email_work` | 600 × 120 | centre | Blue card, briefcase icon | 🤖 |
+| `email_newsletter` | 600 × 120 | centre | Yellow card, envelope icon | 🤖 |
+| `email_spam` | 600 × 120 | centre | Red card, "!!! FREE $$$" | 🤖 |
+| `hint_arrow` | 80 × 80 | centre | Direction hint, rotated in code | 🤖 |
+| `inbox_zero_sun` | 300 × 300 | centre | Smug sun for the empty inbox | 🤖 |
+*(Sender names / subjects are rendered with the font.)*
+
+### Coffee Pour — `assets/sprites/coffee-pour/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `machine` | 380 × 540 | bottom-centre | Office coffee machine, spout at the bottom | 🤖 |
+| `mug_back` | 220 × 220 | bottom-centre | Mug interior (behind the coffee) | 🤖 |
+| `mug_front` | 220 × 220 | bottom-centre | Mug outer wall + handle (over the coffee) | 🤖 |
+| `steam` | 80 × 140 | bottom-centre | Steam curl (finish) | 🤖 |
+| `spill` | 280 × 80 | centre | Puddle when overflowing | 🤖 |
+*(The coffee stream, liquid level and target band are drawn in code.)*
+
+---
+
+## Fonts — `assets/fonts/`
+| File | Use | Licence |
+|---|---|---|
+| *(chosen by Claude in step 2)* | Instructions, messages, titles | Must be free (OFL or similar), credited in CREDITS.md |
+
+---
+
+## Sounds — synthesized (optional override files in `assets/sounds/`)
+
+### Shared
+| Name | Notes |
+|---|---|
+| `ui_tap` | Button press |
+| `ui_start` | Game start |
+| `badge_beep_ok` | Card accepted (classic double beep) |
+| `badge_beep_error` | Card not read / fallback hint |
+| `instruction_sting` | The "WIPE!" slam hit |
+| `timer_tick` | Last second ticking |
+| `success_jingle` | Short bright win jingle (the most important sound in the game) |
+| `fail_buzz` | Fail |
+| `coffee_lost` | A cup empties |
+| `speed_up` | Tempo rises (on each hour) |
+| `lunch_bell` | Lunch break |
+| `day_complete` | Fanfare at 17:00 |
+| `burnout` | Sad trombone |
+| `weekend` | Friday ending celebration |
+| `interstitial_beat` 🔁 | Simple beat, tempo follows speed |
+| `fx_sparkle` | Glitter on win |
+| `stamp_thunk` | Rubber stamp |
+
+### Monday
+| Name | Game | Notes |
+|---|---|---|
+| `wipe_squeak` 🔁 | wipe-monitor | Pitch/volume follow rub speed |
+| `tick_scribble` | todo-list | Pitch rises with each tick |
+| `pen_pickup` | tidy-pens | |
+| `pen_drop_clack` | tidy-pens | |
+| `case_zip` | tidy-pens | |
+| `email_swoosh` | inbox-zero | |
+| `email_wrong_thud` | inbox-zero | |
+| `counter_tick` | inbox-zero | |
+| `pour_loop` 🔁 | coffee-pour | Pitch rises as the mug fills |
+| `pour_stop` | coffee-pour | |
+| `spill_splash` | coffee-pour | |

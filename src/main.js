@@ -1,0 +1,56 @@
+// Boot: sizes the canvas, wires input, runs the loop, and hands everything to the current screen.
+
+import { createInput, LOGICAL_W, LOGICAL_H } from './engine/input.js';
+import { startLoop } from './engine/loop.js';
+import { createTestScreen } from './screens/test-screen.js';
+
+const canvas = document.getElementById('game');
+const g = canvas.getContext('2d');
+
+// ---- Canvas scaling: fit 1024×768 into the window, centred, letterboxed ----
+let scale = 1;
+function resize() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  scale = Math.min(vw / LOGICAL_W, vh / LOGICAL_H);
+  const cssW = LOGICAL_W * scale;
+  const cssH = LOGICAL_H * scale;
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  canvas.style.left = (vw - cssW) / 2 + 'px';
+  canvas.style.top = (vh - cssH) / 2 + 'px';
+
+  // Sharp rendering on retina screens, capped at 2× to keep the iPad fast.
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  // From now on we draw in logical units; this transform does the rest.
+  g.setTransform(canvas.width / LOGICAL_W, 0, 0, canvas.height / LOGICAL_H, 0, 0);
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resize);
+resize();
+
+// ---- Screen manager (tiny for now; grows in step 3) ----
+let screen = null;
+const input = createInput(canvas, {
+  onDown: (p) => screen?.onDown?.(p),
+  onMove: (p) => screen?.onMove?.(p),
+  onUp:   (p) => screen?.onUp?.(p),
+});
+
+export function setScreen(next) { screen = next; }
+setScreen(createTestScreen(input));
+
+let lastBackground = '';
+startLoop(
+  (dt) => screen.update(dt),
+  () => {
+    screen.draw(g);
+    // Keep the letterbox bars the same colour as the screen.
+    if (screen.background && screen.background !== lastBackground) {
+      lastBackground = screen.background;
+      document.documentElement.style.setProperty('--letterbox', lastBackground);
+    }
+  },
+);

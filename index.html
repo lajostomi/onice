@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- iPad: no zoom, fill the whole screen incl. notch/safe-area region -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Office Game">
+  <meta name="theme-color" content="#E8DCC4">
+  <title>The Satisfying Office Game</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- The whole game is drawn on this one canvas (logical size 1024×768). -->
+  <canvas id="game" aria-label="The Satisfying Office Game"></canvas>
+
+  <!-- Shown by CSS only when the device is in portrait. -->
+  <div id="rotate" role="alert">
+    <svg viewBox="0 0 200 200" width="180" height="180" aria-hidden="true">
+      <g fill="#FFFDF6" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="62" y="20" width="76" height="110" rx="10" transform="rotate(-8 100 75)"/>
+        <path d="M40 160 q60 40 120 0" fill="none"/>
+        <path d="M150 150 l12 14 l-18 4" fill="none"/>
+      </g>
+    </svg>
+    <p>Rotate your iPad</p>
+    <small>This game is played in landscape.</small>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
