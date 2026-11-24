@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
+<defs><filter id="s"><feGaussianBlur stdDeviation="1.5"/></filter></defs>
+<g filter="url(#s)">
+<path d="M16 54 Q10 22 44 14 Q86 4 106 34 Q118 62 88 82 Q54 98 28 80 Q18 72 16 54 Z" fill="#5C564A" opacity="0.88"/>
+<g fill="none" stroke="#38342C" stroke-width="3" opacity="0.8"><ellipse cx="60" cy="50" rx="34" ry="28"/><ellipse cx="60" cy="50" rx="25" ry="20"/><ellipse cx="60" cy="50" rx="16" ry="12"/><path d="M60 42 V58"/></g>
+</g>
+</svg>

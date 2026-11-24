@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.38  0 0 0 2.4 -0.75"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+<rect width="560" height="360" fill="#BDB8AB" opacity="0.92"/>
+<rect width="560" height="360" filter="url(#grain)"/>
+<g filter="url(#soft)">
+  <g transform="translate(110 90) rotate(-10) scale(1)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g><g transform="translate(420 70) rotate(0) scale(0.9)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g><g transform="translate(330 270) rotate(10) scale(1.1)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g><g transform="translate(80 280) rotate(-20) scale(0.8)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g><g transform="translate(470 230) rotate(-10) scale(1)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g><g transform="translate(240 60) rotate(-20) scale(0.7)" fill="none" stroke="#6F695C" stroke-width="3" opacity="0.7">
+  <ellipse rx="26" ry="34"/><ellipse rx="20" ry="27"/><ellipse rx="14" ry="20"/><ellipse rx="8" ry="13"/><path d="M0 -6 V8"/></g>
+</g>
+<g fill="none" stroke="#DAD5C7" stroke-width="9" stroke-linecap="round" opacity="0.85">
+  <circle cx="290" cy="170" r="52"/><circle cx="270" cy="152" r="3"/><circle cx="312" cy="152" r="3"/>
+  <path d="M262 186 Q290 214 320 186"/>
+</g>
+<path d="M30 330 Q120 300 200 332 M380 322 Q460 296 540 326" fill="none" stroke="#E4E0D4" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+</svg>

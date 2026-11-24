@@ -30,7 +30,7 @@ Status key: ☐ planned · ◐ in progress · ☑ done
 
 Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, drag, swipe, hold.**
 
-### Wipe the Monitor — `wipe-monitor` ☐
+### Wipe the Monitor — `wipe-monitor` ☑
 - Verb: **"WIPE!"** · Gesture: rub · Base duration: 5 s · Timeout = fail · Background: electric blue `#2E86FF`
 - Scene: a big, chunky monitor, its screen covered in a grey dust layer with a few doodled fingerprints. A cloth follows the finger.
 - Goal: rub the dust off the screen.
@@ -42,6 +42,10 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Sounds: `wipe_squeak` (looping, pitch follows rub speed), `fx_sparkle`, `success_jingle`.
 - Success lines: "Crystal clear.", "You can see your future in there.", "Spotless. Like your record."
 - Desktop note: click-and-drag to rub.
+- **As built:** the cloth brush is 128 px wide. Dust thickness = `lerp(1, 3, difficulty)` passes, but capped at `0.35 × timer seconds`
+  so it stays winnable when the timer is short (speed 1.0 → up to 1.75 passes; speed 2.2 → 1 pass). 0–3 smudges (need ~2× rubbing).
+  A single tidy back-and-forth sweep at ~1500 px/s wins in ~35–70 % of the timer at speed 1.0 and ~65–70 % at speed 2.2.
+  Early in the day a marching zig-zag hints at the gesture. Tune the constants at the top of `src/games/wipe-monitor.js`.
 
 ### Tick the To-Do List — `todo-list` ☐
 - Verb: **"TICK!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: sunny `#FFC93C`

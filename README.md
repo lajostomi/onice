@@ -24,6 +24,7 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 - launch any single game (looping), set the speed (0.5–3.0), infinite coffee, start any day (1–5),
   show FPS, draw the pointer trail, "skip badge-in" (used from step 9), back to the title.
 - Keys while playing: **N** next game (counts as a win) · **W** force win · **F** force fail. **Space** starts from the title.
+- The **speed** and **diff** sliders let you test any game at any point of the day (e.g. speed 2.2, difficulty 1).
 - Test-only URL extras: `?dev&ts=4` runs the game 4× faster, `?dev&seed=42` replays the same day.
 
 ## How a day works

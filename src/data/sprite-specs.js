@@ -33,4 +33,11 @@ export const SPRITE_SPECS = {
   'ui/fx_sparkle':             { w: 64,   h: 64,  anchor: C },
   'ui/fx_star':                { w: 48,   h: 48,  anchor: C },
   'ui/fx_puff':                { w: 96,   h: 96,  anchor: C },
+
+  // ---- Monday: Wipe the Monitor ----
+  'wipe-monitor/monitor':      { w: 680,  h: 520, anchor: C },
+  'wipe-monitor/wallpaper':    { w: 560,  h: 360, anchor: TL },
+  'wipe-monitor/dust':         { w: 560,  h: 360, anchor: TL },
+  'wipe-monitor/smudge':       { w: 120,  h: 100, anchor: C },
+  'wipe-monitor/cloth':        { w: 140,  h: 110, anchor: C },
 };

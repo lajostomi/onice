@@ -80,6 +80,11 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `smudge` | 120 × 100 | centre | Stubborn fingerprint smudge (late-day) | 🤖 |
 | `cloth` | 140 × 110 | centre | Cleaning cloth following the finger | 🤖 |
 
+Drawing notes: the **screen opening in `monitor` must stay transparent** and sit at (60, 50) with size 560 × 360 inside the 680 × 520 image —
+`wallpaper` and `dust` (both 560 × 360, top-left) are drawn exactly there, underneath the frame. `dust` should be mostly opaque grey so the
+wiping is visible (fingerprints and the smiley are part of the dust drawing). `smudge` is stamped onto the dust at random spots late in the day.
+The brush that erases dust is about as wide as the cloth (128 px), so draw the cloth about that size.
+
 ### Tick the To-Do List — `assets/sprites/todo-list/`
 | File | Size (px) | Anchor | Notes | Status |
 |---|---|---|---|---|
@@ -160,7 +165,8 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 ### Monday
 | Name | Game | Notes |
 |---|---|---|
-| `wipe_squeak` 🔁 | wipe-monitor | Pitch/volume follow rub speed |
+| `wipe_squeak` 🔁 | wipe-monitor | Pitch/volume follow rub speed (silent when the cloth is still). Looped sounds from files aren't supported yet, only the synth version |
+| `wipe_squeak_end` | wipe-monitor | The "squeak-squeak" when the screen gleams. A file with this name *does* replace the synth |
 | `tick_scribble` | todo-list | Pitch rises with each tick |
 | `pen_pickup` | tidy-pens | |
 | `pen_drop_clack` | tidy-pens | |

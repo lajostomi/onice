@@ -10,6 +10,7 @@ export const dev = {
   enabled: on,
   styleSheet: params.get('dev') === 'style',
   speedOverride: null,          // null = use the day's speed formula
+  difficultyOverride: null,     // null = 0.5 in single-game mode, the day's formula in a real day
   infiniteCoffee: false,
   showFps: false,
   showTrail: false,

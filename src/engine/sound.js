@@ -158,6 +158,12 @@ const RECIPES = {
       tone(out, { type: 'sine', f: (2200 + Math.random() * 2200) * o.pitch, t: i * 0.045 + Math.random() * 0.02, dur: 0.12, vol: 0.12 });
     }
   },
+  // The "squeak-squeak" at the end of Wipe the Monitor.
+  wipe_squeak_end: (out) => {
+    tone(out, { type: 'sine', f: 1500, f2: 2200, dur: 0.1, vol: 0.22 });
+    tone(out, { type: 'sine', f: 1800, f2: 2700, t: 0.15, dur: 0.12, vol: 0.22 });
+    noise(out, { dur: 0.08, vol: 0.12, ftype: 'bandpass', f: 4000, q: 2 });
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
@@ -187,6 +193,34 @@ const LOOPS = {
     return {
       set(p) { if (p.tempo !== undefined) tempo = p.tempo; },
       stop() { clearInterval(timer); },
+    };
+  },
+
+  // Cloth on glass: filtered noise + a wobbling squeak. Silent until set({ speed }) with speed 0..1 (rub speed).
+  wipe_squeak: (out) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2500; flt.Q.value = 2;
+    const noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
+    src.connect(flt).connect(noiseGain).connect(out); src.start();
+    const osc = ctx.createOscillator(); osc.type = 'triangle'; osc.frequency.value = 1500;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 9;
+    const lfoGain = ctx.createGain(); lfoGain.gain.value = 180;
+    lfo.connect(lfoGain).connect(osc.frequency);
+    const toneGain = ctx.createGain(); toneGain.gain.value = 0;
+    osc.connect(toneGain).connect(out); osc.start(); lfo.start();
+    return {
+      set({ speed = 0 }) {
+        const k = Math.min(1, Math.max(0, speed)), now = ctx.currentTime;
+        noiseGain.gain.setTargetAtTime(k * 0.3, now, 0.03);
+        toneGain.gain.setTargetAtTime(k * k * 0.12, now, 0.03);
+        flt.frequency.setTargetAtTime(1800 + k * 2400, now, 0.05);
+        osc.frequency.setTargetAtTime(1300 + k * 900, now, 0.05);
+      },
+      stop() {
+        const now = ctx.currentTime;
+        noiseGain.gain.setTargetAtTime(0, now, 0.02); toneGain.gain.setTargetAtTime(0, now, 0.02);
+        setTimeout(() => { try { src.stop(); osc.stop(); lfo.stop(); } catch (_) { /* already stopped */ } }, 250);
+      },
     };
   },
 };

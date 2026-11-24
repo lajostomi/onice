@@ -10,7 +10,8 @@ import * as spriteApi from '../engine/sprites.js';
 import * as fxApi from '../engine/fx.js';
 import { shake, ease } from '../engine/fx.js';
 import { sound } from '../engine/sound.js';
-import { drawDisplayText, DISPLAY_FONT } from '../engine/text.js';
+import * as textApi from '../engine/text.js';
+import { drawDisplayText } from '../engine/text.js';
 import { createRng } from '../engine/rng.js';
 import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
@@ -105,10 +106,12 @@ export function createRunner(s, mode) {
     duration = Math.max(2.0, game.baseDuration / speed);
     resolved = false; result = null; nextTick = 0;
     api = {
-      speed, difficulty: single ? 0.5 : difficultyFor(s.gameIndex),
+      speed, difficulty: dev.difficultyOverride ?? (single ? 0.5 : difficultyFor(s.gameIndex)),
       rng: createRng(s.seed + rounds++ * 7919),        // same seed + same round = same game, so bugs can be replayed
-      sprites: spriteApi, sound, fx: fxApi,
+      sprites: spriteApi, sound, fx: fxApi, text: textApi,
       width: W, height: H, duration,
+      // Games must not touch the DOM, so off-screen canvases come from here.
+      createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
       win: () => resolve('win'), fail: () => resolve('fail'),
       timeLeft: () => Math.max(0, duration - (phase === 'play' ? t : phase === 'slam' ? 0 : duration)),
     };
@@ -291,6 +294,7 @@ export function createRunner(s, mode) {
       session: s,
       get phase() { return phase; }, get mode() { return mode; }, get speed() { return speed; },
       get duration() { return duration; }, get gameId() { return game?.id; }, get hold() { return hold; },
+      get instance() { return instance; },       // lets tests read a game's debug info (e.g. coverage)
     };
   }
 

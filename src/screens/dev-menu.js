@@ -17,6 +17,8 @@ export function createDevMenu() {
     <label><input type="checkbox" id="dv-loop" checked> loop this game</label>
     <div class="row"><span>speed</span><input type="range" id="dv-speed" min="0.5" max="3" step="0.05" value="1">
       <b id="dv-speed-v">auto</b><button id="dv-auto">auto</button></div>
+    <div class="row"><span>diff</span><input type="range" id="dv-diff" min="0" max="1" step="0.05" value="0.5">
+      <b id="dv-diff-v">auto</b><button id="dv-diff-auto">auto</button></div>
     <label><input type="checkbox" id="dv-coffee"> infinite coffee</label>
     <div class="row"><select id="dv-day">${[1, 2, 3, 4, 5].map((d) => `<option value="${d}">Day ${d}</option>`).join('')}</select>
       <button id="dv-start">Start day</button></div>
@@ -46,6 +48,9 @@ export function createDevMenu() {
   $('dv-speed').oninput = (e) => { dev.speedOverride = parseFloat(e.target.value); $('dv-speed-v').textContent = 'x' + dev.speedOverride.toFixed(2); };
   $('dv-speed').onchange = blur;
   $('dv-auto').onclick = () => { dev.speedOverride = null; $('dv-speed-v').textContent = 'auto'; blur(); };
+  $('dv-diff').oninput = (e) => { dev.difficultyOverride = parseFloat(e.target.value); $('dv-diff-v').textContent = dev.difficultyOverride.toFixed(2); };
+  $('dv-diff').onchange = blur;
+  $('dv-diff-auto').onclick = () => { dev.difficultyOverride = null; $('dv-diff-v').textContent = 'auto'; blur(); };
   $('dv-coffee').onchange = (e) => { dev.infiniteCoffee = e.target.checked; blur(); };
   $('dv-start').onclick = () => { startDay(parseInt($('dv-day').value, 10)); blur(); };
   $('dv-fps').onchange = (e) => { dev.showFps = e.target.checked; blur(); };

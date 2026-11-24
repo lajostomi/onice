@@ -2,9 +2,10 @@
 // `devOnly: true` games never appear in a real workday (only in the dev menu).
 // `placeholder: true` games stand in for days that have no real games yet.
 
+import wipeMonitor from './wipe-monitor.js';
 import testTap from './test-tap.js';
 
-export const ALL_GAMES = [testTap];
+export const ALL_GAMES = [wipeMonitor, testTap];
 
 export const getGame = (id) => ALL_GAMES.find((g) => g.id === id);
 
