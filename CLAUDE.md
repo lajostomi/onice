@@ -132,6 +132,10 @@ assets/
 
 The **feel** of WarioWare, with **nothing taken from it**: no Nintendo characters, names, logos, fonts, sounds or layouts.
 
+**Current default look (decided 2026-11-25): the `pixel` style** — chunky pixels, loud colours, checker border, a pixel
+font, and pixelated photos mixed with cartoons. It lives in `assets/styles/pixel/` (see `assets/styles/README.md`).
+The doodle notes below describe the original art underneath it, still available with `?art=original`.
+
 - **Crude, confident doodle look:** flat saturated fills, **thick black outlines (4–6 px)**, slightly wobbly shapes,
   exaggerated proportions, simple faces. Each game reads at a glance in under a second.
 - **Each microgame gets its own loud background colour** so transitions feel like a punch.

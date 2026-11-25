@@ -1,11 +1,15 @@
-// Art styles. `?art=<name>` loads assets/styles/<name>/ on top of the original art:
+// Art styles. The game wears the style named in DEFAULT_STYLE. `?art=<name>` picks another one and
+// `?art=original` shows the first doodle look. A style loads assets/styles/<name>/ on top of the original art:
 //   · sprites in that folder replace the originals (anything missing falls back to the original), and
 //   · its theme.json restyles what is drawn in code: colours, fonts, the weight of text outlines, and
 //     optionally big pixels, a patterned backdrop and a border around the screen.
-// Without ?art nothing here changes anything. See assets/styles/README.md.
+// See assets/styles/README.md.
 
-const wanted = new URLSearchParams(location.search).get('art') ?? '';
-const name = /^[a-z0-9_-]+$/i.test(wanted) ? wanted : '';      // a folder name, never a path
+export const DEFAULT_STYLE = 'pixel';
+
+const asked = new URLSearchParams(location.search).get('art') ?? '';
+const wanted = /^[a-z0-9_-]+$/i.test(asked) ? asked : DEFAULT_STYLE;      // a folder name, never a path
+const name = wanted === 'original' ? '' : wanted;
 
 export const theme = {
   name,                                     // '' = the original look

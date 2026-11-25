@@ -1,7 +1,9 @@
 # Art styles
 
-Each folder here is one art direction, tried on top of the original game. Play it with `?art=<folder>`, for example
-<http://localhost:8000/?dev&lab&art=ink>, or pick it in the dev menu next to **Style Lab**.
+Each folder here is one art direction, layered on top of the original art. **`pixel` is the game's default look.**
+Play another with `?art=<folder>`, for example <http://localhost:8000/?dev&lab&art=ink>, show the first doodle look with
+`?art=original`, or pick one in the dev menu next to **Style Lab**. To change the default, edit `DEFAULT_STYLE` in
+`src/engine/theme.js`.
 
 ## Make a style
 1. Copy `_template` and give the copy a short name (letters, numbers, `-`, `_`).
@@ -11,8 +13,8 @@ Each folder here is one art direction, tried on top of the original game. Play i
    leave out uses the original.
 4. Edit `theme.json` for the things drawn in code.
 
-**To scrap a style:** delete its folder and its name in `index.json`. The original art is never touched.
-**To keep one:** its pictures move into `assets/sprites/`.
+**To scrap a style:** delete its folder and its name in `index.json` (never the default one). The original art is never touched.
+**To keep one:** make it the default.
 
 ## theme.json
 | Key | What it does |

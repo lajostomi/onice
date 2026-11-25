@@ -22,12 +22,14 @@ Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:800
 ## Art sheet
 
 Open <http://localhost:8000/art-sheet.html> to see every drawing with its name, drawing size and anchor. Your own PNGs
-show up there (and in the game) once you add them. The details are in [ASSETS.md](ASSETS.md).
+show up there once you add them. The game pixelates them, unless the `pixel` style has its own picture of the same
+name, which then wins. The details are in [ASSETS.md](ASSETS.md).
 
 ## Art styles and the Style Lab
 
-Try a new look without touching the original: <http://localhost:8000/?dev&lab> loops three test games, and
-`&art=<folder>` applies a style from `assets/styles/`. How to make one: [assets/styles/README.md](assets/styles/README.md).
+The game's look is the `pixel` style in `assets/styles/pixel/`; `?art=original` shows the first doodle look.
+<http://localhost:8000/?dev&lab> loops three test games, and `&art=<folder>` applies another style from `assets/styles/`.
+How to make one: [assets/styles/README.md](assets/styles/README.md).
 
 ## Dev mode
 

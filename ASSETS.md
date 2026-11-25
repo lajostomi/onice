@@ -16,7 +16,11 @@ and nothing listed here is unused.
 
 **See it all at once:** serve the game and open <http://localhost:8000/art-sheet.html>. It reads the tables in this file.
 
-To try a new art direction before replacing anything, use a style folder: [assets/styles/README.md](assets/styles/README.md).
+**The default look is the `pixel` style** ([assets/styles/README.md](assets/styles/README.md)). Pictures in
+`assets/sprites/` are pixelated by it; a file of the same name in `assets/styles/pixel/` wins over them. So to change
+how a sprite looks in the game, put your picture in the style folder (same sub-folder and name).
+Files there now: `ui/office_bg`, `ui/worker_*` (5), `coffee-pour/machine`, `coffee-pour/mug_back`,
+`coffee-pour/mug_front`, `last-pizza/hand_sneaky`, `last-pizza/slice`, and the font `Jersey10-Regular.ttf`.
 
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
