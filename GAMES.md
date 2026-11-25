@@ -215,11 +215,83 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 
 ## WEDNESDAY — Day 3 · Drag & puzzle (base speed 1.30)
 
-- **Calendar Tetris** — `calendar-tetris` ☐ · "SCHEDULE!" · drag the meeting block into the one free slot.
-- **Cable Untangle** — `cable-untangle` ☐ · "PLUG IN!" · drag the plug to its socket without crossing the other wires.
-- **Box & Arrow** — `box-arrow` ☐ · "CONNECT!" · draw the flowchart arrow from IDEA to PROFIT.
-- **Paper Toss** — `paper-toss` ☐ · "TOSS!" · flick the crumpled paper into the bin past a moving fan.
-- **Paper Shredder** — `paper-shredder` ☐ · "SHRED!" · feed the documents into the shredder (drag down) before anyone sees them.
+> **Draft specs — waiting for approval. Nothing is built yet.** New sprites and sounds move into `ASSETS.md` when each game is built.
+
+Five small puzzles you can read at a glance: **fit, route, connect, aim, feed.** Through a Wednesday the speed goes 1.30 → 1.90,
+so every game must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
+
+### Calendar Tetris — `calendar-tetris` ☐
+- Verb: **"SCHEDULE!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: coral `#FF7A6B`
+- Scene: a week calendar crammed with colourful meetings, with a new meeting block waiting beside it.
+- Goal: drag the block into the free slot that fits it.
+- Win: the block is released mostly over the gap that fits it (it snaps in).
+- Fail: releasing it on top of other meetings ("Double booked!"), or time out. Letting go outside the calendar just sends it back.
+- Difficulty: the block grows from 1 to 3 hours, and later in the day there are decoy gaps that are too small.
+  Early on, the right gap pulses.
+- Satisfying finish: the block clicks in like the last puzzle piece, a wave of ticks runs across the week and a "BOOKED" stamp lands.
+- Sounds: `block_pickup`, `block_snap`, `double_booked`, `stamp_thunk`, `success_jingle`.
+- Success lines: "Fully booked. Fully smug.", "Fits like a glove.", "Your afternoon is gone. Well done."
+- Desktop note: click-drag.
+- Assets: `calendar` 780 × 580 centre · `meeting_block` 130 × 90 top-left (stretched to the block's length) · `tick_small` 48 × 48 centre
+  · `stamp_booked` 260 × 130 centre. *(Meeting names and the grid contents are drawn by the game.)*
+
+### Cable Untangle — `cable-untangle` ☐
+- Verb: **"PLUG IN!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: slate blue `#46588C`
+- Scene: the jungle behind a desk: your loose plug on the left, its matching socket on the right, other cables hanging in between.
+- Goal: drag the plug to the socket without touching another cable.
+- Win: the plug reaches the socket.
+- Fail: the plug touches a cable (sparks), or time out. Lifting the finger is fine: the plug stays and you can pick it up again.
+- Difficulty: 1 → 3 cables with narrower openings; late in the day one cable sways slowly.
+- Satisfying finish: a solid *clunk*, a glow of power runs back along your cable and a little monitor boots up with a happy face.
+- Sounds: `plug_pickup`, `plug_clunk`, `spark_zap`, `power_on`, `success_jingle`.
+- Success lines: "Have you tried plugging it in? You have.", "IT could never.", "Connected. Emotionally too."
+- Desktop note: click-drag the plug.
+- Assets: `desk_back` 1024 × 768 top-left · `plug` 140 × 90 centre · `socket` 150 × 150 centre · `spark` 140 × 140 centre
+  · `monitor_mini` 200 × 160 centre. *(Cables are drawn by the game.)*
+
+### Box & Arrow — `box-arrow` ☐
+- Verb: **"CONNECT!"** · Gesture: trace · Base duration: 4 s · Timeout = fail · Background: purple `#9B4DFF`
+- Scene: a whiteboard with a box saying IDEA, a box saying PROFIT, and distracting boxes in between.
+- Goal: draw one line from IDEA to PROFIT without running through any other box.
+- Win: a stroke that starts in IDEA and ends in PROFIT, touching no other box.
+- Fail: the line enters another box, or time out. Letting go early wipes the line so you can try again.
+- Difficulty: 0 → 3 obstacle boxes ("MEETING", "PIVOT", "???"); late in the day PROFIT drifts slowly.
+- Satisfying finish: your wobbly line snaps into a crisp arrow, a profit graph rockets up out of the box and coins rain.
+- Sounds: `chalk_draw` (looping, follows speed), `arrow_snap`, `coin_shower`, `board_oops`, `success_jingle`.
+- Success lines: "Step 2: solved.", "Investors are weeping.", "That's a business model."
+- Desktop note: click-drag from IDEA.
+- Assets: `whiteboard` 900 × 620 centre · `box_idea` 200 × 130 centre · `box_profit` 220 × 140 centre · `box_other` 190 × 120 centre
+  · `arrow_head` 80 × 80 centre (points right) · `coin` 56 × 56 centre. *(Box labels for the obstacles and the line are drawn by the game.)*
+
+### Paper Toss — `paper-toss` ☐
+- Verb: **"TOSS!"** · Gesture: flick · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
+- Scene: a crumpled paper ball in the foreground, a bin across the office, and a desk fan blowing sideways.
+- Goal: flick the ball into the bin, allowing for the wind.
+- Win: one ball lands in the bin.
+- Fail: you miss with every ball (3 early, 2 late in the day), or time out.
+- Difficulty: the wind gets stronger and the fan starts sweeping back and forth; the bin shrinks a little. Early on, a faint dotted
+  arc previews the flight while you drag. Aim is forgiving: near misses rim in.
+- Satisfying finish: *swish*, the bin wobbles, confetti paper bursts out and "NOTHING BUT BIN" slams in.
+- Sounds: `paper_crumple`, `paper_whoosh`, `bin_swish`, `paper_miss`, `fan_hum` (looping), `success_jingle`.
+- Success lines: "Nothing but bin.", "The office goes wild. Quietly.", "Wasted talent. Literally."
+- Desktop note: click on the ball, drag toward the bin and release; the speed of the release sets the distance.
+- Assets: `office_floor` 1024 × 768 top-left · `paper_ball` 110 × 110 centre · `bin_back` 220 × 260 bottom-centre
+  · `bin_front` 220 × 200 bottom-centre · `fan` 220 × 280 bottom-centre · `fan_blades` 160 × 160 centre.
+
+### Paper Shredder — `paper-shredder` ☐
+- Verb: **"SHRED!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: raspberry `#D7385E`
+- Scene: a stack of "CONFIDENTIAL" documents above a hungry shredder, while the boss's shadow creeps closer to the office door.
+- Goal: drag every confidential page down into the shredder.
+- Win: all confidential pages shredded.
+- Fail: time out (the boss walks in), or, late in the day, shredding the green "PAYSLIP — KEEP" page.
+- Difficulty: 2 → 4 pages, scattered more; the keep page appears above difficulty 0.65.
+- Satisfying finish: the last page goes down with a long crunch, ribbons of paper pour out, and the shredder burps. The boss peeks in
+  to find nothing at all.
+- Sounds: `page_pickup`, `shred_crunch`, `shredder_burp`, `boss_gasp`, `success_jingle`.
+- Success lines: "What documents?", "Deniability: achieved.", "Confetti for the legal team."
+- Desktop note: click-drag a page down onto the slot.
+- Assets: `shredder` 460 × 300 bottom-centre · `page_secret` 220 × 280 centre · `page_keep` 220 × 280 centre · `strips` 380 × 220 top-centre
+  · `door_boss` 240 × 420 bottom-centre. *(The shadow creeping in is drawn by the game.)*
 
 ## THURSDAY — Day 4 · Sneaky & social (base speed 1.45)
 
