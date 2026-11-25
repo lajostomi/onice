@@ -40,4 +40,10 @@ export const SPRITE_SPECS = {
   'wipe-monitor/dust':         { w: 560,  h: 360, anchor: TL },
   'wipe-monitor/smudge':       { w: 120,  h: 100, anchor: C },
   'wipe-monitor/cloth':        { w: 140,  h: 110, anchor: C },
+
+  // ---- Monday: Tick the To-Do List ----
+  'todo-list/notepad':         { w: 540,  h: 660, anchor: C },
+  'todo-list/checkbox_empty':  { w: 64,   h: 64,  anchor: C },
+  'todo-list/tick_mark':       { w: 72,   h: 72,  anchor: C },
+  'todo-list/pen':             { w: 60,   h: 220, anchor: BC },
 };

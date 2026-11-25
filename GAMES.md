@@ -47,7 +47,7 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
   A single tidy back-and-forth sweep at ~1500 px/s wins in ~35–70 % of the timer at speed 1.0 and ~65–70 % at speed 2.2.
   Early in the day a marching zig-zag hints at the gesture. Tune the constants at the top of `src/games/wipe-monitor.js`.
 
-### Tick the To-Do List — `todo-list` ☐
+### Tick the To-Do List — `todo-list` ☑
 - Verb: **"TICK!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: sunny `#FFC93C`
 - Scene: a notepad with 3–5 to-do items, each with an empty checkbox.
 - Goal: tick every box.
@@ -61,6 +61,11 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Desktop note: click.
 - Item text examples: "Reply to Gábor", "Water the office plant", "Update the spreadsheet", "Pretend to read the memo",
   "Book meeting room", "Eat a biscuit".
+- **As built:** items = `lerp(3, 6, difficulty)`, capped at `floor(2.2 × timer seconds)` (so 4 items at speed 2.2).
+  The trap appears from difficulty 0.65 as an extra row; tapping it only makes it wiggle. Boxes shrink from 1.1× to 0.9×,
+  but the tap target stays finger-sized (150 px wide, full row height, never under 64 px). Extra items added:
+  "Refill the stapler", "Say \"great question\"", "Mute yourself", "Find the good mug". Early in the day a pulsing ring marks the first box.
+  Finish: stamp lands at 0.18 s, the page flips away from 0.4 s.
 
 ### Tidy the Pens — `tidy-pens` ☐
 - Verb: **"TIDY!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: mint `#3DDC97`

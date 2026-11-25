@@ -164,6 +164,13 @@ const RECIPES = {
     tone(out, { type: 'sine', f: 1800, f2: 2700, t: 0.15, dur: 0.12, vol: 0.22 });
     noise(out, { dur: 0.08, vol: 0.12, ftype: 'bandpass', f: 4000, q: 2 });
   },
+  // Pen scratch (two quick strokes) with a pitched blip, so a run of ticks climbs like a scale.
+  tick_scribble: (out, o) => {
+    noise(out, { dur: 0.05, vol: 0.3, ftype: 'bandpass', f: 2600 * o.pitch, q: 3 });
+    noise(out, { t: 0.04, dur: 0.07, vol: 0.35, ftype: 'bandpass', f: 3200 * o.pitch, f2: 5200 * o.pitch, q: 3 });
+    tone(out, { type: 'triangle', f: note(C5) * o.pitch, t: 0.02, dur: 0.16, vol: 0.3 });
+    tone(out, { type: 'sine', f: note(C6) * o.pitch, t: 0.05, dur: 0.12, vol: 0.12 });
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });

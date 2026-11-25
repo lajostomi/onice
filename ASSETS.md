@@ -92,7 +92,11 @@ The brush that erases dust is about as wide as the cloth (128 px), so draw the c
 | `checkbox_empty` | 64 × 64 | centre | Hand-drawn box | 🤖 |
 | `tick_mark` | 72 × 72 | centre | Checkmark (drawn on with a reveal animation) | 🤖 |
 | `pen` | 60 × 220 | bottom-centre (tip) | Pen hovering near the finger | 🤖 |
-*(Item text is rendered with the font, no assets.)*
+*(Item text is rendered with the font, no assets. The finish also uses the shared `ui/stamp_done`.)*
+
+Drawing notes: in `notepad`, the spiral and "TO-DO" heading sit in the top 160 px; the game writes the rows below that, with
+checkboxes centred 98 px from the left edge and text starting 152 px from it. Keep ruled lines faint (row spacing varies).
+`tick_mark` is revealed from left to right, so draw a check that reads in that direction. `pen` leans up and to the left in game.
 
 ### Tidy the Pens — `assets/sprites/tidy-pens/`
 | File | Size (px) | Anchor | Notes | Status |
