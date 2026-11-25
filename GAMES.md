@@ -127,11 +127,83 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 
 ## TUESDAY — Day 2 · Precision (base speed 1.15)
 
-- **Send the Email** — `send-email` ☐ · "SEND!" · timing tap: press Send the instant the attachment finishes uploading. Too early = "you forgot the attachment" fail.
-- **Sticky Note Peel** — `sticky-peel` ☐ · "PEEL!" · quick upward swipe. Too slow and it tears.
-- **Highlighter** — `highlighter` ☐ · "HIGHLIGHT!" · swipe exactly across the one important sentence and nothing else.
-- **Signature Line** — `signature` ☐ · "SIGN!" · trace your squiggle inside the dotted box without leaving it.
-- **Tape Dispenser** — `tape-dispenser` ☐ · "TAPE!" · drag the tape across the box and snap it off at the edge.
+> **Draft specs — waiting for approval. Nothing is built yet.** New sprites and sounds are listed per game here and move into
+> `ASSETS.md` when each game is built.
+
+Five kinds of precision: **timing, speed, aim, control, line.** Through a Tuesday the speed goes 1.15 → 1.75, so every game
+must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
+
+### Send the Email — `send-email` ☐
+- Verb: **"SEND!"** · Gesture: timing · Base duration: 5 s · Timeout = fail · Background: teal `#00B8C4`
+- Scene: an email window on a laptop with an attachment (`Q3_report_FINAL_v7.pdf`) uploading in a progress bar, and one big SEND button.
+- Goal: tap SEND right after the upload reaches 100 %.
+- Win: one tap on SEND while the "Attached!" window is open (it opens at 100 %).
+- Fail: tapping before 100 % ("You forgot the attachment"), missing the window (the boss writes "??? where is it"), or time out.
+- Difficulty: the window shrinks 0.9 s → 0.45 s. The upload gets uneven: it stalls and jumps, and late in the day it hangs at
+  99 % for a moment. The upload always finishes between 45 % and 65 % of the timer, so the window fits inside it.
+- Satisfying finish: the email folds into a paper plane and zooms off the screen, a "SENT ✓" pops in, the progress bar bursts
+  into sparkles. Within the first 0.15 s of the window: `sticker_perfect`.
+- Sounds: `upload_tick` (rises with progress), `upload_done` (ding), `send_whoosh`, `email_oops`, `success_jingle`.
+- Success lines: "Sent. No 'oops' follow-up needed.", "Attachment included. Legendary.", "Reply-all avoided."
+- Desktop note: click, or press Space.
+- Assets: `compose_window` 760 × 540 centre · `attachment_chip` 460 × 90 centre · `send_button` 260 × 100 centre · `paper_plane` 180 × 120 centre.
+
+### Sticky Note Peel — `sticky-peel` ☐
+- Verb: **"PEEL!"** · Gesture: flick · Base duration: 4 s · Timeout = fail · Background: bubblegum `#FF77C8`
+- Scene: a monitor edge covered by 1–3 passive-aggressive sticky notes ("WHO ATE MY YOGURT", "Per my last note…").
+- Goal: flick every note off, upward and fast.
+- Win: all notes peeled cleanly.
+- Fail: pulling a note too slowly tears it, or time runs out. (Short taps and sideways or downward moves do nothing.)
+- Difficulty: 1 → 3 notes, and the needed speed rises (about 500 → 800 px/s). Early on, a chevron arrow shows "up, fast".
+- Satisfying finish: the last note peels with a crisp *thwip*, curls and flutters away; the surface underneath shines, spotless.
+- Sounds: `note_grab`, `note_peel` (pitch rises per note), `note_tear`, `success_jingle`.
+- Success lines: "No residue. No regrets.", "Message received. And removed.", "Smooth operator."
+- Desktop note: click on a note, drag up quickly and release. You must start the flick on a note (generous area).
+- Assets: `board` 1024 × 768 top-left · `note_yellow` / `note_pink` / `note_blue` 240 × 240 top-centre (they bend from the top)
+  · `note_torn` 240 × 140 centre. *(Note text is drawn with the font.)*
+
+### Highlighter — `highlighter` ☐
+- Verb: **"HIGHLIGHT!"** · Gesture: trace · Base duration: 5 s · Timeout = fail · Background: indigo `#3D5AFE`
+- Scene: a printed memo full of dull grey sentences; one important one ("FREE CAKE AT 3 PM") is in black with a red arrow in the margin.
+- Goal: highlight that sentence from start to end, and nothing else.
+- Win: ≥ 90 % of the sentence's length covered (one stroke or several).
+- Fail: the ink strays onto another line or well past the sentence, or time runs out.
+- Difficulty: lines get tighter (allowed wobble ±40 → ±24 px) and, late in the day, the sentence starts in the middle of a line.
+- Satisfying finish: the yellow ink glows left to right, the sentence lifts off the page, big and proud, and the cap clicks onto the pen.
+- Sounds: `marker_squeak` (looping, follows stroke speed), `marker_cap`, `marker_oops`, `success_jingle`.
+- Success lines: "Key takeaway: you.", "Very important. Very yellow.", "Nobody will miss that."
+- Desktop note: click-drag. **On touch, the pen tip sits 60 px above the finger** so the ink stays visible; with a mouse it is at the cursor.
+- Assets: `memo_page` 820 × 600 centre · `marker` 80 × 220 bottom-centre (tip) · `marker_cap` 60 × 80 centre · `margin_arrow` 80 × 60 centre.
+  *(Sentences and ink are drawn by the game.)*
+
+### Signature Line — `signature` ☐
+- Verb: **"SIGN!"** · Gesture: trace · Base duration: 5 s · Timeout = fail · Background: orange `#FF8A1E`
+- Scene: a contract with a dotted signature box; inside it a faint dotted squiggle with a green start dot and a flag at the end.
+- Goal: trace the squiggle from start to end without leaving the box.
+- Win: ≥ 90 % of the squiggle traced in order, ending at the flag.
+- Fail: the ink leaves the box, or time runs out. Lifting the finger is fine: continue from where you stopped.
+- Difficulty: the squiggle gets more loops, the allowed distance from it narrows (60 → 36 px) and the box gets a bit tighter.
+- Satisfying finish: your line turns glossy ink, a flourish underline draws itself, an "APPROVED" stamp lands and the contract slides
+  into a folder.
+- Sounds: `pen_scratch` (looping, follows speed), `signature_flourish`, `ink_blot`, `stamp_thunk`, `success_jingle`.
+- Success lines: "Legally binding. Probably.", "What a signature.", "Autograph hunters take note."
+- Desktop note: click-drag along the dots.
+- Assets: `contract` 760 × 620 centre · `fountain_pen` 60 × 220 bottom-centre (tip) · `ink_blot` 140 × 120 centre
+  · `folder` 820 × 300 bottom-centre · `stamp_approved` 280 × 130 centre. *(The squiggle and ink are drawn by the game.)*
+
+### Tape Dispenser — `tape-dispenser` ☐
+- Verb: **"TAPE!"** · Gesture: drag · Base duration: 4 s · Timeout = fail · Background: lime `#A6E22E`
+- Scene: a top-down cardboard box with a gap between its flaps; a tape dispenser waits at the left end.
+- Goal: in one motion, drag the tape along the seam past the right edge, then pull down to snap it off.
+- Win: the tape reaches past the edge and is then pulled down ≥ 60 px.
+- Fail: the tape wanders off the seam (goes crooked), or time runs out. Letting go early just peels it back so you can retry.
+- Difficulty: the allowed wobble narrows (±80 → ±45 px) and late in the day the seam sits at a slant (up to 12°).
+- Satisfying finish: a loud *SNAP*, a shine runs along the smooth tape, the box does a happy hop and a "FRAGILE" sticker slaps on.
+- Sounds: `tape_pull` (looping screech, pitch follows speed), `tape_snap`, `tape_oops`, `success_jingle`.
+- Success lines: "Sealed with confidence.", "Not a single bubble.", "That box is going places."
+- Desktop note: click on the dispenser, drag right, then down.
+- Assets: `box_top` 700 × 460 centre · `dispenser` 220 × 180 centre · `tape_end` 40 × 100 centre · `sticker_fragile` 220 × 90 centre.
+  *(The tape strip is drawn by the game.)*
 
 ## WEDNESDAY — Day 3 · Drag & puzzle (base speed 1.30)
 
