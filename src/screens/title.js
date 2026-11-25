@@ -8,11 +8,19 @@ import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
 import { dev } from '../engine/dev.js';
 import { startDay } from './runner.js';
+import { createMicAsk } from './mic-ask.js';
+import { mic } from '../engine/mic.js';
+import { nav } from '../engine/nav.js';
 
 export function createTitle() {
   let t = 0;
   const squash = createSquash();
-  const start = () => { sound.play('ui_start'); startDay(1); };
+  const start = () => {
+    sound.play('ui_start');
+    // First start: ask about the microphone now, so no prompt ever interrupts a game.
+    if (mic.shouldAsk()) nav.go(createMicAsk(() => startDay(1)));
+    else startDay(1);
+  };
   const buttons = createButtons([{ label: 'START', x: 380, y: 560, run: start }]);
   return {
     background: '#FFC93C',

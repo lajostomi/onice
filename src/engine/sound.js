@@ -292,6 +292,21 @@ const RECIPES = {
   shred_crunch: (out) => { for (let i = 0; i < 16; i++) noise(out, { t: i * 0.019, dur: 0.022, vol: 0.4, ftype: 'bandpass', f: 700 + (i % 4) * 420, q: 2 }); tone(out, { type: 'sawtooth', f: 85, f2: 120, dur: 0.32, vol: 0.2, lp: 600 }); },
   shredder_burp: (out) => { tone(out, { type: 'sawtooth', f: 150, f2: 62, dur: 0.24, vol: 0.4, lp: 700, vib: 28 }); tone(out, { type: 'sine', f: 90, f2: 200, t: 0.2, dur: 0.1, vol: 0.25 }); },
   boss_gasp: (out) => { noise(out, { dur: 0.24, vol: 0.22, a: 0.14, ftype: 'bandpass', f: 800, f2: 2200, q: 2.5 }); tone(out, { type: 'triangle', f: 300, f2: 560, t: 0.04, dur: 0.2, vol: 0.14 }); },
+  // ---- Friday ----
+  reader_ok: (out) => { [0, 0.14].forEach((t) => tone(out, { type: 'square', f: 1760, t, dur: 0.09, vol: 0.22 })); },
+  reader_nope: (out) => { tone(out, { type: 'square', f: 210, dur: 0.12, vol: 0.24, lp: 1200 }); tone(out, { type: 'square', f: 165, t: 0.14, dur: 0.18, vol: 0.24, lp: 1200 }); },
+  door_open: (out) => { noise(out, { dur: 0.35, vol: 0.25, a: 0.1, ftype: 'lowpass', f: 300, f2: 2400 }); [523, 659, 784].forEach((f, i) => tone(out, { type: 'sine', f, t: 0.1 + i * 0.07, dur: 0.3, vol: 0.18 })); },
+  ink_return: (out) => { tone(out, { type: 'sine', f: 200, f2: 1100, dur: 0.22, vol: 0.4, vib: 30 }); noise(out, { t: 0.15, dur: 0.12, vol: 0.2, ftype: 'bandpass', f: 1200, f2: 4000 }); },
+  crumb_scatter: (out, o) => { for (let i = 0; i < 4; i++) noise(out, { t: i * 0.014, dur: 0.012, vol: 0.2, ftype: 'highpass', f: 3500 * o.pitch }); },
+  keys_clatter: (out) => { for (let i = 0; i < 12; i++) { const t = i * 0.032; noise(out, { t, dur: 0.018, vol: 0.28, ftype: 'bandpass', f: 2200, q: 2 }); tone(out, { type: 'sine', f: 520 + i * 90, t, dur: 0.07, vol: 0.14 }); } },
+  paper_creak: (out, o) => { noise(out, { dur: 0.09, vol: 0.32, ftype: 'bandpass', f: 700 * o.pitch, f2: 1500 * o.pitch, q: 4 }); },
+  paper_free: (out) => { noise(out, { dur: 0.34, vol: 0.4, a: 0.05, ftype: 'bandpass', f: 900, f2: 4500, q: 1.2 }); },
+  paper_rip: (out) => { for (let i = 0; i < 14; i++) noise(out, { t: i * 0.016, dur: 0.018, vol: 0.45, ftype: 'highpass', f: 1500 + i * 220 }); },
+  printer_purr: (out) => { for (let i = 0; i < 7; i++) tone(out, { type: 'sawtooth', f: 110 + (i % 2) * 28, t: i * 0.045, dur: 0.05, vol: 0.18, lp: 700 }); tone(out, { type: 'sine', f: 1047, t: 0.32, dur: 0.2, vol: 0.2 }); },
+  clock_ratchet: (out, o) => { noise(out, { dur: 0.015, vol: 0.3, ftype: 'highpass', f: 2500 }); tone(out, { type: 'square', f: 600 * o.pitch, dur: 0.03, vol: 0.14 }); },
+  clock_ding: (out) => { [1, 2.76, 5.4].forEach((m, i) => tone(out, { type: 'sine', f: 880 * m, dur: 0.8 / (1 + i * 0.7), vol: 0.3 / (1 + i) })); },
+  confetti_pop: (out) => { noise(out, { dur: 0.08, vol: 0.45, ftype: 'bandpass', f: 1200, f2: 5000 }); tone(out, { type: 'sine', f: 220, f2: 880, dur: 0.1, vol: 0.3 }); },
+
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
@@ -378,6 +393,9 @@ const LOOPS = {
   chalk_draw: friction({ base: 2600, span: 2200, q: 3, vol: 0.34, grain: 22 }),
   sneak_creep: friction({ base: 320, span: 500, q: 4, vol: 0.55, grain: 9 }),
   mouse_wiggle: friction({ base: 1500, span: 1300, q: 1.5, vol: 0.3, grain: 14 }),
+  card_slide: friction({ base: 1100, span: 1900, q: 4, vol: 0.45 }),
+  dry_scratch: friction({ base: 3800, span: 2400, q: 3, vol: 0.4, grain: 47 }),
+  wind_gust: friction({ base: 300, span: 900, q: 0.8, vol: 0.6 }),
 
   // A desk fan: soft rushing air with a slow flutter. set({ speed }) = wind strength 0..1.
   fan_hum: (out) => {
@@ -469,6 +487,13 @@ export const sound = {
     if (master) master.gain.value = state.muted ? 0 : state.volume;
   },
   toggleMute() { this.setMuted(!state.muted); return state.muted; },
+
+  /** The shared AudioContext (the microphone connects to it too). */
+  context() {
+    const c = ensureContext();
+    if (c && c.state !== 'running') c.resume();
+    return c;
+  },
 
   names() { return Object.keys(RECIPES); },
   loopNames() { return Object.keys(LOOPS); },

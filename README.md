@@ -30,13 +30,21 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 ## How a day works
 
-Monday to Thursday are fully built. Reach each next day with **NEXT DAY**, or from the DEV panel
+All five days (25 games) are built. Reach each next day with **NEXT DAY**, or from the DEV panel
 (the proper day-select screen comes in step 9).
 
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
 speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).
 3 coffees: a fail loses one, 0 = burnout. The first game that crosses 12:30 triggers lunch (+1 coffee).
-Until real games exist for a day, the dummy `test-tap` game stands in (see `src/games/registry.js`).
+Friday's 15th game is always Turn the Clock.
+
+## Microphone (Friday: Dust the Keyboard)
+
+- The first press of **START** shows a card: **Allow** or **No thanks** (Enter / Esc). Only loudness is measured; nothing is recorded or sent.
+- Rubbing the keys or mashing **Space** always works too.
+- It needs `localhost` or HTTPS, so on the iPad over Wi-Fi the card is skipped until the game is published (step 12).
+- In `?dev`, **Test mic** grants permission and shows the live level (and the room noise) for tuning.
+  Starting a day from the DEV panel does not ask by itself.
 
 ## Dev pages
 

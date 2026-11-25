@@ -307,6 +307,51 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 | `mug_cosy` | 180 × 200 | centre | Steaming mug | 🤖 |
 *(Speech bubbles are drawn by the game.)*
 
+## Friday
+
+### Swipe the Magnet Card — `assets/sprites/swipe-card/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `reader_back` | 860 × 300 | centre | Back of the card reader with the dark slot | 🤖 |
+| `reader_front` | 860 × 140 | centre | Front lip; covers the lower part of the badge | 🤖 |
+| `badge_swipe` | 220 × 150 | centre | Your badge | 🤖 |
+| `door_evening` | 360 × 420 | bottom-centre | Open door onto a golden evening (win) | 🤖 |
+*(The speed gauge, reader light and "GRANTED" stamp are drawn by the game.)*
+
+### Revive the Pen — `assets/sprites/revive-pen/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `scrap_paper` | 760 × 540 | centre | Torn lined paper | 🤖 |
+| `ballpoint` | 60 × 240 | bottom-centre | Anchor at the tip | 🤖 |
+*(Scratches, ink and the final flourish are drawn by the game.)*
+
+### Dust the Keyboard — `assets/sprites/dust-keyboard/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `keyboard` | 880 × 400 | centre | 4 rows × 10 keys, 66 × 58, starting at (36, 36), step 76 × 68, rows shifted 14 px: the win lights sit on these | 🤖 |
+| `crumb_a` | 48 × 48 | centre |  | 🤖 |
+| `crumb_b` | 48 × 48 | centre |  | 🤖 |
+| `crumb_c` | 48 × 48 | centre |  | 🤖 |
+*(Wind streaks, key lights and the pink "sticky" dot are drawn by the game.)*
+
+### Printer Jam — `assets/sprites/printer-jam/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `printer_body` | 760 × 420 | centre | Slot at y 312; screen centred at (185, 190) | 🤖 |
+| `jam_sheet` | 320 × 380 | **top-centre** | Crumpled sheet | 🤖 |
+| `jam_sheet_torn` | 320 × 200 | **top-centre** | Ragged bottom edge | 🤖 |
+| `print_smiley` | 260 × 220 | **top-centre** | Fresh print after a win | 🤖 |
+*(The screen text and swing dots are drawn by the game.)*
+
+### Turn the Clock — `assets/sprites/turn-clock/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `wall_clock` | 520 × 520 | centre | Face with numbers; pivot in the middle | 🤖 |
+| `hand_hour` | 36 × 190 | bottom-centre | Pivot at bottom-centre, points up | 🤖 |
+| `hand_minute` | 24 × 230 | bottom-centre | Pivot at bottom-centre, points up | 🤖 |
+| `work_bag` | 240 × 200 | bottom-centre | Packed and impatient | 🤖 |
+*(The green 5 o'clock wedge, sunset and confetti are drawn by the game.)*
+
 ---
 
 ## Fonts — `assets/fonts/`
@@ -426,3 +471,23 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `hang_up_click` | end-call |  |
 | `tile_blink` | end-call |  |
 | `one_more_thing` | end-call |  |
+
+### Friday
+| Name | Game | Notes |
+|---|---|---|
+| `card_slide` 🔁 | swipe-card | Follows swipe speed (synth only) |
+| `reader_ok` | swipe-card |  |
+| `reader_nope` | swipe-card |  |
+| `door_open` | swipe-card |  |
+| `dry_scratch` 🔁 | revive-pen | Follows scribble speed (synth only) |
+| `ink_return` | revive-pen | Also uses `signature_flourish` |
+| `wind_gust` 🔁 | dust-keyboard | Rub / Space only; silent while blowing (synth only) |
+| `crumb_scatter` | dust-keyboard |  |
+| `keys_clatter` | dust-keyboard |  |
+| `paper_creak` | printer-jam | Rises with each swing |
+| `paper_free` | printer-jam |  |
+| `paper_rip` | printer-jam |  |
+| `printer_purr` | printer-jam |  |
+| `clock_ratchet` | turn-clock | One per quarter hour, rising |
+| `clock_ding` | turn-clock |  |
+| `confetti_pop` | turn-clock |  |

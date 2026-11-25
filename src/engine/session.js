@@ -27,8 +27,9 @@ export function clockLabel(minutes) {
 /**
  * 3 shuffled passes through the day's games, never the same game twice in a row.
  * (If a day has only one game, repeats are unavoidable and allowed.)
+ * `finaleId`: that game is moved to the very end of the day.
  */
-export function buildQueue(ids, rng) {
+export function buildQueue(ids, rng, finaleId = null) {
   const passes = Math.ceil(GAMES_PER_DAY / ids.length);   // 5 games → 3 passes
   const queue = [];
   for (let p = 0; p < passes; p++) {
@@ -37,18 +38,24 @@ export function buildQueue(ids, rng) {
     if (ids.length > 1 && queue.length && pass[0] === queue[queue.length - 1]) {
       [pass[0], pass[1]] = [pass[1], pass[0]];
     }
+    if (finaleId && p === passes - 1) {
+      const at = pass.indexOf(finaleId), end = pass.length - 1;
+      [pass[at], pass[end]] = [pass[end], pass[at]];
+      // The swap can recreate a repeat at the seam; the first two games are free to trade places.
+      if (pass.length > 2 && queue.length && pass[0] === queue[queue.length - 1]) [pass[0], pass[1]] = [pass[1], pass[0]];
+    }
     queue.push(...pass);
   }
   return queue.slice(0, GAMES_PER_DAY);
 }
 
 /** A fresh run of one day. */
-export function createSession({ day, ids, seed }) {
+export function createSession({ day, ids, seed, finaleId = null }) {
   const rng = createRng(seed);
   return {
     day,
     seed,
-    queue: buildQueue(ids, rng),
+    queue: buildQueue(ids, rng, finaleId),
     gameIndex: 0,
     clock: DAY_START,
     coffees: MAX_COFFEE,

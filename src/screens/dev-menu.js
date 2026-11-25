@@ -6,6 +6,7 @@ import { nav } from '../engine/nav.js';
 import { ALL_GAMES } from '../games/registry.js';
 import { startDay, startSingle } from './runner.js';
 import { createTitle } from './title.js';
+import { mic } from '../engine/mic.js';
 
 export function createDevMenu() {
   const el = document.createElement('details');
@@ -25,6 +26,7 @@ export function createDevMenu() {
     <label><input type="checkbox" id="dv-fps"> show FPS</label>
     <label><input type="checkbox" id="dv-trail"> pointer trail</label>
     <label><input type="checkbox" id="dv-badge"> skip badge-in</label>
+    <div class="row"><button id="dv-mic">Test mic</button><b id="dv-mic-v">off</b></div>
     <button id="dv-title">Title screen</button>
     <small>Keys: N next · W win · F fail</small>`;
   const style = document.createElement('style');
@@ -57,6 +59,18 @@ export function createDevMenu() {
   $('dv-trail').onchange = (e) => { dev.showTrail = e.target.checked; blur(); };
   $('dv-badge').checked = dev.skipBadge;
   $('dv-badge').onchange = (e) => { dev.skipBadge = e.target.checked; blur(); };
+  // Live microphone readout for tuning (also grants the permission without going through the title).
+  let listening = null, readout = 0;
+  $('dv-mic').onclick = async () => {
+    blur();
+    if (listening) { listening.stop(); listening = null; clearInterval(readout); $('dv-mic-v').textContent = 'off'; return; }
+    if (!(await mic.request())) { $('dv-mic-v').textContent = 'not available'; return; }
+    listening = mic.listen();
+    readout = setInterval(() => {
+      const level = listening.level(), { rms, floor } = listening.raw();
+      $('dv-mic-v').textContent = `${level.toFixed(2)} (${rms.toFixed(3)} / room ${floor.toFixed(3)})`;
+    }, 100);
+  };
   $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
   return el;
 }

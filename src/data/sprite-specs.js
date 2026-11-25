@@ -181,4 +181,32 @@ export const SPRITE_SPECS = {
   'end-call/caller_c': { w: 240, h: 180, anchor: C },
   'end-call/end_button': { w: 150, h: 150, anchor: C },
   'end-call/mug_cosy': { w: 180, h: 200, anchor: C },
+
+  // ---- Friday: Swipe the Magnet Card ----
+  'swipe-card/reader_back': { w: 860, h: 300, anchor: C },
+  'swipe-card/reader_front': { w: 860, h: 140, anchor: C },
+  'swipe-card/badge_swipe': { w: 220, h: 150, anchor: C },
+  'swipe-card/door_evening': { w: 360, h: 420, anchor: BC },
+
+  // ---- Friday: Revive the Pen ----
+  'revive-pen/scrap_paper': { w: 760, h: 540, anchor: C },
+  'revive-pen/ballpoint': { w: 60, h: 240, anchor: BC },
+
+  // ---- Friday: Dust the Keyboard ----
+  'dust-keyboard/keyboard': { w: 880, h: 400, anchor: C },
+  'dust-keyboard/crumb_a': { w: 48, h: 48, anchor: C },
+  'dust-keyboard/crumb_b': { w: 48, h: 48, anchor: C },
+  'dust-keyboard/crumb_c': { w: 48, h: 48, anchor: C },
+
+  // ---- Friday: Printer Jam ----
+  'printer-jam/printer_body': { w: 760, h: 420, anchor: C },
+  'printer-jam/jam_sheet': { w: 320, h: 380, anchor: TC },
+  'printer-jam/jam_sheet_torn': { w: 320, h: 200, anchor: TC },
+  'printer-jam/print_smiley': { w: 260, h: 220, anchor: TC },
+
+  // ---- Friday: Turn the Clock ----
+  'turn-clock/wall_clock': { w: 520, h: 520, anchor: C },
+  'turn-clock/hand_hour': { w: 36, h: 190, anchor: BC },
+  'turn-clock/hand_minute': { w: 24, h: 230, anchor: BC },
+  'turn-clock/work_bag': { w: 240, h: 200, anchor: BC },
 };

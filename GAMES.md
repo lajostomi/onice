@@ -396,12 +396,12 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 ## FRIDAY — Day 5 · Hardware & special inputs (base speed 1.60)
 
 Five bits of stubborn office hardware: **speed, force, breath, patience, release.** Through a Friday the speed goes 1.60 → 2.20,
-so every game must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s). *(Draft, awaiting approval.)*
+so every game must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
 
 **Week ending:** Friday keeps the usual 3 shuffled passes, and the third pass is reordered so that **Turn the Clock is game 15**.
 It still shows up earlier in the day as a normal game.
 
-### Swipe the Magnet Card — `swipe-card` ☐
+### Swipe the Magnet Card — `swipe-card` ☑
 - Verb: **"SWIPE!"** · Gesture: swipe · Base duration: 5 s · Timeout = fail · Background: steel blue `#3A7CA5`
 - Scene: a chunky card reader with a long slot across the screen, your badge waiting at its left end, and a speed gauge with a green zone.
 - Goal: drag the badge through the slot at the right speed.
@@ -415,8 +415,10 @@ It still shows up earlier in the day as a normal game.
 - Desktop note: click the badge, drag right and release.
 - Assets: `reader_back` 860 × 300 centre · `reader_front` 860 × 140 centre (covers the lower half of the card) · `badge_swipe` 220 × 150 centre
   · `door_evening` 360 × 420 bottom-centre. *(The gauge and light are drawn by the game.)*
+- **As built:** the badge travels 624 px; the zone is judged on the average speed of the whole pass. Worn reader above difficulty 0.65
+  shifts the zone by ×0.85–1.2. Grab within 160 px of the badge. Chevrons show the direction before the first try.
 
-### Revive the Pen — `revive-pen` ☐
+### Revive the Pen — `revive-pen` ☑
 - Verb: **"SCRIBBLE!"** · Gesture: rub · Base duration: 4 s · Timeout = fail · Background: mustard `#E0A100`
 - Scene: a scrap of paper full of dry grey scratches, and a ballpoint pen that follows the finger.
 - Goal: scribble hard and fast until the ink comes back.
@@ -428,8 +430,10 @@ It still shows up earlier in the day as a normal game.
 - Success lines: "It lives!", "Never give up on a pen.", "Ink-redible."
 - Desktop note: click-drag back and forth. On touch the nib sits 60 px above the finger.
 - Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(Scratches and ink are drawn by the game.)*
+- **As built:** ink needed = `lerp(2200, 3800)` px, capped at about 980 px per second of timer; "fast" = 450 → 750 px/s. Slow movement counts
+  a fifth; 10 % of the meter leaks per idle second. On touch the nib sits 60 px above the finger.
 
-### Dust the Keyboard — `dust-keyboard` ☐
+### Dust the Keyboard — `dust-keyboard` ☑
 - Verb: **"BLOW!"** · Gesture: mic (fallback rub / Space) · Base duration: 5 s · Timeout = fail · Background: grape `#5B2A86`
 - Scene: a big keyboard buried in crumbs, with a "BLOW" wind meter when the mic is on, or "RUB or SPACE" when it isn't.
 - Goal: clear the crumbs.
@@ -440,12 +444,15 @@ It still shows up earlier in the day as a normal game.
 - Sounds: `wind_gust` (looping), `crumb_scatter`, `keys_clatter`, `success_jingle`.
 - Success lines: "Crumb-free zone.", "Your keyboard can breathe.", "Lunch evidence: destroyed."
 - Desktop note: **all three work at once**, so the mic is never required: blow, drag back and forth over the keys, or mash Space.
-- Mic behaviour: on starting Friday a card asks "Use the microphone?" with **Allow** and **No thanks**, so the browser prompt never appears
-  in the middle of a timer. Only loudness is measured; nothing is recorded, stored or sent. Without permission or HTTPS the game simply
-  shows the fallback. Games get `api.mic.level()` (0–1) and never touch the browser themselves. A dev readout shows the live level for tuning.
+- Mic behaviour: on starting the game (the first press of START) a card asks "Use the microphone?" with **Allow** and **No thanks**, so the
+  browser prompt never appears in the middle of a timer. Only loudness is measured; nothing is recorded, stored or sent. Without permission or HTTPS the game simply
+  shows the fallback. Games call `api.mic.listen()` for a level (0–1) and never touch the browser themselves. A dev readout shows the live level for tuning.
 - Assets: `keyboard` 880 × 400 centre · `crumb_a` / `crumb_b` / `crumb_c` 48 × 48 centre. *(Wind streaks and the key lights are drawn by the game.)*
+- **As built:** 40 → 70 crumbs; sticky ones (pink dot) are the first 16 % above difficulty 0.6. Space clears all crumbs in 5 → 8 presses
+  (never more than 3.2 per second of timer). Full-strength blowing needs 40 % of the timer. Rubbing clears a 105 px brush.
+  The microphone is only open while this game is on screen, with a 500 Hz low-pass so the game's own sounds are mostly ignored.
 
-### Printer Jam — `printer-jam` ☐
+### Printer Jam — `printer-jam` ☑
 - Verb: **"UNJAM!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: brick `#C1292E`
 - Scene: a groaning printer with a crumpled sheet sticking out of its slot and a blinking "PAPER JAM" screen.
 - Goal: wiggle the sheet left and right while pulling it down.
@@ -457,8 +464,10 @@ It still shows up earlier in the day as a normal game.
 - Success lines: "You are the IT department now.", "Not a single tear.", "PC LOAD: HAPPY."
 - Desktop note: click the sheet and drag in a zig-zag.
 - Assets: `printer_body` 760 × 420 centre · `jam_sheet` 320 × 380 top-centre · `jam_sheet_torn` 320 × 200 top-centre · `print_smiley` 260 × 220 top-centre.
+- **As built:** swings = `lerp(4, 8)`, capped at 2.8 per second of timer; a swing is 50 px the other way. Tearing: ≥ 100 px nearly straight
+  down at ≥ 1500 → 1000 px/s. You can drag anywhere. Dots at the right show progress.
 
-### Turn the Clock — `turn-clock` ☐
+### Turn the Clock — `turn-clock` ☑
 - Verb: **"TURN!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: sunset `#FF6B35`
 - Scene: a huge wall clock reading earlier in the afternoon, with a marked 5 and a bag already packed beneath it.
 - Goal: drag the hour hand round to 5 PM and let go.
@@ -471,3 +480,5 @@ It still shows up earlier in the day as a normal game.
 - Success lines: "Time flies when you push it.", "See you Monday.", "Clocked out. Spiritually."
 - Desktop note: click-drag around the clock.
 - Assets: `wall_clock` 520 × 520 centre · `hand_hour` 36 × 190 bottom-centre · `hand_minute` 24 × 230 bottom-centre · `work_bag` 240 × 200 bottom-centre.
+- **As built:** the hand starts at 2 PM → 11 AM; the zone is ±12° → ±6° and shown as a green wedge. The hand turns as far as the finger circles
+  (grab within 340 px of the centre). Stiff above difficulty 0.65. `finale: true` makes it game 15.

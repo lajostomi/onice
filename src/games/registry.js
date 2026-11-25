@@ -22,6 +22,11 @@ import lastPizza from './last-pizza.js';
 import fakeBusy from './fake-busy.js';
 import sendHeart from './send-heart.js';
 import endCall from './end-call.js';
+import swipeCard from './swipe-card.js';
+import revivePen from './revive-pen.js';
+import dustKeyboard from './dust-keyboard.js';
+import printerJam from './printer-jam.js';
+import turnClock from './turn-clock.js';
 import testTap from './test-tap.js';
 
 export const ALL_GAMES = [
@@ -29,6 +34,7 @@ export const ALL_GAMES = [
   sendEmail, stickyPeel, highlighter, signature, tapeDispenser,    // Tuesday
   calendarTetris, cableUntangle, boxArrow, paperToss, paperShredder,   // Wednesday
   elevatorClose, lastPizza, fakeBusy, sendHeart, endCall,          // Thursday
+  swipeCard, revivePen, dustKeyboard, printerJam, turnClock,       // Friday
   testTap,
 ];
 

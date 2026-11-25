@@ -10,6 +10,7 @@ import * as spriteApi from '../engine/sprites.js';
 import * as fxApi from '../engine/fx.js';
 import { shake, ease } from '../engine/fx.js';
 import { sound } from '../engine/sound.js';
+import { mic } from '../engine/mic.js';
 import * as textApi from '../engine/text.js';
 import { drawDisplayText } from '../engine/text.js';
 import { createRng } from '../engine/rng.js';
@@ -41,7 +42,7 @@ export async function startDay(day) {
   const games = gamesForDay(day);
   await loadSprites(spritesFor(games)).finally(() => { starting = false; });
   const seed = dev.seed ?? ((Math.random() * 2 ** 31) | 0);
-  const session = createSession({ day, ids: games.map((g) => g.id), seed });
+  const session = createSession({ day, ids: games.map((g) => g.id), seed, finaleId: games.find((g) => g.finale)?.id });
   nav.go(createRunner(session, 'day'));
 }
 
@@ -113,6 +114,8 @@ export function createRunner(s, mode) {
       rng: createRng(s.seed + rounds++ * 7919),        // same seed + same round = same game, so bugs can be replayed
       sprites: spriteApi, sound, fx: fxApi, text: textApi,
       width: W, height: H, duration,
+      mic,                                             // loudness only; see engine/mic.js
+      finale: !single && s.gameIndex === GAMES_PER_DAY - 1,   // true for the day's last game
       // Games must not touch the DOM, so off-screen canvases come from here.
       createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
       win: () => resolve('win'), fail: () => resolve('fail'),
