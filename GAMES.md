@@ -248,7 +248,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click-drag the plug.
 - Assets: `desk_back` 1024 × 768 top-left · `plug` 140 × 90 centre · `socket` 150 × 150 centre · `spark` 140 × 140 centre
   · `monitor_mini` 200 × 160 centre. *(Cables are drawn by the game.)*
-- **As built:** each obstacle is a pair of cables (above and below) with an opening of 260 → 175 px; 1 / 2 / 3 obstacles; the last one sways ±45 px above difficulty 0.7. Only the plug collides (34 px radius); your own cable passes behind. Grab within 100 px; on touch the plug rides 70 px above the finger.
+- **As built:** each obstacle is a pair of cables (above and below) with an opening of 260 → 175 px; 1 / 2 / 3 obstacles; the last one sways ±45 px above difficulty 0.7. Only the plug collides (34 px radius); Grab within 100 px; on touch the plug rides 70 px above the finger.
+  **Changed after playtest:** your cable now lies along the path you drag the plug (instead of a fresh curve behind it), so it threads the
+  openings. Dragging back over it reels the loop in; a swaying cable nudges it along.
 
 ### Box & Arrow — `box-arrow` ☑
 - Verb: **"CONNECT!"** · Gesture: trace · Base duration: 4 s · Timeout = fail · Background: purple `#9B4DFF`
@@ -266,20 +268,24 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - **As built:** 0 → 3 obstacle boxes at separate heights; PROFIT drifts ±70 px above difficulty 0.75. **Differs from the draft:** it wins the moment the line reaches PROFIT (no need to lift).
 
 ### Paper Toss — `paper-toss` ☑
-- Verb: **"TOSS!"** · Gesture: flick · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
+- Verb: **"TOSS!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
 - Scene: a crumpled paper ball in the foreground, a bin across the office, and a desk fan blowing sideways.
-- Goal: flick the ball into the bin, allowing for the wind.
+- Goal: aim the ball into the bin, minding the wind.
 - Win: one ball lands in the bin.
 - Fail: you miss with every ball (3 early, 2 late in the day), or time out.
-- Difficulty: the wind gets stronger and the fan starts sweeping back and forth; the bin shrinks a little. Early on, a faint dotted
-  arc previews the flight while you drag. Aim is forgiving: near misses rim in.
+- Difficulty: the wind gets stronger, the calm gets shorter and the bin shrinks a little. While you drag, a dotted line shows the flight
+  (only its first part late in the day). The fan regularly turns away; a bar above it shows when. Aim is forgiving: near misses rim in.
 - Satisfying finish: *swish*, the bin wobbles, confetti paper bursts out and "NOTHING BUT BIN" slams in.
 - Sounds: `paper_crumple`, `paper_whoosh`, `bin_swish`, `paper_miss`, `fan_hum` (looping), `success_jingle`.
 - Success lines: "Nothing but bin.", "The office goes wild. Quietly.", "Wasted talent. Literally."
-- Desktop note: click on the ball, drag toward the bin and release; the speed of the release sets the distance.
+- Desktop note: click on the ball, drag toward the bin and release; the length of the drag sets the distance.
 - Assets: `office_floor` 1024 × 768 top-left · `paper_ball` 110 × 110 centre · `bin_back` 220 × 260 bottom-centre
-  · `bin_front` 220 × 200 bottom-centre · `fan` 220 × 280 bottom-centre · `fan_blades` 160 × 160 centre.
-- **As built:** flick direction aims; distance follows the square root of speed (1300 px/s lands exactly at the bin), minimum 380 px/s. Rim-in radius 112 → 82 px; wind drift 45 → 170 px, sweeping above 0.65; 3 balls below difficulty 0.55, then 2. Hit or miss is decided at release.
+  · `bin_front` 220 × 200 bottom-centre · `fan` / `fan_back` 220 × 280 bottom-centre · `fan_blades` 160 × 160 centre.
+- **As built:** the ball flies 2.2 × as far as you drag (minimum 40 px, upward). The line bends with the wind as it is right now; a landing ring
+  shows below difficulty 0.65 and turns green on target below 0.5. Late in the day only the first 62 % of the line is drawn.
+  The fan's cycle (windy → turning → calm → turning) lasts 70 % of the timer (1.7–3 s); calm is 36 % → 26 % of it, and the first turn
+  comes at 16–26 % of the timer. Rim-in radius 112 → 82 px; wind drift 55 → 175 px; 3 balls below difficulty 0.55, then 2.
+  **Changed after playtest:** drag-to-aim with a visible line replaced flicking; the sweeping fan became a clear turn-away routine.
 
 ### Paper Shredder — `paper-shredder` ☑
 - Verb: **"SHRED!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: raspberry `#D7385E`
@@ -357,6 +363,7 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - **As built:** "moving" = the pointer covered at least 18 → 52 px within the last 0.2 s, on the pad (30 px margin). The ring empties in 1.0 → 0.6 s and refills
   in about 0.3 s. The grace is 0.6 s, or a quarter of the timer if that is shorter. The pad shrinks to 65 % above difficulty 0.6. On touch the mouse
   sits 56 px above the finger.
+  **Changed after playtest:** `mouse_wiggle` is now a slow, soft swoosh that swells about 1.3 times a second.
 
 ### Send a Heart — `send-heart` ☑
 - Verb: **"REACT!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: hot pink `#FF3D8B`

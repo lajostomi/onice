@@ -1,7 +1,8 @@
 // CABLE UNTANGLE — drag the plug to its socket without touching the other cables.  (Wednesday · gesture: drag)
 //
 // Same structure as wipe-monitor.js. Every obstacle is a pair of cables (one from above, one from below)
-// with an opening between them. Only the plug collides; your own cable just trails behind.
+// with an opening between them. Your own cable lies exactly along the path you dragged the plug, so it
+// threads through the openings and never crosses another cable. Dragging back over it reels it in.
 
 const START_X = 150, SOCKET_X = 862;
 const PLUG_R = 34;              // collision radius of the plug (smaller than the art: forgiving)
@@ -9,6 +10,9 @@ const CABLE_R = 11;
 const GRAB_R = 100;
 const TOUCH_LIFT = 70;          // on touch the plug rides above the finger
 const REACH = 62;               // this close to the socket = connected
+const SPACING = 6;              // px between the remembered points of your cable
+const REEL = 22;                // coming this close to your own cable reels the loop in
+const KEEP = 70;                // ...but never the freshest bit behind the plug
 const FINISH = 0.6;
 const COLOURS = ['#FF4B3E', '#3DDC97', '#FF77C8'];
 const XS = { 1: [512], 2: [400, 630], 3: [345, 515, 685] };
@@ -50,6 +54,31 @@ export default {
     const plug = { x: start.x, y: start.y };
     let contact = null, powered = false;
     const particles = fx.createParticles();
+
+    // Your cable: it starts as a droopy curve from the left edge and then remembers where the plug went.
+    const trail = (() => {
+      const a = { x: -30, y: start.y + 60 }, b = start;
+      const c1 = { x: lerp(a.x, b.x, 0.35), y: a.y + 110 }, c2 = { x: b.x - 110, y: b.y };
+      return Array.from({ length: 31 }, (_, i) => {
+        const u = i / 30, m = 1 - u;
+        return { x: m * m * m * a.x + 3 * m * m * u * c1.x + 3 * m * u * u * c2.x + u * u * u * b.x,
+                 y: m * m * m * a.y + 3 * m * m * u * c1.y + 3 * m * u * u * c2.y + u * u * u * b.y };
+      });
+    })();
+
+    /** Remember the plug's new position (and reel in any loop it just closed). */
+    function lay() {
+      const end = trail[trail.length - 1];
+      if (Math.hypot(plug.x - end.x, plug.y - end.y) < SPACING) return;
+      let back = 0, cut = -1;
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const q = trail[i], next = trail[i + 1] ?? plug;
+        back += Math.hypot(next.x - q.x, next.y - q.y);
+        if (back > KEEP && Math.hypot(plug.x - q.x, plug.y - q.y) < REEL) cut = i;
+      }
+      if (cut >= 0) trail.length = cut + 1;
+      trail.push({ x: plug.x, y: plug.y });
+    }
 
     /** The two cables of an obstacle, each as a list of points. */
     function cablesOf(w) {
@@ -93,6 +122,7 @@ export default {
       for (let s = 1; s <= steps && phase === 'play'; s++) {
         plug.x = clamp(lerp(from.x, x, s / steps), 70, 960); plug.y = clamp(lerp(from.y, y, s / steps), 90, 690);
         check();
+        lay();
       }
     }
 
@@ -104,14 +134,18 @@ export default {
       }
     }
 
-    /** Your own cable: a droopy curve from the left edge to the back of the plug. */
+    /** Your cable as drawn: smoothed, and nudged along if a swaying cable moves into it. */
     function ownCable() {
-      const a = { x: -30, y: start.y + 60 }, b = { x: plug.x - 60, y: plug.y };
-      return Array.from({ length: 25 }, (_, i) => {
-        const u = i / 24, m = 1 - u;
-        const c1 = { x: lerp(a.x, b.x, 0.35), y: a.y + 120 }, c2 = { x: b.x - 90, y: b.y };
-        return { x: m * m * m * a.x + 3 * m * m * u * c1.x + 3 * m * u * u * c2.x + u * u * u * b.x,
-                 y: m * m * m * a.y + 3 * m * m * u * c1.y + 3 * m * u * u * c2.y + u * u * u * b.y };
+      const pts = trail.concat({ x: plug.x, y: plug.y });
+      return pts.map((q, i) => {
+        const a = pts[i - 1] ?? q, b = pts[i + 1] ?? q;
+        let x = (a.x + q.x * 2 + b.x) / 4, y = (a.y + q.y * 2 + b.y) / 4;
+        for (const w of walls) {
+          if (!w.sway) continue;
+          const near = clamp((90 - Math.abs(x - w.x)) / 45, 0, 1);
+          if (near > 0) y = lerp(y, clamp(y, w.gy - opening / 2 + 34, w.gy + opening / 2 - 34), near);
+        }
+        return { x, y };
       });
     }
 
@@ -121,6 +155,8 @@ export default {
       get socket() { return socket; },
       get walls() { return walls.map((w) => ({ x: w.x, gy: w.gy, lean: w.lean, sway: w.sway })); },
       get opening() { return opening; },
+      get tail() { return ownCable(); },
+      get obstacles() { return walls.flatMap(cablesOf); },
 
       update(dt) {
         t += dt; if (phase !== 'play') endT += dt;
@@ -138,7 +174,6 @@ export default {
 
       draw(g) {
         draw(g, 'cable-untangle/desk_back', 0, 0);
-        // Your own cable lies behind the others, so it never looks like it is touching them.
         const mine = ownCable();
         stroke(g, mine, '#FFC93C', 18);
         if (phase === 'win') {                                  // power runs along your cable

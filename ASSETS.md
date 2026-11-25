@@ -236,8 +236,9 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 | `bin_back` | 220 × 260 | bottom-centre | Inside and rim; the ball drops between back and front | 🤖 |
 | `bin_front` | 220 × 200 | bottom-centre | Front wall | 🤖 |
 | `fan` | 220 × 280 | bottom-centre | Stand and ring; ring centre 190 px above the bottom | 🤖 |
+| `fan_back` | 220 × 280 | bottom-centre | The same fan seen from behind (while it faces the wall) | 🤖 |
 | `fan_blades` | 160 × 160 | centre | Spins | 🤖 |
-*(Wind streaks and the preview arc are drawn by the game.)*
+*(Wind streaks, the aiming line and the fan bar are drawn by the game. The fan is squashed sideways to look like it turns.)*
 
 ### Paper Shredder — `assets/sprites/paper-shredder/`
 | File | Size (px) | Anchor | Notes | Status |
@@ -458,7 +459,7 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `caught_gasp` | last-pizza |  |
 | `cheese_stretch` | last-pizza |  |
 | `chomp` | last-pizza |  |
-| `mouse_wiggle` 🔁 | fake-busy | While the mouse counts as moving (synth only) |
+| `mouse_wiggle` 🔁 | fake-busy | Slow soft swoosh while the mouse counts as moving (synth only) |
 | `status_warning` | fake-busy |  |
 | `status_away` | fake-busy |  |
 | `boss_approve` | fake-busy |  |

@@ -392,7 +392,28 @@ const LOOPS = {
 
   chalk_draw: friction({ base: 2600, span: 2200, q: 3, vol: 0.34, grain: 22 }),
   sneak_creep: friction({ base: 320, span: 500, q: 4, vol: 0.55, grain: 9 }),
-  mouse_wiggle: friction({ base: 1500, span: 1300, q: 1.5, vol: 0.3, grain: 14 }),
+  // A mouse gliding on its pad: soft air that swells and fades slowly, about once a second.
+  mouse_wiggle: (out) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 520; flt.Q.value = 1.4;
+    const swell = ctx.createGain(); swell.gain.value = 0.6;
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 1.3;
+    const sweep = ctx.createGain(); sweep.gain.value = 260;      // the pitch glides up and down...
+    const breathe = ctx.createGain(); breathe.gain.value = 0.4;  // ...and the volume with it
+    lfo.connect(sweep).connect(flt.frequency); lfo.connect(breathe).connect(swell.gain);
+    src.connect(flt).connect(swell).connect(gain).connect(out); src.start(); lfo.start();
+    return {
+      set({ speed = 0 }) {
+        const k = Math.min(1, Math.max(0, speed));
+        gain.gain.setTargetAtTime(k * 0.75, ctx.currentTime, k ? 0.14 : 0.22);     // eases in and out
+      },
+      stop() {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+        setTimeout(() => { try { src.stop(); lfo.stop(); } catch (_) { /* already stopped */ } }, 450);
+      },
+    };
+  },
   card_slide: friction({ base: 1100, span: 1900, q: 4, vol: 0.45 }),
   dry_scratch: friction({ base: 3800, span: 2400, q: 3, vol: 0.4, grain: 47 }),
   wind_gust: friction({ base: 300, span: 900, q: 0.8, vol: 0.6 }),
