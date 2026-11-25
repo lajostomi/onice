@@ -395,8 +395,79 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 
 ## FRIDAY — Day 5 · Hardware & special inputs (base speed 1.60)
 
-- **Swipe the Magnet Card** — `swipe-card` ☐ · "SWIPE!" · swipe the badge through the reader at the right speed (not too fast, not too slow).
-- **Revive the Pen** — `revive-pen` ☐ · "SCRIBBLE!" · scribble hard until the ink comes back.
-- **Dust the Keyboard** — `dust-keyboard` ☐ · "BLOW!" · blow into the mic to clear the crumbs. *Fallback: rub fast / mash Space.*
-- **Printer Jam** — `printer-jam` ☐ · "UNJAM!" · wiggle the stuck paper out without tearing it. *(Claude's suggestion for game #25 — swap freely.)*
-- **Turn the Clock** — `turn-clock` ☐ · "TURN!" · rotate the clock hand to 5 PM. Always the **last game of the week**. The weekend begins.
+Five bits of stubborn office hardware: **speed, force, breath, patience, release.** Through a Friday the speed goes 1.60 → 2.20,
+so every game must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s). *(Draft, awaiting approval.)*
+
+**Week ending:** Friday keeps the usual 3 shuffled passes, and the third pass is reordered so that **Turn the Clock is game 15**.
+It still shows up earlier in the day as a normal game.
+
+### Swipe the Magnet Card — `swipe-card` ☐
+- Verb: **"SWIPE!"** · Gesture: swipe · Base duration: 5 s · Timeout = fail · Background: steel blue `#3A7CA5`
+- Scene: a chunky card reader with a long slot across the screen, your badge waiting at its left end, and a speed gauge with a green zone.
+- Goal: drag the badge through the slot at the right speed.
+- Win: one full pass whose average speed is inside the green zone.
+- Fail: time runs out. A pass that is too fast or too slow beeps ("TOO FAST!") and the badge slides back for another try, as does letting go early.
+- Difficulty: the green zone narrows (about 500–1500 → 750–1150 px/s). Above 0.65 the slot is worn: the zone moves faster or slower for each game,
+  and the gauge is the only clue.
+- Satisfying finish: the light turns green, a double *BEEP*, the door behind swings open onto a golden evening and a "GRANTED" stamp lands.
+- Sounds: `card_slide` (looping, follows speed), `reader_ok`, `reader_nope`, `door_open`, `success_jingle`.
+- Success lines: "First try. Allegedly.", "Smooth as a Friday.", "Access: granted. Respect: earned."
+- Desktop note: click the badge, drag right and release.
+- Assets: `reader_back` 860 × 300 centre · `reader_front` 860 × 140 centre (covers the lower half of the card) · `badge_swipe` 220 × 150 centre
+  · `door_evening` 360 × 420 bottom-centre. *(The gauge and light are drawn by the game.)*
+
+### Revive the Pen — `revive-pen` ☐
+- Verb: **"SCRIBBLE!"** · Gesture: rub · Base duration: 4 s · Timeout = fail · Background: mustard `#E0A100`
+- Scene: a scrap of paper full of dry grey scratches, and a ballpoint pen that follows the finger.
+- Goal: scribble hard and fast until the ink comes back.
+- Win: the ink meter is full.
+- Fail: time runs out. Slow movement barely fills the meter, and it leaks a little while you stop.
+- Difficulty: more scribbling needed (about 2200 → 3800 px of fast travel, capped by the timer) and a higher speed threshold.
+- Satisfying finish: a glossy blue line bursts out, loops into a big signature flourish, and the pen does a little bow.
+- Sounds: `dry_scratch` (looping), `ink_return`, `signature_flourish`, `success_jingle`.
+- Success lines: "It lives!", "Never give up on a pen.", "Ink-redible."
+- Desktop note: click-drag back and forth. On touch the nib sits 60 px above the finger.
+- Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(Scratches and ink are drawn by the game.)*
+
+### Dust the Keyboard — `dust-keyboard` ☐
+- Verb: **"BLOW!"** · Gesture: mic (fallback rub / Space) · Base duration: 5 s · Timeout = fail · Background: grape `#5B2A86`
+- Scene: a big keyboard buried in crumbs, with a "BLOW" wind meter when the mic is on, or "RUB or SPACE" when it isn't.
+- Goal: clear the crumbs.
+- Win: ≥ 90 % of the crumbs gone.
+- Fail: time runs out.
+- Difficulty: more crumbs, and above 0.6 a few sticky ones that need extra puff.
+- Satisfying finish: the last crumbs whirl away, the keys light up in a rainbow wave and clatter happily.
+- Sounds: `wind_gust` (looping), `crumb_scatter`, `keys_clatter`, `success_jingle`.
+- Success lines: "Crumb-free zone.", "Your keyboard can breathe.", "Lunch evidence: destroyed."
+- Desktop note: **all three work at once**, so the mic is never required: blow, drag back and forth over the keys, or mash Space.
+- Mic behaviour: on starting Friday a card asks "Use the microphone?" with **Allow** and **No thanks**, so the browser prompt never appears
+  in the middle of a timer. Only loudness is measured; nothing is recorded, stored or sent. Without permission or HTTPS the game simply
+  shows the fallback. Games get `api.mic.level()` (0–1) and never touch the browser themselves. A dev readout shows the live level for tuning.
+- Assets: `keyboard` 880 × 400 centre · `crumb_a` / `crumb_b` / `crumb_c` 48 × 48 centre. *(Wind streaks and the key lights are drawn by the game.)*
+
+### Printer Jam — `printer-jam` ☐
+- Verb: **"UNJAM!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: brick `#C1292E`
+- Scene: a groaning printer with a crumpled sheet sticking out of its slot and a blinking "PAPER JAM" screen.
+- Goal: wiggle the sheet left and right while pulling it down.
+- Win: the sheet is fully out.
+- Fail: yanking straight down too hard tears it, or time runs out. Each left-right wiggle frees a bit more; letting go keeps what you've freed.
+- Difficulty: 4 → 8 wiggles (capped by the timer), and a harder pull tears more easily. Early on, a zig-zag arrow shows the motion.
+- Satisfying finish: the sheet slides free in one smooth *shhhhp*, perfectly flat, and the printer purrs and prints a smiley.
+- Sounds: `paper_creak`, `paper_free`, `paper_rip`, `printer_purr`, `success_jingle`.
+- Success lines: "You are the IT department now.", "Not a single tear.", "PC LOAD: HAPPY."
+- Desktop note: click the sheet and drag in a zig-zag.
+- Assets: `printer_body` 760 × 420 centre · `jam_sheet` 320 × 380 top-centre · `jam_sheet_torn` 320 × 200 top-centre · `print_smiley` 260 × 220 top-centre.
+
+### Turn the Clock — `turn-clock` ☐
+- Verb: **"TURN!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: sunset `#FF6B35`
+- Scene: a huge wall clock reading earlier in the afternoon, with a marked 5 and a bag already packed beneath it.
+- Goal: drag the hour hand round to 5 PM and let go.
+- Win: released within the 5 o'clock zone.
+- Fail: time runs out. Releasing early leaves the hand where it is; going past 5 is fine, just drag it back.
+- Difficulty: the hand starts further back (2 PM → 11 AM) and the zone narrows (±12° → ±6°). Above 0.65 the hand is stiff and lags the finger.
+- Satisfying finish: *DING*, the clock face turns into a setting sun, confetti pours, the bag leaps up and "WEEKEND!" slams in.
+  Mid-week appearances say "HOME TIME!".
+- Sounds: `clock_ratchet` (one click per step, rising), `clock_ding`, `confetti_pop`, `success_jingle`.
+- Success lines: "Time flies when you push it.", "See you Monday.", "Clocked out. Spiritually."
+- Desktop note: click-drag around the clock.
+- Assets: `wall_clock` 520 × 520 centre · `hand_hour` 36 × 190 bottom-centre · `hand_minute` 24 × 230 bottom-centre · `work_bag` 240 × 200 bottom-centre.
