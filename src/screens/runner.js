@@ -13,7 +13,7 @@ import { shake, ease } from '../engine/fx.js';
 import { sound } from '../engine/sound.js';
 import { mic } from '../engine/mic.js';
 import * as textApi from '../engine/text.js';
-import { applyTheme } from '../engine/theme.js';
+import { applyTheme, drawBackdrop } from '../engine/theme.js';
 import { drawDisplayText } from '../engine/text.js';
 import { createRng } from '../engine/rng.js';
 import { dev } from '../engine/dev.js';
@@ -249,7 +249,7 @@ export function createRunner(s, mode) {
       g.fillStyle = this.background; g.fillRect(0, 0, W, H);
       shake.apply(g);
       if (phase === 'interstitial' || phase === 'lunch') drawOfficePhase(g);
-      else drawGamePhase(g);
+      else { drawBackdrop(g); drawGamePhase(g); }
       shake.restore(g);
     },
   };

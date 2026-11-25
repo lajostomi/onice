@@ -3,7 +3,7 @@
 import { createInput, LOGICAL_W, LOGICAL_H } from './engine/input.js';
 import { startLoop } from './engine/loop.js';
 import { loadSprites } from './engine/sprites.js';
-import { loadTheme, applyTheme, colour } from './engine/theme.js';
+import { theme, loadTheme, applyTheme, colour, drawFrame } from './engine/theme.js';
 import { loadFonts } from './engine/text.js';
 import { sound } from './engine/sound.js';
 import { nav } from './engine/nav.js';
@@ -32,10 +32,13 @@ function resize() {
 
   // Sharp rendering on retina screens, capped at 2× to keep the iPad fast.
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(cssW * dpr);
-  canvas.height = Math.round(cssH * dpr);
+  // A pixel style draws into a tiny canvas and lets the browser blow it up with hard edges.
+  canvas.width = Math.round(theme.pixel ? LOGICAL_W / theme.pixel : cssW * dpr);
+  canvas.height = Math.round(theme.pixel ? LOGICAL_H / theme.pixel : cssH * dpr);
+  canvas.style.imageRendering = theme.pixel ? 'pixelated' : 'auto';
   // From now on we draw in logical units; this transform does the rest.
   g.setTransform(canvas.width / LOGICAL_W, 0, 0, canvas.height / LOGICAL_H, 0, 0);
+  g.imageSmoothingEnabled = !theme.pixel;
 }
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
@@ -87,6 +90,7 @@ startLoop(
   },
   () => {
     screen.draw(g);
+    drawFrame(g);
     if (dev.showTrail && input.trail.length > 1) {
       g.save(); g.strokeStyle = 'rgba(255,0,255,0.8)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
       input.trail.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y))); g.stroke(); g.restore();
@@ -105,6 +109,7 @@ startLoop(
 const shared = Object.keys(SPRITE_SPECS).filter((name) => dev.styleSheet || name.startsWith('ui/'));
 await loadTheme();                       // first: it decides which colours, fonts and sprite files to use
 applyTheme(g);
+resize();                                // again, now that the pixel size is known
 await Promise.all([loadFonts(), loadSprites(shared)]);
 if (dev.enabled) createDevMenu();
 setScreen(dev.styleSheet ? createStyleSheet() : createTitle());

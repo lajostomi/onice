@@ -20,6 +20,14 @@ Each folder here is one art direction, tried on top of the original game. Play i
 | `colours` | `"original": "replacement"`, six-digit hex. Swaps that colour everywhere the code draws, in every game. Pictures are not recoloured. |
 | `fonts` | `{ "display": "MyFont.ttf", "body": "Georgia, serif" }`: a font file in the style folder, or a system font. |
 | `textOutline` | Weight of the outline around big text: `1` as now, `0.5` thinner, `0` none. |
+| `pixel` | Size of one chunky pixel (`3.2` = a 320 × 240 screen). Pictures, text and everything drawn in code turn pixelated. |
+| `colourSteps` | Pixel styles: shades per colour channel in pictures, with a dither speckle. `0` keeps every shade. |
+| `saturation` | Pixel styles: colour strength of pictures (`1` as drawn). |
+| `backdrop` | Colour of a big checker pattern over flat game backgrounds, e.g. `"rgba(255,255,255,0.12)"`. |
+| `frame` | Two colours of a checkered border around every screen, e.g. `["#7A2FD0", "#E04FC0"]`. |
+
+**Photos in pixel styles:** cut the background away, save as PNG with the sprite's name and drop it in. It is pixelated
+automatically and keeps its proportions, so it doesn't need to be an exact size. Use your own photos.
 
 The template lists the main colours, each swapped for itself. Games have more colours of their own; add any of them the same way.
 Only use fonts whose licence allows bundling, and credit them in `CREDITS.md`.

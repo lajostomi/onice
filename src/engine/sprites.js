@@ -22,7 +22,43 @@ function loadImage(url) {
   });
 }
 
-function rasterise(img, w, h) {
+// Ordered-dither pattern: spreads the lost shades as the regular speckle old consoles had.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+// Pixel styles: shrink the picture to the size of the chunky pixels, then give it hard edges and fewer
+// shades. Works on anything, including photos, which keep their proportions inside the sprite's box.
+function pixelate(img, w, h, anchor) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(w / theme.pixel));
+  canvas.height = Math.max(1, Math.round(h / theme.pixel));
+  const c = canvas.getContext('2d', { willReadFrequently: true });
+  const fit = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+  const dw = img.naturalWidth * fit, dh = img.naturalHeight * fit;
+  const dx = anchor === 'top-left' ? 0 : (canvas.width - dw) / 2;
+  const dy = anchor === 'bottom-center' ? canvas.height - dh : anchor === 'center' ? (canvas.height - dh) / 2 : 0;
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(img, dx, dy, dw, dh);
+  const data = c.getImageData(0, 0, canvas.width, canvas.height);
+  const p = data.data, step = theme.colourSteps > 1 ? 255 / (theme.colourSteps - 1) : 0;
+  for (let i = 0; i < p.length; i += 4) {
+    const a = p[i + 3];
+    p[i + 3] = a < 56 ? 0 : a < 190 ? 128 : 255;          // solid, see-through or gone: no soft edges
+    if (!p[i + 3]) continue;
+    const grey = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
+    const x = (i / 4) % canvas.width, y = Math.floor(i / 4 / canvas.width);
+    const dither = (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.47) * step * 0.5;
+    for (let k = 0; k < 3; k++) {
+      let v = grey + (p[i + k] - grey) * theme.saturation;
+      if (step) v = Math.round((v + dither) / step) * step;
+      p[i + k] = v;                                        // the array clamps to 0..255 itself
+    }
+  }
+  c.putImageData(data, 0, 0);
+  return canvas;
+}
+
+function rasterise(img, w, h, anchor) {
+  if (theme.pixel) return pixelate(img, w, h, anchor);
   const canvas = document.createElement('canvas');
   canvas.width = w * RENDER_SCALE;
   canvas.height = h * RENDER_SCALE;
@@ -57,7 +93,7 @@ async function fetchSprite(name) {
   for (const base of theme.folder ? [theme.folder, BASE] : [BASE]) {
     for (const ext of ['png', 'svg']) {
       try {
-        canvas = rasterise(await queued(() => loadImage(`${base}${name}.${ext}`)), spec.w, spec.h);
+        canvas = rasterise(await queued(() => loadImage(`${base}${name}.${ext}`)), spec.w, spec.h, spec.anchor);
         source = ext;
         break;
       } catch (_) { /* try the next format */ }

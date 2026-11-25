@@ -1,0 +1,25 @@
+{
+  "pixel": 2.56,
+  "colourSteps": 18,
+  "saturation": 1.25,
+  "backdrop": "rgba(255,255,255,0.13)",
+  "frame": [
+    "#7B2FD6",
+    "#E048C0"
+  ],
+  "textOutline": 1.15,
+  "colours": {
+    "#1A1A1A": "#181040",
+    "#FFFDF6": "#FFFFFF",
+    "#E8DCC4": "#7A52CC",
+    "#FF4B3E": "#F0283C",
+    "#FFC93C": "#FFD810",
+    "#3DDC97": "#28E060",
+    "#2E86FF": "#1858F8",
+    "#7B5CFF": "#8838E8",
+    "#B5562B": "#E86020",
+    "#6B3E26": "#703010",
+    "#C9C2B0": "#B0A8E0"
+  },
+  "fonts": {}
+}
