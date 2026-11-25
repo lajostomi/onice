@@ -20,7 +20,8 @@ export async function loadFonts() {
     if (!font) continue;
     if (/\.(ttf|otf|woff2?)$/i.test(font)) {
       try {
-        const face = new FontFace(`Style ${role}`, `url("${theme.folder}${encodeURIComponent(font)}")`);
+        const face = new FontFace(`Style ${role}`, `url("${theme.folder}${encodeURIComponent(font)}")`,
+          { weight: '100 900', sizeAdjust: `${Math.round(theme.fontScale * 100)}%` });   // one cut for every weight: no smeary fake bold
         document.fonts.add(await face.load());
         font = `"Style ${role}"`;
       } catch (err) { console.warn('[text] style font failed to load', font, err); continue; }

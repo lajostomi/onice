@@ -21,5 +21,9 @@
     "#6B3E26": "#703010",
     "#C9C2B0": "#B0A8E0"
   },
-  "fonts": {}
+  "fonts": {
+    "display": "Jersey10-Regular.ttf",
+    "body": "Jersey10-Regular.ttf"
+  },
+  "fontScale": 1.2
 }

@@ -11,6 +11,7 @@ export const theme = {
   name,                                     // '' = the original look
   folder: name ? `./assets/styles/${name}/` : null,
   fonts: {},                                // { display: 'MyFont.ttf', body: 'Georgia, serif' }
+  fontScale: 1,                             // makes the style's font files larger or smaller
   textOutline: 1,                           // multiplies the outline around big text (0 = none)
   pixel: 0,                                 // size of one chunky pixel in logical px (0 = smooth)
   colourSteps: 0,                           // pixel mode: shades per colour channel in pictures (0 = all)
@@ -104,6 +105,7 @@ export async function loadTheme() {
     theme.fonts = file.fonts ?? {};
     const number = (value, fallback) => (Number.isFinite(value) ? value : fallback);
     theme.textOutline = number(file.textOutline, 1);
+    theme.fontScale = Math.max(0.5, Math.min(2, number(file.fontScale, 1)));
     theme.pixel = Math.max(0, Math.min(8, number(file.pixel, 0)));
     theme.colourSteps = number(file.colourSteps, 0);
     theme.saturation = number(file.saturation, 1);

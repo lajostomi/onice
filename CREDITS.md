@@ -4,6 +4,9 @@
 - **Lilita One** by Juan Montoreano — SIL Open Font License 1.1.
   Source: <https://github.com/google/fonts/tree/main/ofl/lilitaone>. Licence text: `assets/fonts/OFL.txt`.
   Used for instruction words, titles and messages.
+- **Jersey 10** by Sarah Cadigan-Fried — SIL Open Font License 1.1.
+  Source: <https://github.com/google/fonts/tree/main/ofl/jersey10>. Licence text: `assets/styles/pixel/Jersey10-OFL.txt`.
+  Used for all text in the `pixel` art style.
 
 ## Art, sound, code
 - All sprites (SVG) and sounds (Web Audio synth recipes) are original, made for this project, except the photos below.

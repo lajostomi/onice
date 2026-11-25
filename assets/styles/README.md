@@ -19,6 +19,7 @@ Each folder here is one art direction, tried on top of the original game. Play i
 |---|---|
 | `colours` | `"original": "replacement"`, six-digit hex. Swaps that colour everywhere the code draws, in every game. Pictures are not recoloured. |
 | `fonts` | `{ "display": "MyFont.ttf", "body": "Georgia, serif" }`: a font file in the style folder, or a system font. |
+| `fontScale` | Makes the style's font files larger or smaller (`1.2` = 20 % larger). For fonts that look small. |
 | `textOutline` | Weight of the outline around big text: `1` as now, `0.5` thinner, `0` none. |
 | `pixel` | Size of one chunky pixel (`3.2` = a 320 × 240 screen). Pictures, text and everything drawn in code turn pixelated. |
 | `colourSteps` | Pixel styles: shades per colour channel in pictures, with a dither speckle. `0` keeps every shade. |
