@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640">
+<rect x="142" y="18" width="652" height="544" rx="30" fill="#1A1A1A"/>
+<rect x="134" y="10" width="652" height="544" rx="30" fill="#55555F" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="148" y="30" width="624" height="506" rx="10" fill="#EEF1FF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M151 40 Q151 33 158 33 H762 Q769 33 769 40 V100 H151 Z" fill="#FFFDF6"/>
+<path d="M151 100 H769" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="80" font-family="'Arial Black', Impact, sans-serif" font-size="36" fill="#1A1A1A">Inbox</text>
+<circle cx="460" cy="20" r="4" fill="#9AE6B4"/>
+<path d="M60 566 H860 L906 606 Q914 628 882 630 H38 Q6 628 14 606 Z" fill="#1A1A1A"/>
+<path d="M54 556 H854 L900 598 Q908 620 876 622 H32 Q0 620 8 598 Z" fill="#D9D9E0" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374 558 h160 q-6 18 -24 18 h-112 q-18 0 -24 -18 Z" fill="#AFAFBC" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

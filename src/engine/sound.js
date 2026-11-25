@@ -188,6 +188,20 @@ const RECIPES = {
     for (let i = 0; i < 18; i++) noise(out, { t: i * 0.017, dur: 0.018, vol: 0.28, ftype: 'bandpass', f: 1400 + i * 220, q: 4 });
     noise(out, { dur: 0.32, vol: 0.14, ftype: 'bandpass', f: 900, f2: 4800, q: 1.2 });
   },
+  // Inbox Zero
+  email_swoosh: (out, o) => {
+    noise(out, { dur: 0.2, vol: 0.5, a: 0.04, ftype: 'bandpass', f: 600 * o.pitch, f2: 4200 * o.pitch, q: 1.6 });
+    tone(out, { type: 'sine', f: 400 * o.pitch, f2: 1100 * o.pitch, dur: 0.16, vol: 0.1 });
+  },
+  email_wrong_thud: (out) => {
+    tone(out, { type: 'sine', f: 150, f2: 45, dur: 0.28, vol: 0.75 });
+    tone(out, { type: 'square', f: 98, dur: 0.18, vol: 0.18, lp: 700 });
+    noise(out, { dur: 0.08, vol: 0.3, ftype: 'lowpass', f: 900 });
+  },
+  counter_tick: (out, o) => {
+    tone(out, { type: 'square', f: 1250 * o.pitch, dur: 0.045, vol: 0.18 });
+    tone(out, { type: 'sine', f: 2500 * o.pitch, dur: 0.07, vol: 0.12 });
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });

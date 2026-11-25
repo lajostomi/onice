@@ -84,7 +84,7 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
   case (drop zone 380 × 270 px; a dashed glow shows it). The case starts sliding above difficulty 0.6 (up to ±130 px).
   Pens lie flat in the case. Finish: zip from 0.14 s to 0.46 s, then the case plumps shut with stars.
 
-### Inbox Zero — `inbox-zero` ☐
+### Inbox Zero — `inbox-zero` ☑
 - Verb: **"SORT!"** · Gesture: swipe · Base duration: 5 s · Timeout = fail · Background: violet `#7B5CFF`
 - Scene: a laptop screen showing a stack of email cards. The top card is active.
 - Goal: swipe each email off in the right direction.
@@ -99,6 +99,11 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Sounds: `email_swoosh`, `email_wrong_thud`, `counter_tick`, `success_jingle`.
 - Success lines: "Inbox: zero. Ego: infinite.", "Nothing to see here.", "All caught up. Suspicious."
 - Desktop note: click-drag and release (a swipe = a pointer travelling ≥ 80 px in under 400 ms).
+- **As built:** emails = `lerp(2, 5, difficulty)`, capped at `floor(1.8 × timer seconds)` (so 4 at speed 2.2), kinds always mixed.
+  You can swipe anywhere. The 80 px / 400 ms rule looks at the last 400 ms before release, so hesitating then flicking is fine.
+  Too short, too slow, downward or ambiguous diagonal gestures spring back; only a clear wrong direction fails.
+  **Added:** a colour-coded legend (← ARCHIVE, ↑ TRASH, REPLY →) at the bottom of the screen at all difficulties; the chip you
+  are heading for grows. The arrow hint (difficulty < 0.3) sits at the right end of the card.
 
 ### Coffee Pour — `coffee-pour` ☐
 - Verb: **"POUR!"** · Gesture: hold · Base duration: 4 s · Timeout = fail · Background: tomato `#FF4B3E`

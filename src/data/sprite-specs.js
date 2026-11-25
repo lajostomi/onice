@@ -57,4 +57,12 @@ export const SPRITE_SPECS = {
   'tidy-pens/pen_black':       { w: 40,   h: 220, anchor: C },
   'tidy-pens/pencil_yellow':   { w: 40,   h: 220, anchor: C },
   'tidy-pens/highlighter_green': { w: 56, h: 200, anchor: C },
+
+  // ---- Monday: Inbox Zero ----
+  'inbox-zero/laptop':           { w: 920, h: 640, anchor: C },
+  'inbox-zero/email_work':       { w: 600, h: 120, anchor: C },
+  'inbox-zero/email_newsletter': { w: 600, h: 120, anchor: C },
+  'inbox-zero/email_spam':       { w: 600, h: 120, anchor: C },
+  'inbox-zero/hint_arrow':       { w: 80,  h: 80,  anchor: C },
+  'inbox-zero/inbox_zero_sun':   { w: 300, h: 300, anchor: C },
 };

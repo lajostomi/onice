@@ -125,7 +125,12 @@ silhouette close to `case_back`'s; during the zip it is stretched to 1.3× heigh
 | `email_spam` | 600 × 120 | centre | Red card, "!!! FREE $$$" | 🤖 |
 | `hint_arrow` | 80 × 80 | centre | Direction hint, rotated in code | 🤖 |
 | `inbox_zero_sun` | 300 × 300 | centre | Smug sun for the empty inbox | 🤖 |
-*(Sender names / subjects are rendered with the font.)*
+*(Sender names / subjects, the unread counter and the swipe legend are drawn by the game.)*
+
+Drawing notes: in `laptop` the screen is the area x 148–772, y 30–536 of the 920 × 640 image; its top 70 px are the header bar with
+"Inbox" on the left (the game draws the counter near the right end). Cards: icon within the left 125 px; leave the rest empty for text
+and keep the right end clear for the hint arrow. `email_spam` includes the "!!! FREE $$$" lettering in its upper half; the game writes
+the sender under it. `hint_arrow` must point **right** (the game rotates it).
 
 ### Coffee Pour — `assets/sprites/coffee-pour/`
 | File | Size (px) | Anchor | Notes | Status |
