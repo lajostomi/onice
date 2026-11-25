@@ -72,6 +72,9 @@ window.addEventListener('keydown', (e) => {
   sound.unlock();
   screen.onKey?.(e.key);
 });
+window.addEventListener('keyup', (e) => screen.onKeyUp?.(e.key));
+// A key released while the window is in the background never reports it, so let go on blur.
+window.addEventListener('blur', () => screen.onKeyUp?.(' '));
 
 // ---- Loop (+ dev overlays: FPS and pointer trail) ----
 let lastBackground = '';

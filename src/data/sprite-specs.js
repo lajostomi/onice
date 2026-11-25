@@ -140,4 +140,45 @@ export const SPRITE_SPECS = {
   'paper-shredder/page_keep': { w: 220, h: 280, anchor: C },
   'paper-shredder/strips': { w: 380, h: 220, anchor: TC },
   'paper-shredder/door_boss': { w: 240, h: 420, anchor: BC },
+
+  // ---- Thursday: Elevator Close ----
+  'elevator-close/lift_inside': { w: 1024, h: 768, anchor: TL },
+  'elevator-close/door_panel': { w: 260, h: 560, anchor: TL },
+  'elevator-close/button_close': { w: 160, h: 160, anchor: C },
+  'elevator-close/button_open': { w: 160, h: 160, anchor: C },
+  'elevator-close/coworker_jog': { w: 260, h: 380, anchor: BC },
+  'elevator-close/coworker_squash': { w: 200, h: 300, anchor: BC },
+
+  // ---- Thursday: Last Pizza Slice ----
+  'last-pizza/breakroom': { w: 1024, h: 768, anchor: TL },
+  'last-pizza/pizza_box': { w: 420, h: 300, anchor: C },
+  'last-pizza/slice': { w: 160, h: 180, anchor: C },
+  'last-pizza/hand_sneaky': { w: 180, h: 420, anchor: TC },
+  'last-pizza/head_away': { w: 220, h: 240, anchor: BC },
+  'last-pizza/head_look': { w: 220, h: 240, anchor: BC },
+
+  // ---- Thursday: Fake Busy ----
+  'fake-busy/desk_busy': { w: 1024, h: 768, anchor: TL },
+  'fake-busy/mousepad': { w: 440, h: 300, anchor: C },
+  'fake-busy/mouse_device': { w: 120, h: 160, anchor: C },
+  'fake-busy/status_active': { w: 180, h: 180, anchor: C },
+  'fake-busy/status_away': { w: 180, h: 180, anchor: C },
+  'fake-busy/boss_thumbs': { w: 240, h: 340, anchor: BC },
+
+  // ---- Thursday: Send a Heart ----
+  'send-heart/chat_window': { w: 760, h: 640, anchor: C },
+  'send-heart/avatar_crush': { w: 100, h: 100, anchor: C },
+  'send-heart/avatar_boss': { w: 100, h: 100, anchor: C },
+  'send-heart/avatar_twin': { w: 100, h: 100, anchor: C },
+  'send-heart/avatar_other': { w: 100, h: 100, anchor: C },
+  'send-heart/heart_big': { w: 120, h: 110, anchor: C },
+
+  // ---- Thursday: End the Call ----
+  'end-call/call_window': { w: 860, h: 620, anchor: C },
+  'end-call/caller_host': { w: 240, h: 180, anchor: C },
+  'end-call/caller_a': { w: 240, h: 180, anchor: C },
+  'end-call/caller_b': { w: 240, h: 180, anchor: C },
+  'end-call/caller_c': { w: 240, h: 180, anchor: C },
+  'end-call/end_button': { w: 150, h: 150, anchor: C },
+  'end-call/mug_cosy': { w: 180, h: 200, anchor: C },
 };

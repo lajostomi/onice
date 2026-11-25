@@ -17,12 +17,18 @@ import cableUntangle from './cable-untangle.js';
 import boxArrow from './box-arrow.js';
 import paperToss from './paper-toss.js';
 import paperShredder from './paper-shredder.js';
+import elevatorClose from './elevator-close.js';
+import lastPizza from './last-pizza.js';
+import fakeBusy from './fake-busy.js';
+import sendHeart from './send-heart.js';
+import endCall from './end-call.js';
 import testTap from './test-tap.js';
 
 export const ALL_GAMES = [
   wipeMonitor, todoList, tidyPens, inboxZero, coffeePour,          // Monday
   sendEmail, stickyPeel, highlighter, signature, tapeDispenser,    // Tuesday
   calendarTetris, cableUntangle, boxArrow, paperToss, paperShredder,   // Wednesday
+  elevatorClose, lastPizza, fakeBusy, sendHeart, endCall,          // Thursday
   testTap,
 ];
 

@@ -249,6 +249,64 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 | `door_boss` | 240 × 420 | bottom-centre | Boss peeking round a door | 🤖 |
 *(The boss's shadow is drawn by the game.)*
 
+## Thursday
+
+### Elevator Close — `assets/sprites/elevator-close/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `lift_inside` | 1024 × 768 | top-left | Doorway is x 202–722, y 110–670; floor display at (462, 53); button panel on the right | 🤖 |
+| `door_panel` | 260 × 560 | top-left | Right edge is the meeting edge; the game mirrors it for the other door | 🤖 |
+| `button_close` | 160 × 160 | centre | Arrows pointing inward | 🤖 |
+| `button_open` | 160 × 160 | centre | Arrows pointing outward | 🤖 |
+| `coworker_jog` | 260 × 380 | bottom-centre | Over-friendly, waving | 🤖 |
+| `coworker_squash` | 200 × 300 | bottom-centre | Face squashed against a porthole | 🤖 |
+*(You in the corner reuse the shared worker poses.)*
+
+### Last Pizza Slice — `assets/sprites/last-pizza/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `breakroom` | 1024 × 768 | top-left | Table edge at y 292 | 🤖 |
+| `pizza_box` | 420 × 300 | centre | Open box, empty | 🤖 |
+| `slice` | 160 × 180 | centre | Point downwards | 🤖 |
+| `hand_sneaky` | 180 × 420 | **top-centre** | Reaches up from below; anchor at the fingertips | 🤖 |
+| `head_away` | 220 × 240 | bottom-centre | Coworker looking away (back of head) | 🤖 |
+| `head_look` | 220 × 240 | bottom-centre | Same coworker staring | 🤖 |
+*(The cheese string, bite marks and "?" bubble are drawn by the game.)*
+
+### Fake Busy — `assets/sprites/fake-busy/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `desk_busy` | 1024 × 768 | top-left | Monitor screen centred at (512, 211) | 🤖 |
+| `mousepad` | 440 × 300 | centre | Scaled down late in the day | 🤖 |
+| `mouse_device` | 120 × 160 | centre | Top-down mouse | 🤖 |
+| `status_active` | 180 × 180 | centre | Green dot, happy | 🤖 |
+| `status_away` | 180 × 180 | centre | Yellow dot, asleep | 🤖 |
+| `boss_thumbs` | 240 × 340 | bottom-centre | Thumbs up | 🤖 |
+*(The draining ring and the fake charts are drawn by the game.)*
+
+### Send a Heart — `assets/sprites/send-heart/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `chat_window` | 760 × 640 | centre | Header 110 px tall; pill for the pinned crush on the left | 🤖 |
+| `avatar_crush` | 100 × 100 | centre | Sam, heart eyes | 🤖 |
+| `avatar_boss` | 100 × 100 | centre |  | 🤖 |
+| `avatar_twin` | 100 × 100 | centre | Lookalike: like Sam but with glasses, no heart eyes | 🤖 |
+| `avatar_other` | 100 × 100 | centre | Everyone else | 🤖 |
+| `heart_big` | 120 × 110 | centre |  | 🤖 |
+*(Message bubbles and text are drawn by the game.)*
+
+### End the Call — `assets/sprites/end-call/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `call_window` | 860 × 620 | centre |  | 🤖 |
+| `caller_host` | 240 × 180 | centre | Video tile, talking | 🤖 |
+| `caller_a` | 240 × 180 | centre | Video tile | 🤖 |
+| `caller_b` | 240 × 180 | centre | Video tile | 🤖 |
+| `caller_c` | 240 × 180 | centre | Video tile | 🤖 |
+| `end_button` | 150 × 150 | centre | Red hang-up button | 🤖 |
+| `mug_cosy` | 180 × 200 | centre | Steaming mug | 🤖 |
+*(Speech bubbles are drawn by the game.)*
+
 ---
 
 ## Fonts — `assets/fonts/`
@@ -342,3 +400,29 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `shred_crunch` | paper-shredder | |
 | `shredder_burp` | paper-shredder | |
 | `boss_gasp` | paper-shredder | |
+
+### Thursday
+| Name | Game | Notes |
+|---|---|---|
+| `button_jab` | elevator-close | Rises with each tap |
+| `doors_shut` | elevator-close |  |
+| `elevator_ding` | elevator-close |  |
+| `hold_the_door` | elevator-close |  |
+| `sneak_creep` 🔁 | last-pizza | While the hand moves (synth only) |
+| `uh_oh` | last-pizza |  |
+| `caught_gasp` | last-pizza |  |
+| `cheese_stretch` | last-pizza |  |
+| `chomp` | last-pizza |  |
+| `mouse_wiggle` 🔁 | fake-busy | While the mouse counts as moving (synth only) |
+| `status_warning` | fake-busy |  |
+| `status_away` | fake-busy |  |
+| `boss_approve` | fake-busy |  |
+| `message_pop` | send-heart |  |
+| `heart_pop` | send-heart |  |
+| `heart_return` | send-heart |  |
+| `awkward_ping` | send-heart |  |
+| `call_blah` | end-call |  |
+| `call_great` | end-call |  |
+| `hang_up_click` | end-call |  |
+| `tile_blink` | end-call |  |
+| `one_more_thing` | end-call |  |

@@ -296,6 +296,28 @@ const RECIPES = {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
   },
+
+  // ---- Thursday ----
+  button_jab: (out, o) => { tone(out, { type: 'square', f: 300 * o.pitch, f2: 200 * o.pitch, dur: 0.07, vol: 0.24, lp: 2200 }); noise(out, { dur: 0.025, vol: 0.2, ftype: 'highpass', f: 2600 }); },
+  doors_shut: (out) => { tone(out, { type: 'sine', f: 120, f2: 38, dur: 0.3, vol: 0.8 }); noise(out, { dur: 0.16, vol: 0.4, ftype: 'lowpass', f: 900 }); },
+  elevator_ding: (out) => { [1, 2.76, 5.4].forEach((m, i) => tone(out, { type: 'sine', f: 1318 * m, dur: 0.7 / (1 + i * 0.7), vol: 0.24 / (1 + i) })); },
+  hold_the_door: (out) => { [[392, 0], [494, 0.13], [330, 0.28]].forEach(([f, t]) => tone(out, { type: 'sawtooth', f, f2: f * 1.08, t, dur: 0.15, vol: 0.2, lp: 1500, vib: 14 })); },
+  uh_oh: (out) => { tone(out, { type: 'triangle', f: 520, f2: 700, dur: 0.11, vol: 0.28 }); },
+  caught_gasp: (out) => { noise(out, { dur: 0.2, vol: 0.3, a: 0.1, ftype: 'bandpass', f: 900, f2: 2600, q: 2.5 }); [440, 466].forEach((f) => tone(out, { type: 'sawtooth', f, t: 0.16, dur: 0.3, vol: 0.16, lp: 2000 })); },
+  cheese_stretch: (out) => { tone(out, { type: 'triangle', f: 240, f2: 960, dur: 0.24, vol: 0.2, vib: 25 }); tone(out, { type: 'square', f: 900, f2: 200, t: 0.25, dur: 0.05, vol: 0.2 }); },
+  chomp: (out) => { [0, 0.11].forEach((t) => { noise(out, { t, dur: 0.06, vol: 0.45, ftype: 'bandpass', f: 900, q: 1.5 }); tone(out, { type: 'sine', f: 180, f2: 70, t, dur: 0.08, vol: 0.4 }); }); },
+  status_warning: (out) => { [0, 0.12].forEach((t) => tone(out, { type: 'square', f: 880, t, dur: 0.07, vol: 0.16, lp: 3000 })); },
+  status_away: (out) => { [[660, 0], [440, 0.12], [294, 0.24]].forEach(([f, t]) => tone(out, { type: 'triangle', f, t, dur: 0.2, vol: 0.28 })); },
+  boss_approve: (out) => { tone(out, { type: 'sawtooth', f: 150, f2: 190, dur: 0.14, vol: 0.22, lp: 900, vib: 10 }); tone(out, { type: 'sawtooth', f: 190, f2: 250, t: 0.16, dur: 0.24, vol: 0.22, lp: 900, vib: 10 }); },
+  message_pop: (out) => { tone(out, { type: 'sine', f: 520, f2: 880, dur: 0.07, vol: 0.2 }); },
+  heart_pop: (out) => { tone(out, { type: 'sine', f: 300, f2: 900, dur: 0.1, vol: 0.4 }); [1318, 1760, 2093].forEach((f, i) => tone(out, { type: 'triangle', f, t: 0.08 + i * 0.05, dur: 0.14, vol: 0.16 })); },
+  heart_return: (out) => { tone(out, { type: 'sine', f: 988, dur: 0.1, vol: 0.24 }); tone(out, { type: 'sine', f: 1318, t: 0.1, dur: 0.22, vol: 0.24 }); },
+  awkward_ping: (out) => { tone(out, { type: 'sine', f: 740, dur: 0.3, vol: 0.28 }); tone(out, { type: 'sine', f: 698, t: 0.16, dur: 0.34, vol: 0.2 }); },
+  call_blah: (out, o) => { for (let i = 0; i < 4; i++) tone(out, { type: 'sawtooth', f: (150 + (i % 2) * 55) * o.pitch, t: i * 0.065, dur: 0.055, vol: 0.16, lp: 800 }); },
+  call_great: (out) => { [[262, 0], [392, 0.08]].forEach(([f, t]) => tone(out, { type: 'sawtooth', f, f2: f * 1.12, t, dur: 0.14, vol: 0.22, lp: 1600 })); },
+  hang_up_click: (out) => { noise(out, { dur: 0.03, vol: 0.4, ftype: 'highpass', f: 2000 }); tone(out, { type: 'square', f: 480, f2: 240, t: 0.02, dur: 0.1, vol: 0.2 }); },
+  tile_blink: (out, o) => { tone(out, { type: 'sine', f: 900 * o.pitch, f2: 400 * o.pitch, dur: 0.05, vol: 0.2 }); },
+  one_more_thing: (out) => { [0, 0.07, 0.14, 0.21, 0.28].forEach((t, i) => tone(out, { type: 'sawtooth', f: 220 - i * 22, t, dur: 0.07, vol: 0.2, lp: 900 })); },
 };
 
 // Something rubbing along a surface (marker, pen, tape): band-passed noise that follows the stroke speed.
@@ -354,6 +376,8 @@ const LOOPS = {
   tape_pull: friction({ base: 900, span: 2200, q: 3.5, vol: 0.75, grain: 55 }),
 
   chalk_draw: friction({ base: 2600, span: 2200, q: 3, vol: 0.34, grain: 22 }),
+  sneak_creep: friction({ base: 320, span: 500, q: 4, vol: 0.55, grain: 9 }),
+  mouse_wiggle: friction({ base: 1500, span: 1300, q: 1.5, vol: 0.3, grain: 14 }),
 
   // A desk fan: soft rushing air with a slow flutter. set({ speed }) = wind strength 0..1.
   fan_hum: (out) => {

@@ -174,6 +174,10 @@ export function createRunner(s, mode) {
     onMove(p) { if (phase === 'play') instance.pointerMove?.(p); },
     onUp(p) { if (phase === 'play') instance.pointerUp?.(p); },
 
+    onKeyUp(key) {
+      if (phase === 'play' && (key === ' ' || key === 'Enter')) instance.keyUp?.(key);
+    },
+
     // Dev keys: N = next game (counts as a win), W = force win, F = force fail
     onKey(key) {
       // Space / Enter also reach the game (a desktop shortcut some games offer).

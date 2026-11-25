@@ -299,9 +299,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 ## THURSDAY — Day 4 · Sneaky & social (base speed 1.45)
 
 Five little social crimes: **mash, creep, fidget, pick, wait.** Through a Thursday the speed goes 1.45 → 2.05, so every game
-must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s). *(Draft, awaiting approval.)*
+must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
 
-### Elevator Close — `elevator-close` ☐
+### Elevator Close — `elevator-close` ☑
 - Verb: **"CLOSE!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: emerald `#1FA37A`
 - Scene: seen from inside the lift: two sliding doors, a big close-door button, and an over-friendly coworker jogging toward you, waving.
 - Goal: jab the close button until the doors shut.
@@ -316,8 +316,11 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click repeatedly, or mash Space.
 - Assets: `lift_inside` 1024 × 768 top-left · `door_panel` 260 × 560 top-left (mirrored for the other side) · `button_close` / `button_open`
   160 × 160 centre · `coworker_jog` 260 × 380 bottom-centre · `coworker_squash` 200 × 300 bottom-centre.
+- **As built:** taps = `lerp(5, 9, difficulty)`, capped at 4 per second before the coworker arrives. Doors start sliding back after 0.3 s without a tap
+  (1.5 notches per second). OPEN appears from difficulty 0.65, starts above or below CLOSE at random and swaps once, at 38–55 % of the way. Early in the day a
+  pulsing ring says "TAP TAP!". Your own character stands in the corner of the lift.
 
-### Last Pizza Slice — `last-pizza` ☐
+### Last Pizza Slice — `last-pizza` ☑
 - Verb: **"GRAB!"** · Gesture: hold · Base duration: 5 s · Timeout = fail · Background: rust `#B5562B`
 - Scene: a break-room table with one slice left in the box, your hand at the bottom edge, and coworkers behind the table looking away.
 - Goal: hold to sneak your hand to the slice; let go whenever someone looks.
@@ -332,8 +335,11 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: hold the mouse button anywhere, or hold Space.
 - Assets: `breakroom` 1024 × 768 top-left · `pizza_box` 420 × 300 centre · `slice` 160 × 180 centre · `hand_sneaky` 180 × 420 top-centre
   · `head_away` / `head_look` 220 × 240 bottom-centre. *(The cheese string and "?" bubble are drawn by the game.)*
+- **As built:** reaching takes 35 % of the timer. Looks last 0.4 → 0.62 s (never more than 17 % of the timer); one look below difficulty 0.35 or on timers
+  under 2.8 s, otherwise two. Coworkers: 1 / 2 / 3 by thirds. Red screen edges while someone is watching. The coworkers are one drawing repeated.
+  **Added:** releasing Space stops the hand (the runner now passes key releases to games).
 
-### Fake Busy — `fake-busy` ☐
+### Fake Busy — `fake-busy` ☑
 - Verb: **"LOOK BUSY!"** · Gesture: drag · Base duration: 5 s · **Timeout = win** · Background: olive `#7A8B2E`
 - Scene: a desk with a mousepad and mouse, and a monitor showing your chat status: a big green "Active" dot with a ring draining around it.
 - Goal: keep wiggling the mouse so your status never turns Away.
@@ -347,8 +353,11 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click-drag the mouse around the pad.
 - Assets: `desk_busy` 1024 × 768 top-left · `mousepad` 440 × 300 centre · `mouse_device` 120 × 160 centre · `status_active` / `status_away`
   180 × 180 centre · `boss_thumbs` 240 × 340 bottom-centre. *(The draining ring and charts are drawn by the game.)*
+- **As built:** "moving" = the pointer covered at least 18 → 52 px within the last 0.2 s, on the pad (30 px margin). The ring empties in 1.0 → 0.6 s and refills
+  in about 0.3 s. The grace is 0.6 s, or a quarter of the timer if that is shorter. The pad shrinks to 65 % above difficulty 0.6. On touch the mouse
+  sits 56 px above the finger.
 
-### Send a Heart — `send-heart` ☐
+### Send a Heart — `send-heart` ☑
 - Verb: **"REACT!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: hot pink `#FF3D8B`
 - Scene: a team chat with a few messages; your work crush, Sam, is pinned at the top with a heart, and the boss's message sits right next to Sam's.
 - Goal: tap Sam's message to send it a heart.
@@ -362,8 +371,11 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click.
 - Assets: `chat_window` 760 × 640 centre · `avatar_crush` / `avatar_boss` / `avatar_twin` / `avatar_other` 100 × 100 centre
   · `heart_big` 120 × 110 centre. *(Message text and bubbles are drawn by the game.)*
+- **As built:** messages = `lerp(3, 5, difficulty)`. One push at 45 % of the timer above difficulty 0.4; pushes at 34 % and 60 % above 0.7. Sam starts low
+  enough never to be pushed off, next to the boss (pushes keep them together). The lookalike is Stan (glasses, no heart eyes). Sam's reply pops up beside
+  the chat window, so no message gets covered.
 
-### End the Call — `end-call` ☐
+### End the Call — `end-call` ☑
 - Verb: **"HANG UP!"** · Gesture: timing · Base duration: 5 s · Timeout = fail · Background: night navy `#2B2D5E`
 - Scene: a video call grid; the host's speech bubble works through "Any other questions?… No?… Great!" above a red end-call button.
 - Goal: tap the red button right after "Great!".
@@ -378,6 +390,8 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click, or press Space.
 - Assets: `call_window` 860 × 620 centre · `caller_host` / `caller_a` / `caller_b` / `caller_c` 240 × 180 centre
   · `end_button` 150 × 150 centre · `mug_cosy` 180 × 200 centre. *(Speech bubbles are drawn by the game.)*
+- **As built:** "Great!" lands at 45–70 % of the timer (60–70 % with the fake-out); the window is also cut short if the timer would end first. A missed window
+  fails at once: the host's bubble changes to "Actually, one more thing" and "Trapped!" appears.
 
 ## FRIDAY — Day 5 · Hardware & special inputs (base speed 1.60)
 
