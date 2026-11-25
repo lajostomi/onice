@@ -30,7 +30,7 @@ export default {
     // ---- Difficulty: a smaller bin that forgives less and stands a bit further to the side ----
     const total = 3;
     const binScale = lerp(1.1, 0.9, difficulty);
-    const radius = lerp(125, 90, difficulty);                // how far beside the mouth still counts (rim-ins)
+    const radius = lerp(78, 52, difficulty);                 // how far beside the middle of the mouth still counts
     // Never straight ahead, so the flick has to be aimed.
     const offset = rng.range(140, 170) + difficulty * 50;
     const bin = { x: BALL.x + rng.pick([-1, 1]) * offset, y: BIN_BASE };

@@ -281,9 +281,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Assets: `office_floor` 1024 × 768 top-left · `paper_ball` 110 × 110 centre · `bin_back` 220 × 260 bottom-centre
   · `bin_front` 220 × 200 bottom-centre.
 - **As built:** only the swipe's direction counts (at least 40 px, upward); the ball always flies as far as the bin, at any speed.
-  It follows the finger a little while held. The bin stands 140–220 px left or right of centre; a throw counts within 125 → 90 px of it.
+  It follows the finger a little while held. The bin stands 140–220 px left or right of centre; a throw counts within 78 → 52 px of it.
   "FLICK IT!" shows below difficulty 0.3.
-  **Changed after playtest:** the fan, the wind and the dotted aiming line were removed, because this was one of the hardest games.
+  **Changed after playtest:** the fan, the wind and the dotted aiming line were removed, because this was one of the hardest games. It then felt too easy, so the margin shrank from 125 → 90 px.
 
 ### Paper Shredder — `paper-shredder` ☑
 - Verb: **"SHRED!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: raspberry `#D7385E`
