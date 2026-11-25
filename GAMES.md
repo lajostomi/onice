@@ -420,18 +420,19 @@ It still shows up earlier in the day as a normal game.
 
 ### Revive the Pen — `revive-pen` ☑
 - Verb: **"DRAW!"** · Gesture: rub · Base duration: 4 s · Timeout = fail · Background: mustard `#E0A100`
-- Scene: a scrap of paper full of dry grey scratches, and a ballpoint pen that follows the finger.
+- Scene: a scrap of paper with a half-written word ("WEEK…") where the ink ran out, and a ballpoint pen that follows the finger.
 - Goal: draw with the pen until the ink comes back. Any shape, any pace.
 - Win: the ink meter is full.
 - Fail: time runs out.
 - Difficulty: a longer line needed (about 1200 → 2200 px, capped by the timer).
-- Satisfying finish: a glossy blue line bursts out, loops into a big signature flourish, and the pen does a little bow.
+- Satisfying finish: the pen finishes the word by itself, WEEKEND, underlines it proudly and does a little bow.
 - Sounds: `dry_scratch` (looping), `ink_return`, `signature_flourish`, `success_jingle`.
 - Success lines: "It lives!", "Never give up on a pen.", "Ink-redible."
 - Desktop note: click-drag to draw. On touch the nib sits 60 px above the finger.
-- Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(Scratches and ink are drawn by the game.)*
+- Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(The word and ink are drawn by the game.)*
 - **As built:** ink needed = `lerp(1200, 2200)` px, capped at 600 px per second of timer; the meter never drains. "DRAW ANYTHING!" shows until
-  the first mark. On touch the nib sits 60 px above the finger.
+  the first movement. On touch the nib sits 60 px above the finger.
+  The first 35 % of the drawing leaves no mark at all (only the meter rises); after that blue blips grow into a solid line.
   **Changed after playtest:** the first version needed fast scribbling (with a speed threshold and a leaking meter), which was hard to understand.
 
 ### Dust the Keyboard — `dust-keyboard` ☑

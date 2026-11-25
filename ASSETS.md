@@ -323,7 +323,7 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 |---|---|---|---|---|
 | `scrap_paper` | 760 × 540 | centre | Torn lined paper | 🤖 |
 | `ballpoint` | 60 × 240 | bottom-centre | Anchor at the tip | 🤖 |
-*(Scratches, ink and the final flourish are drawn by the game.)*
+*(The word, your ink and the underline are drawn by the game.)*
 
 ### Dust the Keyboard — `assets/sprites/dust-keyboard/`
 | File | Size (px) | Anchor | Notes | Status |
