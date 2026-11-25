@@ -15,8 +15,9 @@ export function createBurnout(s) {
   const particles = createParticles();
   let t = 0, smoke = 0;
   const buttons = createButtons([
-    { label: 'RETRY DAY', x: 330, y: 620, run: () => startDay(s.day) },
-    { label: 'TITLE', x: 700, y: 620, run: () => nav.go(createTitle()), size: 40, w: 280 },
+    // Same order as the day complete screen: quiet Title on the left, the main action on the right.
+    { label: 'TITLE', x: 337, y: 620, run: () => nav.go(createTitle()), quiet: 'light', size: 32, w: 200, h: 72 },
+    { label: 'RETRY DAY', x: 627, y: 620, run: () => startDay(s.day) },
   ]);
 
   return {

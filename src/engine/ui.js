@@ -1,6 +1,6 @@
 // Shared canvas buttons (uses the ui/button_start sprite, label drawn in the display font).
 // Usage: const buttons = createButtons([{ label: 'START', x: 512, y: 600, run: () => … }]);
-//        `quiet: true` makes a low-key secondary button.
+//        `quiet: true` (or 'light' on dark screens) makes a low-key secondary button.
 //        in the screen: onDown → buttons.down(p), onUp → buttons.up(p), update → buttons.update(dt), draw → buttons.draw(g)
 
 import { drawSprite } from './sprites.js';
@@ -10,9 +10,11 @@ import { sound } from './sound.js';
 // A secondary button: just an outline and plain lettering, no fill colour, shadow or breathing.
 function drawQuiet(g, b, scale) {
   g.save(); g.translate(b.x, b.y); g.scale(scale, scale);
-  g.fillStyle = b.pressed ? 'rgba(26,26,26,0.12)' : 'rgba(255,253,246,0.25)'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 4;
+  const ink = b.quiet === 'light' ? '#FFFDF6' : '#1A1A1A';         // 'light' for dark backgrounds
+  g.fillStyle = b.pressed ? 'rgba(26,26,26,0.12)' : b.quiet === 'light' ? 'rgba(26,26,26,0.2)' : 'rgba(255,253,246,0.25)';
+  g.strokeStyle = ink; g.lineWidth = 4;
   g.beginPath(); g.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2); g.fill(); g.stroke();
-  drawDisplayText(g, b.label, 0, 0, { size: b.size ?? 34, fill: '#1A1A1A', outlineWidth: 0.1, outline: 'rgba(0,0,0,0)' });
+  drawDisplayText(g, b.label, 0, 0, { size: b.size ?? 34, fill: ink, outlineWidth: 0.1, outline: 'rgba(0,0,0,0)' });
   g.restore();
 }
 
