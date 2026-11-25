@@ -19,6 +19,11 @@ half-loaded (especially on Windows); `serve.py` fixes that and also stops the br
 
 Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:8000/?dev>
 
+## Art sheet
+
+Open <http://localhost:8000/art-sheet.html> to see every drawing with its name, drawing size and anchor. Your own PNGs
+show up there (and in the game) once you add them. The details are in [ASSETS.md](ASSETS.md).
+
 ## Dev mode
 
 Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click to expand):

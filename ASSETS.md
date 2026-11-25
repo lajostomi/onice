@@ -14,6 +14,8 @@ and nothing listed here is unused.
 - All sounds are synthesized in code. To replace one, put `<name>.mp3` (or `.wav`) into `assets/sounds/`. It's used automatically.
 - Loops (marked 🔁) should loop seamlessly.
 
+**See it all at once:** serve the game and open <http://localhost:8000/art-sheet.html>. It reads the tables in this file.
+
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
 ---
@@ -24,11 +26,11 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 |---|---|---|---|---|
 | `title_logo` | 700 × 260 | centre | "THE SATISFYING OFFICE GAME" logo | 🤖 |
 | `button_start` | 320 × 100 | centre | Chunky button | 🤖 |
-| `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area | 🤖 |
-| `badge_reader_light_red` | 40 × 40 | centre | Light: waiting | 🤖 |
-| `badge_reader_light_green` | 40 × 40 | centre | Light: access granted | 🤖 |
-| `badge_card` | 220 × 140 | centre | The magnet card (lanyard hole at top) | 🤖 |
-| `rotate_device` | 300 × 300 | centre | "Rotate your iPad" illustration | 🤖 |
+| `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area (not shown in game yet) | 🤖 |
+| `badge_reader_light_red` | 40 × 40 | centre | Light: waiting (not shown in game yet) | 🤖 |
+| `badge_reader_light_green` | 40 × 40 | centre | Light: access granted (not shown in game yet) | 🤖 |
+| `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top (not shown in game yet) | 🤖 |
+| `rotate_device` | 300 × 300 | centre | "Rotate your iPad" illustration (not shown in game yet) | 🤖 |
 | `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |
 | `worker_idle` | 240 × 320 | bottom-centre | Player character, neutral | 🤖 |
 | `worker_happy` | 240 × 320 | bottom-centre | Celebrating a win | 🤖 |
@@ -63,9 +65,9 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 ### App icons — `assets/icons/`
 | File | Size (px) | Notes | Status |
 |---|---|---|---|
-| `icon-180.png` | 180 × 180 | Apple touch icon (no transparency) | 🤖 |
-| `icon-192.png` | 192 × 192 | Manifest icon | 🤖 |
-| `icon-512.png` | 512 × 512 | Manifest icon | 🤖 |
+| `icon-180.png` | 180 × 180 | Apple touch icon (no transparency) | not made yet |
+| `icon-192.png` | 192 × 192 | Manifest icon | not made yet |
+| `icon-512.png` | 512 × 512 | Manifest icon | not made yet |
 
 ---
 
