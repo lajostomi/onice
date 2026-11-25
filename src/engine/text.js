@@ -1,7 +1,10 @@
 // Text: one chunky display font (Lilita One, OFL) for big words, a readable sans for small text.
 
-export const DISPLAY_FONT = '"Lilita One", "Arial Black", Impact, sans-serif';
-export const BODY_FONT = '"Trebuchet MS", "Helvetica Neue", Arial, system-ui, sans-serif';
+import { theme } from './theme.js';
+
+// `let`, because an art style may swap the fonts while the game loads.
+export let DISPLAY_FONT = '"Lilita One", "Arial Black", Impact, sans-serif';
+export let BODY_FONT = '"Trebuchet MS", "Helvetica Neue", Arial, system-ui, sans-serif';
 
 /** Load the bundled font. Resolves even on failure (the fallback font is used then). */
 export async function loadFonts() {
@@ -10,6 +13,20 @@ export async function loadFonts() {
     document.fonts.add(await face.load());
   } catch (err) {
     console.warn('[text] display font failed to load, using fallback', err);
+  }
+  // An art style's fonts: a file in its folder (.ttf/.otf/.woff2) or the name of a system font.
+  for (const role of ['display', 'body']) {
+    let font = theme.fonts[role];
+    if (!font) continue;
+    if (/\.(ttf|otf|woff2?)$/i.test(font)) {
+      try {
+        const face = new FontFace(`Style ${role}`, `url("${theme.folder}${encodeURIComponent(font)}")`);
+        document.fonts.add(await face.load());
+        font = `"Style ${role}"`;
+      } catch (err) { console.warn('[text] style font failed to load', font, err); continue; }
+    }
+    if (role === 'display') DISPLAY_FONT = `${font}, ${DISPLAY_FONT}`;
+    else BODY_FONT = `${font}, ${BODY_FONT}`;
   }
 }
 
@@ -23,6 +40,7 @@ export function drawDisplayText(g, text, x, y, opts = {}) {
     align = 'center', baseline = 'middle', shadow = 0, alpha = 1,
   } = opts;
   const outlineWidth = opts.outlineWidth ?? Math.max(4, size * 0.14);
+  const stroke = outlineWidth * theme.textOutline;
   g.save();
   g.globalAlpha *= alpha;
   g.translate(x, y);
@@ -34,12 +52,13 @@ export function drawDisplayText(g, text, x, y, opts = {}) {
   g.lineJoin = 'round';          // round joins keep the outline from spiking on corners
   g.miterLimit = 2;
   if (shadow) {
-    g.fillStyle = outline; g.strokeStyle = outline; g.lineWidth = outlineWidth;
-    g.strokeText(text, shadow, shadow); g.fillText(text, shadow, shadow);
+    g.fillStyle = outline; g.strokeStyle = outline; g.lineWidth = stroke;
+    if (stroke > 0) g.strokeText(text, shadow, shadow);
+    g.fillText(text, shadow, shadow);
   }
   g.strokeStyle = outline;
-  g.lineWidth = outlineWidth;
-  g.strokeText(text, 0, 0);
+  g.lineWidth = stroke;
+  if (stroke > 0) g.strokeText(text, 0, 0);
   g.fillStyle = fill;
   g.fillText(text, 0, 0);
   g.restore();

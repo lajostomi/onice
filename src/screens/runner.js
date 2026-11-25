@@ -3,6 +3,7 @@
 //
 // Phases:  interstitial → (lunch) → slam → play → finish → interstitial …  → day complete | burnout
 // In "single" mode (dev menu) there is no clock or lives; the chosen game just repeats.
+// In "lab" mode (Style Lab) a few games and the office screen rotate forever, to judge an art style.
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite, loadSprites } from '../engine/sprites.js';
@@ -12,13 +13,14 @@ import { shake, ease } from '../engine/fx.js';
 import { sound } from '../engine/sound.js';
 import { mic } from '../engine/mic.js';
 import * as textApi from '../engine/text.js';
+import { applyTheme } from '../engine/theme.js';
 import { drawDisplayText } from '../engine/text.js';
 import { createRng } from '../engine/rng.js';
 import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
 import {
   createSession, speedFor, difficultyFor, clockLabel, unlockDay,
-  MINUTES_PER_GAME, LUNCH_AT, MAX_COFFEE, GAMES_PER_DAY, DAY_NAMES,
+  MINUTES_PER_GAME, LUNCH_AT, MAX_COFFEE, GAMES_PER_DAY, DAY_NAMES, DAY_START,
 } from '../engine/session.js';
 import { gamesForDay, getGame, spritesFor } from '../games/registry.js';
 import { pickMessage } from '../data/messages.js';
@@ -30,7 +32,8 @@ import { createWeekend } from './weekend.js';
 const SLAM_TIME = 0.7;
 const WIN_FINISH = 0.6;      // the satisfying finish
 const FAIL_FINISH = 0.55;
-const INK = '#1A1A1A';
+// The Style Lab: three games that test different things (objects and liquid, cards and text, people).
+export const LAB_GAMES = ['coffee-pour', 'inbox-zero', 'last-pizza'];
 
 // ---------- Entry points ----------
 
@@ -54,10 +57,20 @@ export async function startSingle(gameId) {
   nav.go(createRunner(session, 'single'));
 }
 
+/** Dev: loop the Style Lab games with the office screen in between. It never ends. */
+export async function startStyleLab() {
+  const games = LAB_GAMES.map(getGame);
+  await loadSprites(spritesFor(games));
+  const session = createSession({ day: 1, ids: LAB_GAMES, seed: dev.seed ?? ((Math.random() * 2 ** 31) | 0) });
+  session.queue = [...LAB_GAMES];                      // always the same order, so versions are easy to compare
+  nav.go(createRunner(session, 'lab'));
+}
+
 // ---------- The runner screen ----------
 
 export function createRunner(s, mode) {
   const single = mode === 'single';
+  const lab = mode === 'lab';
   let phase = 'interstitial';
   let t = 0;                       // time in the current phase
   let game = null, instance = null, api = null;
@@ -72,8 +85,8 @@ export function createRunner(s, mode) {
   let lunchRefilled = false, lunchBefore = 0;
   const rng = createRng(s.seed ^ 0x9e3779b9);          // for messages only (games get their own rng)
 
-  const currentSpeed = () => dev.speedOverride ?? (single ? 1 : speedFor(s.day, s.gameIndex));
-  const gameId = () => s.queue[single ? 0 : s.gameIndex];
+  const currentSpeed = () => dev.speedOverride ?? (single || lab ? 1 : speedFor(s.day, s.gameIndex));
+  const gameId = () => s.queue[single ? 0 : s.gameIndex % s.queue.length];
 
   // ----- phase starters -----
   function beginInterstitial(intro = false) {
@@ -81,7 +94,7 @@ export function createRunner(s, mode) {
     const next = currentSpeed();
     inter.dur = intro ? 1.8 : Math.max(0.75, 1.6 / next);
     if (intro) {
-      inter.mood = 'idle'; inter.header = ''; inter.message = single ? 'Dev mode.' : 'Time to clock in.';
+      inter.mood = 'idle'; inter.header = ''; inter.message = single ? 'Dev mode.' : lab ? 'Style check.' : 'Time to clock in.';
       inter.popIndex = -1;
     } else {
       const win = s.lastResult === 'win';
@@ -105,19 +118,20 @@ export function createRunner(s, mode) {
 
   function beginSlam() {
     beat?.stop(); beat = null;
+    if (lab && s.coffees <= 0) s.coffees = MAX_COFFEE;      // the lab never burns out
     game = getGame(gameId());
     speed = currentSpeed();
     duration = Math.max(2.0, game.baseDuration / speed);
     resolved = false; result = null; nextTick = 0;
     api = {
-      speed, difficulty: dev.difficultyOverride ?? (single ? 0.5 : difficultyFor(s.gameIndex)),
+      speed, difficulty: dev.difficultyOverride ?? (single || lab ? 0.5 : difficultyFor(s.gameIndex)),
       rng: createRng(s.seed + rounds++ * 7919),        // same seed + same round = same game, so bugs can be replayed
       sprites: spriteApi, sound, fx: fxApi, text: textApi,
       width: W, height: H, duration,
       mic,                                             // loudness only; see engine/mic.js
-      finale: !single && s.gameIndex === GAMES_PER_DAY - 1,   // true for the day's last game
+      finale: mode === 'day' && s.gameIndex === GAMES_PER_DAY - 1,   // true for the day's last game
       // Games must not touch the DOM, so off-screen canvases come from here.
-      createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
+      createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; applyTheme(c.getContext('2d')); return c; },
       win: () => resolve('win'), fail: () => resolve('fail'),
       timeLeft: () => Math.max(0, duration - (phase === 'play' ? t : phase === 'slam' ? 0 : duration)),
     };
@@ -151,8 +165,10 @@ export function createRunner(s, mode) {
     s.gameIndex++;
     inter.fromMin = before; inter.toMin = s.clock;
     lunchPending = !s.lunchDone && before < LUNCH_AT && s.clock >= LUNCH_AT;
-    if (s.coffees <= 0) { nav.go(createBurnout(s)); return; }
-    if (s.gameIndex >= GAMES_PER_DAY) { finishDay(); return; }
+    if (lab) {                                             // no burnout, no 5 PM: the clock just starts over
+      if (s.gameIndex % GAMES_PER_DAY === 0) { s.clock = inter.toMin = DAY_START; inter.fromMin = DAY_START; s.lunchDone = false; lunchPending = false; }
+    } else if (s.coffees <= 0) { nav.go(createBurnout(s)); return; }
+    else if (s.gameIndex >= GAMES_PER_DAY) { finishDay(); return; }
     beginInterstitial(false);
   }
 
@@ -244,7 +260,7 @@ export function createRunner(s, mode) {
     const minutes = inter.fromMin + (inter.toMin - inter.fromMin) * ease.inOutCubic(k);
     const o = {
       t, minutes, coffees: s.coffees, mood: inter.mood, beat: beatClock,
-      dayName: DAY_NAMES[s.day - 1], popIndex: -1, popT: 1,
+      dayName: lab ? 'Style Lab' : DAY_NAMES[s.day - 1], popIndex: -1, popT: 1,
     };
     if (phase === 'interstitial') {
       Object.assign(o, { header: inter.header, headerColor: inter.headerColor, message: inter.message,
@@ -287,7 +303,7 @@ export function createRunner(s, mode) {
     }
     drawCoffees(g, 100, 62, s.coffees, { scale: 0.7, spacing: 70 });
     drawDisplayText(g, clockLabel(s.clock), W - 50, 60, { size: 36, align: 'right' });
-    drawDisplayText(g, `${s.gameIndex + 1}/${GAMES_PER_DAY}`, W - 50, 100, { size: 24, align: 'right' });
+    drawDisplayText(g, lab ? 'LAB' : `${s.gameIndex + 1}/${GAMES_PER_DAY}`, W - 50, 100, { size: 24, align: 'right' });
   }
 
   function drawTimerBar(g) {

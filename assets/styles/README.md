@@ -1,0 +1,38 @@
+# Art styles
+
+Each folder here is one art direction, tried on top of the original game. Play it with `?art=<folder>`, for example
+<http://localhost:8000/?dev&lab&art=ink>, or pick it in the dev menu next to **Style Lab**.
+
+## Make a style
+1. Copy `_template` and give the copy a short name (letters, numbers, `-`, `_`).
+2. Add the name to `index.json`, for example `["ink"]`, so the dev menu lists it.
+3. Add pictures with the same paths as in `assets/sprites/`, for example `ink/ui/worker_idle.png` or
+   `ink/coffee-pour/mug_front.svg`. PNGs are drawn at 2× the size in [ASSETS.md](../../ASSETS.md). Anything you
+   leave out uses the original.
+4. Edit `theme.json` for the things drawn in code.
+
+**To scrap a style:** delete its folder and its name in `index.json`. The original art is never touched.
+**To keep one:** its pictures move into `assets/sprites/`.
+
+## theme.json
+| Key | What it does |
+|---|---|
+| `colours` | `"original": "replacement"`, six-digit hex. Swaps that colour everywhere the code draws, in every game. Pictures are not recoloured. |
+| `fonts` | `{ "display": "MyFont.ttf", "body": "Georgia, serif" }`: a font file in the style folder, or a system font. |
+| `textOutline` | Weight of the outline around big text: `1` as now, `0.5` thinner, `0` none. |
+
+The template lists the main colours, each swapped for itself. Games have more colours of their own; add any of them the same way.
+Only use fonts whose licence allows bundling, and credit them in `CREDITS.md`.
+
+## Style Lab
+Coffee Pour, Inbox Zero and Last Pizza Slice in a fixed order, with the office screen in between. It never ends.
+Keys: **N** next, **W** win, **F** fail (to see the happy and sad worker and the empty cups).
+
+| Part | Pictures |
+|---|---|
+| Office screen | `ui/office_bg`, `ui/worker_idle`, `ui/worker_happy`, `ui/worker_sad`, `ui/coffee_full`, `ui/coffee_empty`, `ui/clock_face`, `ui/clock_hand_hour`, `ui/clock_hand_minute`, `ui/timer_bar_frame`, `ui/lunch_sign` |
+| Coffee Pour | `coffee-pour/`: `machine`, `mug_back`, `mug_front`, `steam`, `spill` |
+| Inbox Zero | `inbox-zero/`: `laptop`, `email_work`, `email_newsletter`, `email_spam`, `hint_arrow`, `inbox_zero_sun` |
+| Last Pizza Slice | `last-pizza/`: `breakroom`, `pizza_box`, `slice`, `hand_sneaky`, `head_away`, `head_look` |
+
+Shared effects (`ui/fx_*`, `ui/sticker_perfect`) also appear.

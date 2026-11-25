@@ -16,6 +16,8 @@ and nothing listed here is unused.
 
 **See it all at once:** serve the game and open <http://localhost:8000/art-sheet.html>. It reads the tables in this file.
 
+To try a new art direction before replacing anything, use a style folder: [assets/styles/README.md](assets/styles/README.md).
+
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
 ---

@@ -3,6 +3,7 @@
 import { createInput, LOGICAL_W, LOGICAL_H } from './engine/input.js';
 import { startLoop } from './engine/loop.js';
 import { loadSprites } from './engine/sprites.js';
+import { loadTheme, applyTheme, colour } from './engine/theme.js';
 import { loadFonts } from './engine/text.js';
 import { sound } from './engine/sound.js';
 import { nav } from './engine/nav.js';
@@ -11,6 +12,7 @@ import { SPRITE_SPECS } from './data/sprite-specs.js';
 import { createTitle } from './screens/title.js';
 import { createStyleSheet } from './screens/style-sheet.js';
 import { createDevMenu } from './screens/dev-menu.js';
+import { startStyleLab } from './screens/runner.js';
 import { ALL_GAMES, spritesFor } from './games/registry.js';
 
 const canvas = document.getElementById('game');
@@ -93,7 +95,7 @@ startLoop(
     // Keep the letterbox bars the same colour as the screen.
     if (screen.background && screen.background !== lastBackground) {
       lastBackground = screen.background;
-      document.documentElement.style.setProperty('--letterbox', lastBackground);
+      document.documentElement.style.setProperty('--letterbox', colour(lastBackground));
     }
   },
 );
@@ -101,8 +103,11 @@ startLoop(
 // ---- Load fonts, sprites and any override sounds, then show the right screen ----
 // Only what the first screen needs is awaited; the rest streams in behind the title screen.
 const shared = Object.keys(SPRITE_SPECS).filter((name) => dev.styleSheet || name.startsWith('ui/'));
+await loadTheme();                       // first: it decides which colours, fonts and sprite files to use
+applyTheme(g);
 await Promise.all([loadFonts(), loadSprites(shared)]);
 if (dev.enabled) createDevMenu();
 setScreen(dev.styleSheet ? createStyleSheet() : createTitle());
+if (dev.styleLab) startStyleLab();
 loadSprites(spritesFor(ALL_GAMES));     // game art, so START is instant
 sound.preload(sound.names());           // optional override files

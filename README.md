@@ -24,6 +24,11 @@ Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:800
 Open <http://localhost:8000/art-sheet.html> to see every drawing with its name, drawing size and anchor. Your own PNGs
 show up there (and in the game) once you add them. The details are in [ASSETS.md](ASSETS.md).
 
+## Art styles and the Style Lab
+
+Try a new look without touching the original: <http://localhost:8000/?dev&lab> loops three test games, and
+`&art=<folder>` applies a style from `assets/styles/`. How to make one: [assets/styles/README.md](assets/styles/README.md).
+
 ## Dev mode
 
 Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click to expand):

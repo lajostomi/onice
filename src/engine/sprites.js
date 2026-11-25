@@ -2,9 +2,11 @@
 // (the human's hand-drawn 2× version) and falls back to coffee_full.svg (Claude's placeholder).
 // Either way the result is pre-rendered to a canvas at 2× the logical size, so drawing is cheap and
 // sharp on retina iPads. Sizes and anchors come from data/sprite-specs.js, never from the file.
+// With an art style active, the same two files are looked for in its folder first (engine/theme.js).
 
 import { SPRITE_SPECS } from '../data/sprite-specs.js';
 import { queued } from './load-queue.js';
+import { theme } from './theme.js';
 
 const BASE = './assets/sprites/';
 const RENDER_SCALE = 2;
@@ -51,12 +53,16 @@ async function fetchSprite(name) {
   const spec = SPRITE_SPECS[name];
   if (!spec) { console.warn('[sprites] no spec for', name, '- add it to data/sprite-specs.js'); return; }
   let canvas = null, source = 'missing';
-  for (const ext of ['png', 'svg']) {
-    try {
-      canvas = rasterise(await queued(() => loadImage(`${BASE}${name}.${ext}`)), spec.w, spec.h);
-      source = ext;
-      break;
-    } catch (_) { /* try the next format */ }
+  // An art style (?art=name) is searched first; whatever it doesn't have comes from the originals.
+  for (const base of theme.folder ? [theme.folder, BASE] : [BASE]) {
+    for (const ext of ['png', 'svg']) {
+      try {
+        canvas = rasterise(await queued(() => loadImage(`${base}${name}.${ext}`)), spec.w, spec.h);
+        source = ext;
+        break;
+      } catch (_) { /* try the next format */ }
+    }
+    if (canvas) break;
   }
   if (!canvas) { console.warn('[sprites] missing', name); canvas = placeholder(name, spec.w, spec.h); }
   cache.set(name, { canvas, ...spec, source });

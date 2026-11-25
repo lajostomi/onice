@@ -4,7 +4,8 @@
 import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
 import { ALL_GAMES } from '../games/registry.js';
-import { startDay, startSingle } from './runner.js';
+import { startDay, startSingle, startStyleLab } from './runner.js';
+import { theme } from '../engine/theme.js';
 import { createTitle } from './title.js';
 import { mic } from '../engine/mic.js';
 
@@ -16,6 +17,8 @@ export function createDevMenu() {
     <div class="row"><select id="dv-game">${ALL_GAMES.map((g) => `<option value="${g.id}">${g.day} · ${g.title}</option>`).join('')}</select>
       <button id="dv-play">Play</button></div>
     <label><input type="checkbox" id="dv-loop" checked> loop this game</label>
+    <div class="row"><button id="dv-lab">Style Lab</button><span>art</span>
+      <select id="dv-art"><option value="">original</option></select></div>
     <div class="row"><span>speed</span><input type="range" id="dv-speed" min="0.5" max="3" step="0.05" value="1">
       <b id="dv-speed-v">auto</b><button id="dv-auto">auto</button></div>
     <div class="row"><span>diff</span><input type="range" id="dv-diff" min="0" max="1" step="0.05" value="0.5">
@@ -72,5 +75,18 @@ export function createDevMenu() {
     }, 100);
   };
   $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
+  $('dv-lab').onclick = () => { startStyleLab(); blur(); };
+  // Switching art style reloads the page (every picture, colour and font is loaded afresh) into the lab.
+  $('dv-art').onchange = (e) => {
+    const url = new URL(location.href);
+    if (e.target.value) url.searchParams.set('art', e.target.value); else url.searchParams.delete('art');
+    url.searchParams.set('lab', '1');
+    location.href = url.href;
+  };
+  // The styles on offer are listed in assets/styles/index.json.
+  fetch('./assets/styles/index.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => []).then((styles) => {
+    for (const name of new Set([...styles, theme.name].filter(Boolean))) $('dv-art').add(new Option(name, name));
+    $('dv-art').value = theme.name;
+  });
   return el;
 }
