@@ -107,21 +107,22 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 
 ### Coffee Pour — `coffee-pour` ☑
 - Verb: **"POUR!"** · Gesture: hold · Base duration: 4 s · Timeout = fail · Background: tomato `#FF4B3E`
-- Scene: an office coffee machine above a mug. The mug has a dotted fill line (a target band).
-- Goal: hold to pour and release when the coffee is inside the target band.
-- Win: released with the coffee level inside the band.
-- Fail: released too early (below the band), overflowing (it spills over the brim), or time runs out without a pour.
-- Difficulty: the band gets narrower and the pour rate faster. Late in the day the pour rate wobbles slightly.
+- Scene: an office coffee machine above a mug. The mug has one fill line to aim for.
+- Goal: hold to pour and release when the coffee reaches the line.
+- Win: released with the coffee level at the line, give or take a small tolerance.
+- Fail: released too early (well below the line), overflowing (it spills over the brim), or time runs out without a pour.
+- Difficulty: the tolerance gets smaller and the pour rate faster. Late in the day the pour rate wobbles slightly.
 - Satisfying finish: the stream stops cleanly, a little steam curl rises, and the mug does a happy wiggle. If it lands exactly
   in the middle, a "PERFECT" sticker pops on.
 - Sounds: `pour_loop` (pitch rises as the mug fills, like a real pour), `pour_stop`, `spill_splash`, `success_jingle`.
 - Success lines: "Barista-grade.", "Fuel acquired.", "That's the good stuff."
 - Desktop note: hold the mouse button anywhere on screen.
-- **As built:** band 22 % → 12 % of the mug, centred at a random 62–78 %. Filling the whole mug takes `lerp(2.4, 1.6, difficulty)` s,
-  capped so the band is reached within ~65 % of the timer. Release window ≈ 530 ms early, 190 ms late in the day. Wobble above
-  difficulty 0.7. One attempt: releasing below or above the band fails; a touch that pours under 4 % is ignored (accidental tap).
-  Still holding when time runs out = fail. The band pulses while the level is inside it only below difficulty 0.5.
-  PERFECT within the middle ~⅓ of the band.
+- **As built:** the line sits at a random 62–78 % of the mug; releasing within ±10 % → ±6.5 % of it wins (the tolerance isn't drawn).
+  Filling the whole mug takes `lerp(2.4, 1.6, difficulty)` s, capped so the line is reached within ~65 % of the timer. Release window
+  ≈ 480 ms early, 210 ms late in the day. Wobble above difficulty 0.7. One attempt: releasing outside the tolerance fails; a touch
+  that pours under 4 % is ignored (accidental tap). Still holding when time runs out = fail. The line glows while the level is close
+  enough only below difficulty 0.5. PERFECT within the middle ~⅓ of the tolerance.
+  **Changed after playtest:** one line instead of a dashed band; the machine lost its coloured buttons and face.
 
 ---
 

@@ -1,4 +1,4 @@
-// COFFEE POUR — hold to pour, let go inside the band.  (Monday · gesture: hold)
+// COFFEE POUR — hold to pour, let go at the line.  (Monday · gesture: hold)
 //
 // Same structure as wipe-monitor.js. `level` runs from 0 (empty) to 1 (the brim). You can hold anywhere,
 // so your finger never has to cover the mug.
@@ -35,14 +35,15 @@ export default {
     const { clamp, lerp, ease } = fx;
     const draw = sprites.drawSprite;
 
-    // ---- Difficulty: narrower band, faster pour, a wobbly flow late in the day ----
-    const bandWidth = lerp(0.22, 0.12, difficulty);
+    // ---- Difficulty: less forgiving, faster pour, a wobbly flow late in the day ----
+    // One line to aim for; releasing a little above or below it still counts.
+    const tolerance = lerp(0.1, 0.065, difficulty);       // share of the mug, either side of the line
     const center = rng.range(0.62, 0.78);
-    const band = { lo: center - bandWidth / 2, hi: center + bandWidth / 2 };
-    // Seconds to fill the whole mug. Capped so the band is always reached within ~65 % of the timer.
+    const band = { lo: center - tolerance, hi: center + tolerance };   // the accepted levels (not drawn)
+    // Seconds to fill the whole mug. Capped so the line is always reached within ~65 % of the timer.
     const fillTime = Math.min(lerp(2.4, 1.6, difficulty), (api.duration * 0.65) / center);
     const wobble = 0.22 * clamp((difficulty - 0.7) / 0.3, 0, 1);
-    const perfectRange = Math.max(0.022, bandWidth * 0.16);
+    const perfectRange = Math.max(0.022, tolerance * 0.3);
 
     // ---- State ----
     let phase = 'play', endT = 0, t = 0, pourT = 0;
@@ -86,20 +87,22 @@ export default {
     }
 
     // ---- Drawing helpers ----
-    function drawBand(g) {
-      const yTop = levelY(band.hi), yBottom = levelY(band.lo);
+    function drawLine(g) {
+      const y = levelY(center);
       const inside = level >= band.lo && level <= band.hi;
       const glow = inside && difficulty < 0.5 && phase === 'play';        // early in the day it says "now!"
       g.save();
-      g.fillStyle = glow ? `rgba(61,220,151,${0.55 + 0.25 * Math.sin(t * 30)})` : 'rgba(61,220,151,0.32)';
-      g.fillRect(INNER.left + 6, yTop, INNER.right - INNER.left - 12, yBottom - yTop);
-      g.strokeStyle = '#1A1A1A'; g.lineWidth = 5; g.setLineDash([14, 10]); g.lineCap = 'butt';
-      for (const y of [yTop, yBottom]) { g.beginPath(); g.moveTo(INNER.left - 4, y); g.lineTo(INNER.right + 4, y); g.stroke(); }
-      g.setLineDash([]);
-      // An arrow beside the mug points at the band, well away from any finger.
-      const ax = INNER.left - 44 + Math.sin(t * 8) * 6, ay = (yTop + yBottom) / 2;
-      g.fillStyle = '#3DDC97'; g.lineWidth = 6; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(ax + 28, ay); g.lineTo(ax - 12, ay - 26); g.lineTo(ax - 12, ay + 26); g.closePath(); g.fill(); g.stroke();
+      g.lineCap = 'butt';
+      // A dark edge under a mint line keeps it visible on the empty glass and on the coffee.
+      const thick = glow ? 12 + 3 * Math.sin(t * 30) : 7;
+      for (const [colour, width] of [['#1A1A1A', thick + 8], [glow ? '#FFFDF6' : '#3DDC97', thick]]) {
+        g.strokeStyle = colour; g.lineWidth = width;
+        g.beginPath(); g.moveTo(INNER.left - 4, y); g.lineTo(INNER.right + 4, y); g.stroke();
+      }
+      // An arrow beside the mug points at the line, well away from any finger.
+      const ax = INNER.left - 44 + Math.sin(t * 8) * 6;
+      g.fillStyle = '#3DDC97'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 6; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(ax + 28, y); g.lineTo(ax - 12, y - 26); g.lineTo(ax - 12, y + 26); g.closePath(); g.fill(); g.stroke();
       g.restore();
     }
 
@@ -147,7 +150,7 @@ export default {
     return {
       // for tests / the dev tools
       get level() { return level; },
-      get band() { return { ...band, center }; },
+      get band() { return { ...band, center }; },       // accepted levels around the line
       get fillTime() { return fillTime; },
       get perfect() { return perfect; },
 
@@ -200,7 +203,7 @@ export default {
         draw(g, 'coffee-pour/mug_back', MUG.x, MUG.y, { scale: MUG_SCALE });
         drawCoffee(g);
         drawStream(g);
-        drawBand(g);
+        drawLine(g);
         draw(g, 'coffee-pour/mug_front', MUG.x, MUG.y, { scale: MUG_SCALE });
         g.restore();
 
