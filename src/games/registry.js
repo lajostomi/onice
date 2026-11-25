@@ -12,11 +12,17 @@ import stickyPeel from './sticky-peel.js';
 import highlighter from './highlighter.js';
 import signature from './signature.js';
 import tapeDispenser from './tape-dispenser.js';
+import calendarTetris from './calendar-tetris.js';
+import cableUntangle from './cable-untangle.js';
+import boxArrow from './box-arrow.js';
+import paperToss from './paper-toss.js';
+import paperShredder from './paper-shredder.js';
 import testTap from './test-tap.js';
 
 export const ALL_GAMES = [
   wipeMonitor, todoList, tidyPens, inboxZero, coffeePour,          // Monday
   sendEmail, stickyPeel, highlighter, signature, tapeDispenser,    // Tuesday
+  calendarTetris, cableUntangle, boxArrow, paperToss, paperShredder,   // Wednesday
   testTap,
 ];
 

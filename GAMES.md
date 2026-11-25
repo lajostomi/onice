@@ -215,12 +215,10 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 
 ## WEDNESDAY — Day 3 · Drag & puzzle (base speed 1.30)
 
-> **Draft specs — waiting for approval. Nothing is built yet.** New sprites and sounds move into `ASSETS.md` when each game is built.
-
 Five small puzzles you can read at a glance: **fit, route, connect, aim, feed.** Through a Wednesday the speed goes 1.30 → 1.90,
 so every game must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
 
-### Calendar Tetris — `calendar-tetris` ☐
+### Calendar Tetris — `calendar-tetris` ☑
 - Verb: **"SCHEDULE!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: coral `#FF7A6B`
 - Scene: a week calendar crammed with colourful meetings, with a new meeting block waiting beside it.
 - Goal: drag the block into the free slot that fits it.
@@ -234,8 +232,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click-drag.
 - Assets: `calendar` 780 × 580 centre · `meeting_block` 130 × 90 top-left (stretched to the block's length) · `tick_small` 48 × 48 centre
   · `stamp_booked` 260 × 130 centre. *(Meeting names and the grid contents are drawn by the game.)*
+- **As built:** the block floats 36 px above the finger. It fits if ≥ 50 % of it is over the gap; less than 35 % over the calendar returns it to the tray. A dashed outline shows where it would land. Length 1 / 2 / 3 hours by thirds of the day; decoy gaps (1–2) once the block is 2+ hours.
 
-### Cable Untangle — `cable-untangle` ☐
+### Cable Untangle — `cable-untangle` ☑
 - Verb: **"PLUG IN!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: slate blue `#46588C`
 - Scene: the jungle behind a desk: your loose plug on the left, its matching socket on the right, other cables hanging in between.
 - Goal: drag the plug to the socket without touching another cable.
@@ -248,8 +247,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click-drag the plug.
 - Assets: `desk_back` 1024 × 768 top-left · `plug` 140 × 90 centre · `socket` 150 × 150 centre · `spark` 140 × 140 centre
   · `monitor_mini` 200 × 160 centre. *(Cables are drawn by the game.)*
+- **As built:** each obstacle is a pair of cables (above and below) with an opening of 260 → 175 px; 1 / 2 / 3 obstacles; the last one sways ±45 px above difficulty 0.7. Only the plug collides (34 px radius); your own cable passes behind. Grab within 100 px; on touch the plug rides 70 px above the finger.
 
-### Box & Arrow — `box-arrow` ☐
+### Box & Arrow — `box-arrow` ☑
 - Verb: **"CONNECT!"** · Gesture: trace · Base duration: 4 s · Timeout = fail · Background: purple `#9B4DFF`
 - Scene: a whiteboard with a box saying IDEA, a box saying PROFIT, and distracting boxes in between.
 - Goal: draw one line from IDEA to PROFIT without running through any other box.
@@ -262,8 +262,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click-drag from IDEA.
 - Assets: `whiteboard` 900 × 620 centre · `box_idea` 200 × 130 centre · `box_profit` 220 × 140 centre · `box_other` 190 × 120 centre
   · `arrow_head` 80 × 80 centre (points right) · `coin` 56 × 56 centre. *(Box labels for the obstacles and the line are drawn by the game.)*
+- **As built:** 0 → 3 obstacle boxes at separate heights; PROFIT drifts ±70 px above difficulty 0.75. **Differs from the draft:** it wins the moment the line reaches PROFIT (no need to lift).
 
-### Paper Toss — `paper-toss` ☐
+### Paper Toss — `paper-toss` ☑
 - Verb: **"TOSS!"** · Gesture: flick · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
 - Scene: a crumpled paper ball in the foreground, a bin across the office, and a desk fan blowing sideways.
 - Goal: flick the ball into the bin, allowing for the wind.
@@ -277,8 +278,9 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click on the ball, drag toward the bin and release; the speed of the release sets the distance.
 - Assets: `office_floor` 1024 × 768 top-left · `paper_ball` 110 × 110 centre · `bin_back` 220 × 260 bottom-centre
   · `bin_front` 220 × 200 bottom-centre · `fan` 220 × 280 bottom-centre · `fan_blades` 160 × 160 centre.
+- **As built:** flick direction aims; distance follows the square root of speed (1300 px/s lands exactly at the bin), minimum 380 px/s. Rim-in radius 112 → 82 px; wind drift 45 → 170 px, sweeping above 0.65; 3 balls below difficulty 0.55, then 2. Hit or miss is decided at release.
 
-### Paper Shredder — `paper-shredder` ☐
+### Paper Shredder — `paper-shredder` ☑
 - Verb: **"SHRED!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: raspberry `#D7385E`
 - Scene: a stack of "CONFIDENTIAL" documents above a hungry shredder, while the boss's shadow creeps closer to the office door.
 - Goal: drag every confidential page down into the shredder.
@@ -292,6 +294,7 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - Desktop note: click-drag a page down onto the slot.
 - Assets: `shredder` 460 × 300 bottom-centre · `page_secret` 220 × 280 centre · `page_keep` 220 × 280 centre · `strips` 380 × 220 top-centre
   · `door_boss` 240 × 420 bottom-centre. *(The shadow creeping in is drawn by the game.)*
+- **As built:** pages = `lerp(2, 4, difficulty)`, capped at `floor(1.6 × timer seconds)` (3 at speed 2.2). **Differs from the draft:** the shredder grabs a held page as soon as it is over the mouth (no need to let go). Payslip from difficulty 0.65. "AHA!" appears at time-out.
 
 ## THURSDAY — Day 4 · Sneaky & social (base speed 1.45)
 

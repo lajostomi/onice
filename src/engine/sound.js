@@ -258,6 +258,40 @@ const RECIPES = {
     noise(out, { dur: 0.35, vol: 0.4, ftype: 'bandpass', f: 2400, f2: 300, q: 4 });
     tone(out, { type: 'sawtooth', f: 240, f2: 90, dur: 0.3, vol: 0.15, lp: 900 });
   },
+  // ---- Wednesday ----
+  block_pickup: (out) => { tone(out, { type: 'triangle', f: 330, f2: 520, dur: 0.08, vol: 0.3 }); noise(out, { dur: 0.02, vol: 0.14, ftype: 'highpass', f: 3000 }); },
+  block_snap: (out) => {
+    tone(out, { type: 'sine', f: 220, f2: 90, dur: 0.12, vol: 0.6 });
+    noise(out, { dur: 0.03, vol: 0.4, ftype: 'bandpass', f: 2600, q: 2 });
+    tone(out, { type: 'square', f: note(C6), t: 0.05, dur: 0.1, vol: 0.14 });
+  },
+  double_booked: (out) => { [0, 0.16].forEach((t) => { tone(out, { type: 'square', f: 233, t, dur: 0.13, vol: 0.22, lp: 1400 }); tone(out, { type: 'square', f: 247, t, dur: 0.13, vol: 0.18, lp: 1400 }); }); },
+  plug_pickup: (out) => { tone(out, { type: 'triangle', f: 280, f2: 460, dur: 0.08, vol: 0.3 }); },
+  plug_clunk: (out) => {
+    tone(out, { type: 'sine', f: 160, f2: 55, dur: 0.2, vol: 0.8 });
+    noise(out, { dur: 0.04, vol: 0.5, ftype: 'bandpass', f: 1500, q: 1.5 });
+    tone(out, { type: 'square', f: 700, f2: 300, t: 0.02, dur: 0.05, vol: 0.2 });
+  },
+  spark_zap: (out) => { for (let i = 0; i < 10; i++) { noise(out, { t: i * 0.025, dur: 0.02, vol: 0.5 - i * 0.03, ftype: 'highpass', f: 3000 + (i % 3) * 1500 }); tone(out, { type: 'sawtooth', f: 90 + (i % 4) * 160, t: i * 0.025, dur: 0.025, vol: 0.16 }); } },
+  power_on: (out) => {
+    tone(out, { type: 'sine', f: 120, f2: 900, dur: 0.28, vol: 0.28 });
+    [C5, G5, C6].forEach((n, i) => tone(out, { type: 'triangle', f: note(n), t: 0.22 + i * 0.05, dur: 0.22, vol: 0.22 }));
+  },
+  arrow_snap: (out) => { noise(out, { dur: 0.1, vol: 0.35, ftype: 'bandpass', f: 1500, f2: 6000, q: 2 }); tone(out, { type: 'square', f: 500, f2: 1300, dur: 0.1, vol: 0.2 }); },
+  coin_shower: (out) => { for (let i = 0; i < 9; i++) { const t = i * 0.045 + Math.random() * 0.02; tone(out, { type: 'square', f: 1570 + (i % 4) * 210, t, dur: 0.05, vol: 0.1 }); tone(out, { type: 'sine', f: 2350 + (i % 3) * 300, t: t + 0.025, dur: 0.16, vol: 0.12 }); } },
+  board_oops: (out) => { tone(out, { type: 'sawtooth', f: 900, f2: 220, dur: 0.32, vol: 0.2, lp: 2200, vib: 50 }); },
+  paper_crumple: (out) => { for (let i = 0; i < 7; i++) noise(out, { t: i * 0.018 + Math.random() * 0.008, dur: 0.02, vol: 0.28, ftype: 'bandpass', f: 1800 + Math.random() * 3500, q: 1 }); },
+  paper_whoosh: (out) => { noise(out, { dur: 0.26, vol: 0.35, a: 0.06, ftype: 'bandpass', f: 500, f2: 2600, q: 1.2 }); },
+  bin_swish: (out) => {
+    noise(out, { dur: 0.16, vol: 0.5, ftype: 'bandpass', f: 3500, f2: 900, q: 1.4 });
+    tone(out, { type: 'triangle', f: 190, f2: 130, t: 0.08, dur: 0.22, vol: 0.45 });
+    tone(out, { type: 'sine', f: 520, f2: 480, t: 0.09, dur: 0.2, vol: 0.15 });
+  },
+  paper_miss: (out) => { tone(out, { type: 'sine', f: 190, f2: 80, dur: 0.12, vol: 0.4 }); noise(out, { dur: 0.07, vol: 0.25, ftype: 'lowpass', f: 1500 }); },
+  page_pickup: (out) => { noise(out, { dur: 0.07, vol: 0.3, ftype: 'highpass', f: 2500 }); },
+  shred_crunch: (out) => { for (let i = 0; i < 16; i++) noise(out, { t: i * 0.019, dur: 0.022, vol: 0.4, ftype: 'bandpass', f: 700 + (i % 4) * 420, q: 2 }); tone(out, { type: 'sawtooth', f: 85, f2: 120, dur: 0.32, vol: 0.2, lp: 600 }); },
+  shredder_burp: (out) => { tone(out, { type: 'sawtooth', f: 150, f2: 62, dur: 0.24, vol: 0.4, lp: 700, vib: 28 }); tone(out, { type: 'sine', f: 90, f2: 200, t: 0.2, dur: 0.1, vol: 0.25 }); },
+  boss_gasp: (out) => { noise(out, { dur: 0.24, vol: 0.22, a: 0.14, ftype: 'bandpass', f: 800, f2: 2200, q: 2.5 }); tone(out, { type: 'triangle', f: 300, f2: 560, t: 0.04, dur: 0.2, vol: 0.14 }); },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
@@ -318,6 +352,23 @@ const LOOPS = {
   marker_squeak: friction({ base: 1900, span: 1500, q: 7, vol: 0.5 }),
   pen_scratch: friction({ base: 3200, span: 2600, q: 2, vol: 0.34, grain: 31 }),
   tape_pull: friction({ base: 900, span: 2200, q: 3.5, vol: 0.75, grain: 55 }),
+
+  chalk_draw: friction({ base: 2600, span: 2200, q: 3, vol: 0.34, grain: 22 }),
+
+  // A desk fan: soft rushing air with a slow flutter. set({ speed }) = wind strength 0..1.
+  fan_hum: (out) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 500;
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    const flutter = ctx.createOscillator(); flutter.frequency.value = 17;
+    const depth = ctx.createGain(); depth.gain.value = 120;
+    flutter.connect(depth).connect(flt.frequency);
+    src.connect(flt).connect(gain).connect(out); src.start(); flutter.start();
+    return {
+      set({ speed = 0 }) { gain.gain.setTargetAtTime(speed * 0.35, ctx.currentTime, 0.08); flt.frequency.setTargetAtTime(350 + speed * 650, ctx.currentTime, 0.1); },
+      stop() { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => { try { src.stop(); flutter.stop(); } catch (_) { /* already stopped */ } }, 250); },
+    };
+  },
 
   // Pouring into a mug: rushing water whose resonance rises as the mug fills, like a real pour.
   // set({ level }) with level 0..1.

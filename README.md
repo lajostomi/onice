@@ -30,7 +30,7 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 ## How a day works
 
-Monday and Tuesday are fully built. Reach Tuesday with **NEXT DAY** after finishing Monday, or from the DEV panel
+Monday, Tuesday and Wednesday are fully built. Reach each next day with **NEXT DAY**, or from the DEV panel
 (the proper day-select screen comes in step 9).
 
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,

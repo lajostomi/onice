@@ -12,6 +12,8 @@ from pathlib import Path
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"   # keep connections open instead of opening one per file
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()

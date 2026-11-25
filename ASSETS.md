@@ -196,6 +196,59 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 | `sticker_fragile` | 220 × 90 | centre | "FRAGILE" (lettering part of the art) | 🤖 |
 *(The tape strip is drawn by the game.)*
 
+## Wednesday
+
+### Calendar Tetris — `assets/sprites/calendar-tetris/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `calendar` | 780 × 580 | centre | Week grid: 5 columns of 130 px from x 105, 5 rows of 90 px from y 105 | 🤖 |
+| `meeting_block` | 130 × 90 | top-left | The new block, **blank**; stretched to 1–3 rows | 🤖 |
+| `tick_small` | 48 × 48 | centre | Finish ticks | 🤖 |
+| `stamp_booked` | 260 × 130 | centre | "BOOKED" (lettering part of the art) | 🤖 |
+*(Meetings and their names are drawn by the game.)*
+
+### Cable Untangle — `assets/sprites/cable-untangle/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `desk_back` | 1024 × 768 | top-left | Behind the desk | 🤖 |
+| `plug` | 140 × 90 | centre | Prongs point right; cable enters on the left | 🤖 |
+| `socket` | 150 × 150 | centre | Matches the plug colour | 🤖 |
+| `spark` | 140 × 140 | centre | Fail zap | 🤖 |
+| `monitor_mini` | 200 × 160 | centre | Happy screen in the finish | 🤖 |
+*(All cables are drawn by the game.)*
+
+### Box & Arrow — `assets/sprites/box-arrow/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `whiteboard` | 900 × 620 | centre |  | 🤖 |
+| `box_idea` | 200 × 130 | centre | With the word IDEA | 🤖 |
+| `box_profit` | 220 × 140 | centre | With the word PROFIT | 🤖 |
+| `box_other` | 190 × 120 | centre | **Blank**; the game writes the label | 🤖 |
+| `arrow_head` | 80 × 80 | centre | Points right | 🤖 |
+| `coin` | 56 × 56 | centre | Coin shower | 🤖 |
+*(The line and profit graph are drawn by the game.)*
+
+### Paper Toss — `assets/sprites/paper-toss/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `office_floor` | 1024 × 768 | top-left | Floor starts at y 380 | 🤖 |
+| `paper_ball` | 110 × 110 | centre |  | 🤖 |
+| `bin_back` | 220 × 260 | bottom-centre | Inside and rim; the ball drops between back and front | 🤖 |
+| `bin_front` | 220 × 200 | bottom-centre | Front wall | 🤖 |
+| `fan` | 220 × 280 | bottom-centre | Stand and ring; ring centre 190 px above the bottom | 🤖 |
+| `fan_blades` | 160 × 160 | centre | Spins | 🤖 |
+*(Wind streaks and the preview arc are drawn by the game.)*
+
+### Paper Shredder — `assets/sprites/paper-shredder/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `shredder` | 460 × 300 | bottom-centre | Slot at y 41; keep the bin below y 130 see-through | 🤖 |
+| `page_secret` | 220 × 280 | centre | Confidential page | 🤖 |
+| `page_keep` | 220 × 280 | centre | Green payslip marked KEEP | 🤖 |
+| `strips` | 380 × 220 | **top-centre** | Paper ribbons | 🤖 |
+| `door_boss` | 240 × 420 | bottom-centre | Boss peeking round a door | 🤖 |
+*(The boss's shadow is drawn by the game.)*
+
 ---
 
 ## Fonts — `assets/fonts/`
@@ -265,3 +318,27 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `tape_pull` 🔁 | tape-dispenser | Screech following speed (synth only) |
 | `tape_snap` | tape-dispenser | |
 | `tape_oops` | tape-dispenser | |
+
+### Wednesday
+| Name | Game | Notes |
+|---|---|---|
+| `block_pickup` | calendar-tetris | |
+| `block_snap` | calendar-tetris | |
+| `double_booked` | calendar-tetris | |
+| `plug_pickup` | cable-untangle | |
+| `plug_clunk` | cable-untangle | |
+| `spark_zap` | cable-untangle | |
+| `power_on` | cable-untangle | |
+| `chalk_draw` 🔁 | box-arrow | Follows drawing speed (synth only) |
+| `arrow_snap` | box-arrow | |
+| `coin_shower` | box-arrow | |
+| `board_oops` | box-arrow | |
+| `paper_crumple` | paper-toss | |
+| `paper_whoosh` | paper-toss | |
+| `bin_swish` | paper-toss | |
+| `paper_miss` | paper-toss | |
+| `fan_hum` 🔁 | paper-toss | Follows wind strength (synth only) |
+| `page_pickup` | paper-shredder | |
+| `shred_crunch` | paper-shredder | |
+| `shredder_burp` | paper-shredder | |
+| `boss_gasp` | paper-shredder | |

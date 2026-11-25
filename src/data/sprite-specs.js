@@ -104,4 +104,40 @@ export const SPRITE_SPECS = {
   'tape-dispenser/dispenser':    { w: 220, h: 180, anchor: C },
   'tape-dispenser/tape_end':     { w: 40,  h: 100, anchor: C },
   'tape-dispenser/sticker_fragile': { w: 220, h: 90, anchor: C },
+
+  // ---- Wednesday: Calendar Tetris ----
+  'calendar-tetris/calendar': { w: 780, h: 580, anchor: C },
+  'calendar-tetris/meeting_block': { w: 130, h: 90, anchor: TL },
+  'calendar-tetris/tick_small': { w: 48, h: 48, anchor: C },
+  'calendar-tetris/stamp_booked': { w: 260, h: 130, anchor: C },
+
+  // ---- Wednesday: Cable Untangle ----
+  'cable-untangle/desk_back': { w: 1024, h: 768, anchor: TL },
+  'cable-untangle/plug': { w: 140, h: 90, anchor: C },
+  'cable-untangle/socket': { w: 150, h: 150, anchor: C },
+  'cable-untangle/spark': { w: 140, h: 140, anchor: C },
+  'cable-untangle/monitor_mini': { w: 200, h: 160, anchor: C },
+
+  // ---- Wednesday: Box & Arrow ----
+  'box-arrow/whiteboard': { w: 900, h: 620, anchor: C },
+  'box-arrow/box_idea': { w: 200, h: 130, anchor: C },
+  'box-arrow/box_profit': { w: 220, h: 140, anchor: C },
+  'box-arrow/box_other': { w: 190, h: 120, anchor: C },
+  'box-arrow/arrow_head': { w: 80, h: 80, anchor: C },
+  'box-arrow/coin': { w: 56, h: 56, anchor: C },
+
+  // ---- Wednesday: Paper Toss ----
+  'paper-toss/office_floor': { w: 1024, h: 768, anchor: TL },
+  'paper-toss/paper_ball': { w: 110, h: 110, anchor: C },
+  'paper-toss/bin_back': { w: 220, h: 260, anchor: BC },
+  'paper-toss/bin_front': { w: 220, h: 200, anchor: BC },
+  'paper-toss/fan': { w: 220, h: 280, anchor: BC },
+  'paper-toss/fan_blades': { w: 160, h: 160, anchor: C },
+
+  // ---- Wednesday: Paper Shredder ----
+  'paper-shredder/shredder': { w: 460, h: 300, anchor: BC },
+  'paper-shredder/page_secret': { w: 220, h: 280, anchor: C },
+  'paper-shredder/page_keep': { w: 220, h: 280, anchor: C },
+  'paper-shredder/strips': { w: 380, h: 220, anchor: TC },
+  'paper-shredder/door_boss': { w: 240, h: 420, anchor: BC },
 };
