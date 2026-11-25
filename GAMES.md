@@ -419,21 +419,20 @@ It still shows up earlier in the day as a normal game.
   shifts the zone by ×0.85–1.2. Grab within 160 px of the badge. Chevrons show the direction before the first try.
 
 ### Revive the Pen — `revive-pen` ☑
-- Verb: **"SCRIBBLE!"** · Gesture: rub · Base duration: 4 s · Timeout = fail · Background: mustard `#E0A100`
+- Verb: **"DRAW!"** · Gesture: rub · Base duration: 4 s · Timeout = fail · Background: mustard `#E0A100`
 - Scene: a scrap of paper full of dry grey scratches, and a ballpoint pen that follows the finger.
-- Goal: scribble hard and fast until the ink comes back.
+- Goal: draw with the pen until the ink comes back. Any shape, any pace.
 - Win: the ink meter is full.
-- Fail: time runs out. Slow movement barely fills the meter, and it leaks a little while you stop.
-- Difficulty: more scribbling needed (about 2200 → 3800 px of fast travel, capped by the timer) and a higher speed threshold.
+- Fail: time runs out.
+- Difficulty: a longer line needed (about 1200 → 2200 px, capped by the timer).
 - Satisfying finish: a glossy blue line bursts out, loops into a big signature flourish, and the pen does a little bow.
 - Sounds: `dry_scratch` (looping), `ink_return`, `signature_flourish`, `success_jingle`.
 - Success lines: "It lives!", "Never give up on a pen.", "Ink-redible."
-- Desktop note: click-drag back and forth. On touch the nib sits 60 px above the finger.
+- Desktop note: click-drag to draw. On touch the nib sits 60 px above the finger.
 - Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(Scratches and ink are drawn by the game.)*
-- **As built:** ink needed = `lerp(2200, 3800)` px, capped at about 980 px per second of timer; "fast" = 450 → 750 px/s. Slow movement counts
-  a fifth; 10 % of the meter leaks per idle second. On touch the nib sits 60 px above the finger.
-  **Made clearer after playtest:** a zig-zag and "SCRIBBLE FAST!" show at every difficulty until the first fast stroke; "FASTER!" appears after
-  0.25 s of slow movement; fast strokes leave blue ink from the very first one, growing solid as the meter fills.
+- **As built:** ink needed = `lerp(1200, 2200)` px, capped at 600 px per second of timer; the meter never drains. "DRAW ANYTHING!" shows until
+  the first mark. On touch the nib sits 60 px above the finger.
+  **Changed after playtest:** the first version needed fast scribbling (with a speed threshold and a leaking meter), which was hard to understand.
 
 ### Dust the Keyboard — `dust-keyboard` ☑
 - Verb: **"BLOW!"** · Gesture: mic (fallback rub / Space) · Base duration: 5 s · Timeout = fail · Background: grape `#5B2A86`

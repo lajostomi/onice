@@ -479,7 +479,7 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `reader_ok` | swipe-card |  |
 | `reader_nope` | swipe-card |  |
 | `door_open` | swipe-card |  |
-| `dry_scratch` 🔁 | revive-pen | Follows scribble speed (synth only) |
+| `dry_scratch` 🔁 | revive-pen | Follows drawing speed (synth only) |
 | `ink_return` | revive-pen | Also uses `signature_flourish` |
 | `wind_gust` 🔁 | dust-keyboard | Rub / Space only; silent while blowing (synth only) |
 | `crumb_scatter` | dust-keyboard |  |
