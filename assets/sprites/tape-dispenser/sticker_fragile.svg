@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90">
+<rect x="8" y="8" width="204" height="74" rx="12" fill="#FF4B3E" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="18" width="184" height="54" rx="6" fill="none" stroke="#FFFDF6" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="110" y="60" font-family="'Arial Black', Impact, sans-serif" font-size="34" fill="#FFFDF6" text-anchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs">FRAGILE</text>
+</svg>

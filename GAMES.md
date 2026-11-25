@@ -127,13 +127,10 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 
 ## TUESDAY — Day 2 · Precision (base speed 1.15)
 
-> **Draft specs — waiting for approval. Nothing is built yet.** New sprites and sounds are listed per game here and move into
-> `ASSETS.md` when each game is built.
-
 Five kinds of precision: **timing, speed, aim, control, line.** Through a Tuesday the speed goes 1.15 → 1.75, so every game
 must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s).
 
-### Send the Email — `send-email` ☐
+### Send the Email — `send-email` ☑
 - Verb: **"SEND!"** · Gesture: timing · Base duration: 5 s · Timeout = fail · Background: teal `#00B8C4`
 - Scene: an email window on a laptop with an attachment (`Q3_report_FINAL_v7.pdf`) uploading in a progress bar, and one big SEND button.
 - Goal: tap SEND right after the upload reaches 100 %.
@@ -147,8 +144,10 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Success lines: "Sent. No 'oops' follow-up needed.", "Attachment included. Legendary.", "Reply-all avoided."
 - Desktop note: click, or press Space.
 - Assets: `compose_window` 760 × 540 centre · `attachment_chip` 460 × 90 centre · `send_button` 260 × 100 centre · `paper_plane` 180 × 120 centre.
+- **As built:** the upload finishes at a random 45–65 % of the timer; the window is also cut short if the timer would end first.
+  The SEND hit area is 340 × 150. A missed window fails at once, without waiting for the timer.
 
-### Sticky Note Peel — `sticky-peel` ☐
+### Sticky Note Peel — `sticky-peel` ☑
 - Verb: **"PEEL!"** · Gesture: flick · Base duration: 4 s · Timeout = fail · Background: bubblegum `#FF77C8`
 - Scene: a monitor edge covered by 1–3 passive-aggressive sticky notes ("WHO ATE MY YOGURT", "Per my last note…").
 - Goal: flick every note off, upward and fast.
@@ -161,8 +160,10 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click on a note, drag up quickly and release. You must start the flick on a note (generous area).
 - Assets: `board` 1024 × 768 top-left · `note_yellow` / `note_pink` / `note_blue` 240 × 240 top-centre (they bend from the top)
   · `note_torn` 240 × 140 centre. *(Note text is drawn with the font.)*
+- **As built:** notes = `lerp(1, 3, difficulty)`, capped at `floor(1.3 × timer seconds)` (2 at speed 1.75 and above). A peel needs 80 px of
+  upward travel at ≥ `lerp(500, 800)` px/s (measured over the last 0.12 s, so pausing first is fine); 150 px at lower speed tears.
 
-### Highlighter — `highlighter` ☐
+### Highlighter — `highlighter` ☑
 - Verb: **"HIGHLIGHT!"** · Gesture: trace · Base duration: 5 s · Timeout = fail · Background: indigo `#3D5AFE`
 - Scene: a printed memo full of dull grey sentences; one important one ("FREE CAKE AT 3 PM") is in black with a red arrow in the margin.
 - Goal: highlight that sentence from start to end, and nothing else.
@@ -175,8 +176,10 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click-drag. **On touch, the pen tip sits 60 px above the finger** so the ink stays visible; with a mouse it is at the cursor.
 - Assets: `memo_page` 820 × 600 centre · `marker` 80 × 220 bottom-centre (tip) · `marker_cap` 60 × 80 centre · `margin_arrow` 80 × 60 centre.
   *(Sentences and ink are drawn by the game.)*
+- **As built:** allowed overshoot at either end 80 → 40 px; 50 px of ink outside the zone (in total) fails. Mid-line sentences
+  (with a grey "Also:" / "P.S." before them) from difficulty 0.65. Early in the day a dashed underline shows the stroke.
 
-### Signature Line — `signature` ☐
+### Signature Line — `signature` ☑
 - Verb: **"SIGN!"** · Gesture: trace · Base duration: 5 s · Timeout = fail · Background: orange `#FF8A1E`
 - Scene: a contract with a dotted signature box; inside it a faint dotted squiggle with a green start dot and a flag at the end.
 - Goal: trace the squiggle from start to end without leaving the box.
@@ -190,8 +193,11 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click-drag along the dots.
 - Assets: `contract` 760 × 620 centre · `fountain_pen` 60 × 220 bottom-centre (tip) · `ink_blot` 140 × 120 centre
   · `folder` 820 × 300 bottom-centre · `stamp_approved` 280 × 130 centre. *(The squiggle and ink are drawn by the game.)*
+- **As built:** 2 → 4 loops, reduced if the path would need more than 420 px per second of timer. Ink starts only at the green dot and
+  you advance by passing near the next points, so shortcuts don't count. Win at 96 % of the path.
+  **Added:** on touch the nib sits 50 px above the finger (as in Highlighter).
 
-### Tape Dispenser — `tape-dispenser` ☐
+### Tape Dispenser — `tape-dispenser` ☑
 - Verb: **"TAPE!"** · Gesture: drag · Base duration: 4 s · Timeout = fail · Background: lime `#A6E22E`
 - Scene: a top-down cardboard box with a gap between its flaps; a tape dispenser waits at the left end.
 - Goal: in one motion, drag the tape along the seam past the right edge, then pull down to snap it off.
@@ -204,6 +210,8 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Desktop note: click on the dispenser, drag right, then down.
 - Assets: `box_top` 700 × 460 centre · `dispenser` 220 × 180 centre · `tape_end` 40 × 100 centre · `sticker_fragile` 220 × 90 centre.
   *(The tape strip is drawn by the game.)*
+- **As built:** the stroke must start within 130 px of the dispenser. Crooked is checked until just before the far edge; past the edge a
+  chevron says "now pull down". Slant (either direction) above difficulty 0.55.
 
 ## WEDNESDAY — Day 3 · Drag & puzzle (base speed 1.30)
 

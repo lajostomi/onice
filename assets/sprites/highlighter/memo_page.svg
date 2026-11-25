@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600">
+<rect x="56" y="28" width="740" height="566" rx="12" fill="#1A1A1A"/>
+<rect x="40" y="14" width="740" height="566" rx="12" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410" y="82" font-family="'Arial Black', Impact, sans-serif" font-size="54" fill="#1A1A1A" text-anchor="middle">MEMO</text>
+<path d="M72 104 H748" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="410" cy="18" r="17" fill="#FF4B3E" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="404" cy="12" r="5" fill="#FFFDF6"/>
+</svg>

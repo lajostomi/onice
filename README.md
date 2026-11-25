@@ -30,6 +30,9 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 ## How a day works
 
+Monday and Tuesday are fully built. Reach Tuesday with **NEXT DAY** after finishing Monday, or from the DEV panel
+(the proper day-select screen comes in step 9).
+
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
 speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).
 3 coffees: a fail loses one, 0 = burnout. The first game that crosses 12:30 triggers lunch (+1 coffee).

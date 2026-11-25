@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+<rect x="24" y="20" width="726" height="592" rx="14" fill="#1A1A1A"/>
+<rect x="10" y="8" width="726" height="592" rx="14" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="373" y="80" font-family="'Arial Black', Impact, sans-serif" font-size="46" fill="#1A1A1A" text-anchor="middle">CONTRACT</text>
+<path d="M70 128 H690" stroke="#B9B4A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="60 14 30 14"/><path d="M70 158 H690" stroke="#B9B4A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="73 14 37 14"/><path d="M70 188 H690" stroke="#B9B4A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="86 14 44 14"/><path d="M70 218 H690" stroke="#B9B4A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="99 14 51 14"/><path d="M70 248 H460" stroke="#B9B4A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="112 14 58 14"/>
+<text x="100" y="576" font-family="'Trebuchet MS', Arial, sans-serif" font-size="20" fill="#8C8C8C" font-weight="700">Sign above. The small print is mostly about biscuits.</text>
+</svg>

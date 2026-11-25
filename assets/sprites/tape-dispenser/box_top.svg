@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460" viewBox="0 0 700 460">
+<rect x="14" y="18" width="678" height="436" rx="16" fill="#1A1A1A" opacity="0.35"/>
+<rect x="6" y="6" width="688" height="448" rx="14" fill="#C9965C" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 224 H690 V236 H10 Z" fill="#6E4A27"/>
+<path d="M10 224 H690 M10 236 H690" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 60 V160 M60 60 l-18 24 M60 60 l18 24 M118 60 V160 M118 60 l-18 24 M118 60 l18 24 M36 172 H142" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="110" font-family="'Arial Black', Impact, sans-serif" font-size="44" fill="#6E4A27" text-anchor="middle" transform="rotate(-4 520 100)">STUFF</text>
+<path d="M470 380 q40 -20 80 0 M570 372 l60 -4" fill="none" stroke="#8D6136" stroke-width="6" stroke-linecap="round"/>
+</svg>

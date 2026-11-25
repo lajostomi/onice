@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540">
+<rect x="16" y="18" width="740" height="518" rx="30" fill="#1A1A1A"/>
+<rect x="6" y="6" width="740" height="518" rx="30" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 78 V36 Q10 10 36 10 H716 Q742 10 742 36 V78 Z" fill="#2E86FF"/>
+<path d="M8 78 H744" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="56" font-family="'Arial Black', Impact, sans-serif" font-size="32" fill="#FFFDF6">New message</text>
+<circle cx="640" cy="44" r="11" fill="#FFC93C" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="676" cy="44" r="11" fill="#3DDC97" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="712" cy="44" r="11" fill="#FF4B3E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="118" font-family="'Trebuchet MS', Arial, sans-serif" font-size="26" fill="#1A1A1A" font-weight="700">To:  the.boss@company.com</text>
+<path d="M34 134 H718" stroke="#C9C9C9" stroke-width="3"/>
+<text x="40" y="170" font-family="'Trebuchet MS', Arial, sans-serif" font-size="26" fill="#1A1A1A" font-weight="700">Subject:  Q3 report (final, really)</text>
+<path d="M34 186 H718" stroke="#C9C9C9" stroke-width="3"/>
+</svg>

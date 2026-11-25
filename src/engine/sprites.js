@@ -83,6 +83,7 @@ export function drawSprite(g, name, x, y, opts = {}) {
   let ax = s.w / 2, ay = s.h / 2;
   if (s.anchor === 'top-left') { ax = 0; ay = 0; }
   else if (s.anchor === 'bottom-center') { ax = s.w / 2; ay = s.h; }
+  else if (s.anchor === 'top-center') { ax = s.w / 2; ay = 0; }
 
   g.save();
   if (opts.alpha !== undefined) g.globalAlpha *= opts.alpha;

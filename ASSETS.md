@@ -148,6 +148,56 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 
 ---
 
+## Tuesday
+
+### Send the Email — `assets/sprites/send-email/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `compose_window` | 760 × 540 | centre | Email window with "New message", To and Subject lines in the top 186 px | 🤖 |
+| `attachment_chip` | 460 × 90 | centre | File chip, icon left; the game writes the file name | 🤖 |
+| `send_button` | 260 × 100 | centre | **Blank**, the game writes SEND | 🤖 |
+| `paper_plane` | 180 × 120 | centre | Flies up to the right in the finish | 🤖 |
+
+### Sticky Note Peel — `assets/sprites/sticky-peel/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `board` | 1024 × 768 | top-left | Monitor with a big plain screen (x 100–916, y 136–616) | 🤖 |
+| `note_yellow` | 240 × 240 | **top-centre** | Blank note; sticky strip at the top | 🤖 |
+| `note_pink` | 240 × 240 | top-centre | | 🤖 |
+| `note_blue` | 240 × 240 | top-centre | | 🤖 |
+| `note_torn` | 240 × 140 | centre | The ripped-off part | 🤖 |
+*(Note text is drawn with the font.)*
+
+### Highlighter — `assets/sprites/highlighter/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `memo_page` | 820 × 600 | centre | Blank memo; keep y 130–560 empty for the sentences | 🤖 |
+| `marker` | 80 × 220 | bottom-centre (tip) | Highlighter pen, drawn upright (the game turns it) | 🤖 |
+| `marker_cap` | 60 × 80 | centre | Clicks onto the tip in the finish | 🤖 |
+| `margin_arrow` | 80 × 60 | centre | Points right | 🤖 |
+*(Sentences and ink are drawn by the game.)*
+
+### Signature Line — `assets/sprites/signature/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `contract` | 760 × 620 | centre | Keep y 290–540 empty for the signature box | 🤖 |
+| `fountain_pen` | 60 × 220 | bottom-centre (nib) | Drawn upright | 🤖 |
+| `ink_blot` | 140 × 120 | centre | Fail splat | 🤖 |
+| `folder` | 820 × 300 | bottom-centre | Rises to swallow the contract | 🤖 |
+| `stamp_approved` | 280 × 130 | centre | Green "APPROVED" (lettering part of the art) | 🤖 |
+*(The box, dotted guide, flag, start dot and ink are drawn by the game.)*
+
+### Tape Dispenser — `assets/sprites/tape-dispenser/`
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `box_top` | 700 × 460 | centre | Seam must run horizontally through the middle | 🤖 |
+| `dispenser` | 220 × 180 | centre | Tape leaves it on the right, about 70 px right of centre, at mid height | 🤖 |
+| `tape_end` | 40 × 100 | centre | Jagged cut end | 🤖 |
+| `sticker_fragile` | 220 × 90 | centre | "FRAGILE" (lettering part of the art) | 🤖 |
+*(The tape strip is drawn by the game.)*
+
+---
+
 ## Fonts — `assets/fonts/`
 | File | Use | Licence |
 |---|---|---|
@@ -195,3 +245,23 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `pour_loop` 🔁 | coffee-pour | Pitch rises as the mug fills |
 | `pour_stop` | coffee-pour | |
 | `spill_splash` | coffee-pour | |
+
+### Tuesday
+| Name | Game | Notes |
+|---|---|---|
+| `upload_tick` | send-email | Rises with progress |
+| `upload_done` | send-email | "Attached" ding |
+| `send_whoosh` | send-email | |
+| `email_oops` | send-email | |
+| `note_grab` | sticky-peel | |
+| `note_peel` | sticky-peel | "Thwip", higher for each note |
+| `note_tear` | sticky-peel | |
+| `marker_squeak` 🔁 | highlighter | Follows stroke speed (synth only) |
+| `marker_cap` | highlighter | |
+| `marker_oops` | highlighter | |
+| `pen_scratch` 🔁 | signature | Follows stroke speed (synth only) |
+| `signature_flourish` | signature | |
+| `ink_blot` | signature | |
+| `tape_pull` 🔁 | tape-dispenser | Screech following speed (synth only) |
+| `tape_snap` | tape-dispenser | |
+| `tape_oops` | tape-dispenser | |

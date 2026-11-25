@@ -1,10 +1,10 @@
 // The single source of truth for sprite sizes and anchors (mirrors ASSETS.md).
 // w/h are LOGICAL pixels (on the 1024×768 screen). Hand-drawn PNGs are drawn at 2× this size.
-// anchor: 'center' | 'top-left' | 'bottom-center'
+// anchor: 'center' | 'top-left' | 'bottom-center' | 'top-center'
 //
 // Games append their own sprites here as they are built (e.g. 'wipe-monitor/monitor').
 
-const C = 'center', TL = 'top-left', BC = 'bottom-center';
+const C = 'center', TL = 'top-left', BC = 'bottom-center', TC = 'top-center';
 
 export const SPRITE_SPECS = {
   'ui/title_logo':             { w: 700,  h: 260, anchor: C },
@@ -72,4 +72,36 @@ export const SPRITE_SPECS = {
   'coffee-pour/mug_front':       { w: 220, h: 220, anchor: BC },
   'coffee-pour/steam':           { w: 80,  h: 140, anchor: BC },
   'coffee-pour/spill':           { w: 280, h: 80,  anchor: C },
+
+  // ---- Tuesday: Send the Email ----
+  'send-email/compose_window':   { w: 760, h: 540, anchor: C },
+  'send-email/attachment_chip':  { w: 460, h: 90,  anchor: C },
+  'send-email/send_button':      { w: 260, h: 100, anchor: C },
+  'send-email/paper_plane':      { w: 180, h: 120, anchor: C },
+
+  // ---- Tuesday: Sticky Note Peel ----
+  'sticky-peel/board':           { w: 1024, h: 768, anchor: TL },
+  'sticky-peel/note_yellow':     { w: 240, h: 240, anchor: TC },
+  'sticky-peel/note_pink':       { w: 240, h: 240, anchor: TC },
+  'sticky-peel/note_blue':       { w: 240, h: 240, anchor: TC },
+  'sticky-peel/note_torn':       { w: 240, h: 140, anchor: C },
+
+  // ---- Tuesday: Highlighter ----
+  'highlighter/memo_page':       { w: 820, h: 600, anchor: C },
+  'highlighter/marker':          { w: 80,  h: 220, anchor: BC },
+  'highlighter/marker_cap':      { w: 60,  h: 80,  anchor: C },
+  'highlighter/margin_arrow':    { w: 80,  h: 60,  anchor: C },
+
+  // ---- Tuesday: Signature Line ----
+  'signature/contract':          { w: 760, h: 620, anchor: C },
+  'signature/fountain_pen':      { w: 60,  h: 220, anchor: BC },
+  'signature/ink_blot':          { w: 140, h: 120, anchor: C },
+  'signature/folder':            { w: 820, h: 300, anchor: BC },
+  'signature/stamp_approved':    { w: 280, h: 130, anchor: C },
+
+  // ---- Tuesday: Tape Dispenser ----
+  'tape-dispenser/box_top':      { w: 700, h: 460, anchor: C },
+  'tape-dispenser/dispenser':    { w: 220, h: 180, anchor: C },
+  'tape-dispenser/tape_end':     { w: 40,  h: 100, anchor: C },
+  'tape-dispenser/sticker_fragile': { w: 220, h: 90, anchor: C },
 };

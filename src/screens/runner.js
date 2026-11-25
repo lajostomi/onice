@@ -176,6 +176,8 @@ export function createRunner(s, mode) {
 
     // Dev keys: N = next game (counts as a win), W = force win, F = force fail
     onKey(key) {
+      // Space / Enter also reach the game (a desktop shortcut some games offer).
+      if (phase === 'play' && (key === ' ' || key === 'Enter')) instance.keyDown?.(key);
       if (!dev.enabled) return;
       const k = key.toLowerCase();
       if (k === 'w') resolve('win');

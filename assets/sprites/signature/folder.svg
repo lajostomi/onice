@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+<path d="M10 60 V30 Q10 12 28 12 H260 L300 50 H792 Q810 50 810 68 V294 H10 Z" fill="#E0A94A" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 96 H810 V294 H10 Z" fill="#F4C05A" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="300" y="150" width="220" height="64" rx="10" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410" y="194" font-family="'Arial Black', Impact, sans-serif" font-size="34" fill="#1A1A1A" text-anchor="middle">FILED</text>
+</svg>

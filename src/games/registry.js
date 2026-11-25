@@ -7,9 +7,18 @@ import todoList from './todo-list.js';
 import tidyPens from './tidy-pens.js';
 import inboxZero from './inbox-zero.js';
 import coffeePour from './coffee-pour.js';
+import sendEmail from './send-email.js';
+import stickyPeel from './sticky-peel.js';
+import highlighter from './highlighter.js';
+import signature from './signature.js';
+import tapeDispenser from './tape-dispenser.js';
 import testTap from './test-tap.js';
 
-export const ALL_GAMES = [wipeMonitor, todoList, tidyPens, inboxZero, coffeePour, testTap];
+export const ALL_GAMES = [
+  wipeMonitor, todoList, tidyPens, inboxZero, coffeePour,          // Monday
+  sendEmail, stickyPeel, highlighter, signature, tapeDispenser,    // Tuesday
+  testTap,
+];
 
 export const getGame = (id) => ALL_GAMES.find((g) => g.id === id);
 

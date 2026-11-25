@@ -213,11 +213,81 @@ const RECIPES = {
     noise(out, { dur: 0.45, vol: 0.55, ftype: 'lowpass', f: 3500, f2: 300 });
     [0.05, 0.13, 0.2, 0.31].forEach((t, i) => tone(out, { type: 'sine', f: 500 - i * 60, f2: 200, t, dur: 0.09, vol: 0.22 }));
   },
+  // ---- Tuesday ----
+  upload_tick: (out, o) => { tone(out, { type: 'sine', f: 700 * o.pitch, dur: 0.05, vol: 0.14 }); },
+  upload_done: (out) => {
+    tone(out, { type: 'sine', f: note(C6), dur: 0.35, vol: 0.34 });
+    tone(out, { type: 'sine', f: note(E6), t: 0.07, dur: 0.4, vol: 0.28 });
+  },
+  send_whoosh: (out) => {
+    noise(out, { dur: 0.4, vol: 0.5, a: 0.1, ftype: 'bandpass', f: 400, f2: 5200, q: 1.4 });
+    tone(out, { type: 'sine', f: 300, f2: 1500, dur: 0.36, vol: 0.1 });
+  },
+  email_oops: (out) => {
+    tone(out, { type: 'square', f: note(E4), dur: 0.14, vol: 0.2, lp: 1500 });
+    tone(out, { type: 'square', f: note(C4), t: 0.15, dur: 0.26, vol: 0.2, lp: 1100 });
+  },
+  note_grab: (out) => { noise(out, { dur: 0.04, vol: 0.2, ftype: 'highpass', f: 2800 }); },
+  note_peel: (out, o) => {
+    // thwip: a quick rising zip with a papery tail
+    noise(out, { dur: 0.13, vol: 0.5, ftype: 'bandpass', f: 900 * o.pitch, f2: 5000 * o.pitch, q: 2 });
+    tone(out, { type: 'triangle', f: 300 * o.pitch, f2: 900 * o.pitch, dur: 0.1, vol: 0.2 });
+  },
+  note_tear: (out) => {
+    for (let i = 0; i < 9; i++) noise(out, { t: i * 0.028, dur: 0.035, vol: 0.4, ftype: 'bandpass', f: 3600 - i * 260, q: 1.2 });
+  },
+  marker_cap: (out) => {
+    noise(out, { dur: 0.025, vol: 0.4, ftype: 'highpass', f: 2500 });
+    tone(out, { type: 'square', f: 900, f2: 450, t: 0.015, dur: 0.05, vol: 0.22 });
+  },
+  marker_oops: (out) => { tone(out, { type: 'sawtooth', f: 700, f2: 180, dur: 0.3, vol: 0.2, lp: 1600, vib: 30 }); },
+  signature_flourish: (out) => {
+    noise(out, { dur: 0.22, vol: 0.28, a: 0.05, ftype: 'bandpass', f: 2200, f2: 6000, q: 2 });
+    [C5, E5, G5].forEach((n, i) => tone(out, { type: 'sine', f: note(n + 12), t: i * 0.05, dur: 0.18, vol: 0.12 }));
+  },
+  ink_blot: (out) => {
+    tone(out, { type: 'sine', f: 380, f2: 70, dur: 0.22, vol: 0.55 });
+    noise(out, { dur: 0.18, vol: 0.3, ftype: 'lowpass', f: 1400, f2: 250 });
+  },
+  tape_snap: (out) => {
+    noise(out, { dur: 0.05, vol: 0.85, a: 0.001, ftype: 'highpass', f: 1800 });
+    tone(out, { type: 'square', f: 1100, f2: 160, dur: 0.09, vol: 0.35 });
+    tone(out, { type: 'sine', f: 180, f2: 60, t: 0.01, dur: 0.18, vol: 0.5 });
+  },
+  tape_oops: (out) => {
+    noise(out, { dur: 0.35, vol: 0.4, ftype: 'bandpass', f: 2400, f2: 300, q: 4 });
+    tone(out, { type: 'sawtooth', f: 240, f2: 90, dur: 0.3, vol: 0.15, lp: 900 });
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
   },
 };
+
+// Something rubbing along a surface (marker, pen, tape): band-passed noise that follows the stroke speed.
+// set({ speed }) with speed 0..1; silent when still.
+function friction({ base, span, q, vol, grain = 0 }) {
+  return (out) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.Q.value = q; flt.frequency.value = base;
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    src.connect(flt).connect(gain).connect(out); src.start();
+    const lfo = ctx.createOscillator(); lfo.type = 'square'; lfo.frequency.value = grain || 1;
+    const lfoGain = ctx.createGain(); lfoGain.gain.value = grain ? base * 0.3 : 0;
+    lfo.connect(lfoGain).connect(flt.frequency); lfo.start();
+    return {
+      set({ speed = 0 }) {
+        const k = Math.min(1, Math.max(0, speed)), now = ctx.currentTime;
+        gain.gain.setTargetAtTime(k * vol, now, 0.03);
+        flt.frequency.setTargetAtTime(base + k * span, now, 0.05);
+      },
+      stop() {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+        setTimeout(() => { try { src.stop(); lfo.stop(); } catch (_) { /* already stopped */ } }, 200);
+      },
+    };
+  };
+}
 
 // ---------- Looping recipes ----------
 // Each factory returns { set(params), stop() }. Loops are scheduled a little ahead of time so they never glitch.
@@ -244,6 +314,10 @@ const LOOPS = {
       stop() { clearInterval(timer); },
     };
   },
+
+  marker_squeak: friction({ base: 1900, span: 1500, q: 7, vol: 0.5 }),
+  pen_scratch: friction({ base: 3200, span: 2600, q: 2, vol: 0.34, grain: 31 }),
+  tape_pull: friction({ base: 900, span: 2200, q: 3.5, vol: 0.75, grain: 55 }),
 
   // Pouring into a mug: rushing water whose resonance rises as the mug fills, like a real pour.
   // set({ level }) with level 0..1.
