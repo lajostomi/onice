@@ -11,6 +11,7 @@ import { SPRITE_SPECS } from './data/sprite-specs.js';
 import { createTitle } from './screens/title.js';
 import { createStyleSheet } from './screens/style-sheet.js';
 import { createDevMenu } from './screens/dev-menu.js';
+import { ALL_GAMES, spritesFor } from './games/registry.js';
 
 const canvas = document.getElementById('game');
 const g = canvas.getContext('2d');
@@ -95,10 +96,10 @@ startLoop(
 );
 
 // ---- Load fonts, sprites and any override sounds, then show the right screen ----
-await Promise.all([
-  loadFonts(),
-  loadSprites(Object.keys(SPRITE_SPECS)),
-  sound.preload(sound.names()),
-]);
+// Only what the first screen needs is awaited; the rest streams in behind the title screen.
+const shared = Object.keys(SPRITE_SPECS).filter((name) => dev.styleSheet || name.startsWith('ui/'));
+await Promise.all([loadFonts(), loadSprites(shared)]);
 if (dev.enabled) createDevMenu();
 setScreen(dev.styleSheet ? createStyleSheet() : createTitle());
+loadSprites(spritesFor(ALL_GAMES));     // game art, so START is instant
+sound.preload(sound.names());           // optional override files

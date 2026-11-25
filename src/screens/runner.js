@@ -34,9 +34,12 @@ const INK = '#1A1A1A';
 // ---------- Entry points ----------
 
 /** Start a full workday (15 games). */
+let starting = false;               // a double press on START must not launch two days
 export async function startDay(day) {
+  if (starting) return;
+  starting = true;
   const games = gamesForDay(day);
-  await loadSprites(spritesFor(games));
+  await loadSprites(spritesFor(games)).finally(() => { starting = false; });
   const seed = dev.seed ?? ((Math.random() * 2 ** 31) | 0);
   const session = createSession({ day, ids: games.map((g) => g.id), seed });
   nav.go(createRunner(session, 'day'));

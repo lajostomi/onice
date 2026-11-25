@@ -65,4 +65,11 @@ export const SPRITE_SPECS = {
   'inbox-zero/email_spam':       { w: 600, h: 120, anchor: C },
   'inbox-zero/hint_arrow':       { w: 80,  h: 80,  anchor: C },
   'inbox-zero/inbox_zero_sun':   { w: 300, h: 300, anchor: C },
+
+  // ---- Monday: Coffee Pour ----
+  'coffee-pour/machine':         { w: 380, h: 540, anchor: BC },
+  'coffee-pour/mug_back':        { w: 220, h: 220, anchor: BC },
+  'coffee-pour/mug_front':       { w: 220, h: 220, anchor: BC },
+  'coffee-pour/steam':           { w: 80,  h: 140, anchor: BC },
+  'coffee-pour/spill':           { w: 280, h: 80,  anchor: C },
 };

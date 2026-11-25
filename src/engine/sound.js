@@ -6,6 +6,7 @@
 //         const h = sound.loop('interstitial_beat', { tempo: 1.2 }); h.set({ tempo: 1.5 }); h.stop();
 
 import { loadValue, saveValue } from './storage.js';
+import { queued } from './load-queue.js';
 
 let ctx = null;
 let master = null;          // master volume (user setting)
@@ -202,6 +203,16 @@ const RECIPES = {
     tone(out, { type: 'square', f: 1250 * o.pitch, dur: 0.045, vol: 0.18 });
     tone(out, { type: 'sine', f: 2500 * o.pitch, dur: 0.07, vol: 0.12 });
   },
+  // Coffee Pour
+  pour_stop: (out, o) => {
+    // The last drip: two little "plip"s.
+    tone(out, { type: 'sine', f: 600 * o.pitch, f2: 1300 * o.pitch, dur: 0.08, vol: 0.3 });
+    tone(out, { type: 'sine', f: 800 * o.pitch, f2: 1700 * o.pitch, t: 0.13, dur: 0.07, vol: 0.16 });
+  },
+  spill_splash: (out) => {
+    noise(out, { dur: 0.45, vol: 0.55, ftype: 'lowpass', f: 3500, f2: 300 });
+    [0.05, 0.13, 0.2, 0.31].forEach((t, i) => tone(out, { type: 'sine', f: 500 - i * 60, f2: 200, t, dur: 0.09, vol: 0.22 }));
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });
@@ -231,6 +242,33 @@ const LOOPS = {
     return {
       set(p) { if (p.tempo !== undefined) tempo = p.tempo; },
       stop() { clearInterval(timer); },
+    };
+  },
+
+  // Pouring into a mug: rushing water whose resonance rises as the mug fills, like a real pour.
+  // set({ level }) with level 0..1.
+  pour_loop: (out, params) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const body = ctx.createBiquadFilter(); body.type = 'bandpass'; body.Q.value = 5;
+    const hiss = ctx.createBiquadFilter(); hiss.type = 'highpass'; hiss.frequency.value = 4000;
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    const hissGain = ctx.createGain(); hissGain.gain.value = 0.05;
+    src.connect(body).connect(gain).connect(out);
+    src.connect(hiss).connect(hissGain).connect(gain);
+    // Gurgle: a slow wobble on the resonance.
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 13;
+    const lfoGain = ctx.createGain(); lfoGain.gain.value = 70;
+    lfo.connect(lfoGain).connect(body.frequency);
+    const pitchFor = (level) => 350 + 1500 * level * level;
+    body.frequency.value = pitchFor(params.level ?? 0);
+    gain.gain.setTargetAtTime(0.9, ctx.currentTime, 0.02);
+    src.start(); lfo.start();
+    return {
+      set({ level = 0 }) { body.frequency.setTargetAtTime(pitchFor(level), ctx.currentTime, 0.03); },
+      stop() {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+        setTimeout(() => { try { src.stop(); lfo.stop(); } catch (_) { /* already stopped */ } }, 200);
+      },
     };
   },
 
@@ -294,10 +332,14 @@ export const sound = {
     await Promise.all(names.map(async (name) => {
       for (const ext of ['mp3', 'wav']) {
         try {
-          const res = await fetch(`./assets/sounds/${name}.${ext}`);
+          // Read the whole answer inside the queue slot, so slots free up only when the request is done.
+          const res = await queued(async () => {
+            const r = await fetch(`./assets/sounds/${name}.${ext}`);
+            return { ok: r.ok, type: r.headers.get('content-type') || '', data: await r.arrayBuffer() };
+          });
           // A dev server may answer unknown URLs with an HTML page, so check it really is audio.
-          if (!res.ok || (res.headers.get('content-type') || '').includes('text/html')) continue;
-          overrides.set(name, await c.decodeAudioData(await res.arrayBuffer()));
+          if (!res.ok || res.type.includes('text/html')) continue;
+          overrides.set(name, await c.decodeAudioData(res.data));
           return;
         } catch (_) { /* try next */ }
       }

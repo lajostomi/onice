@@ -4,10 +4,12 @@
 // sharp on retina iPads. Sizes and anchors come from data/sprite-specs.js, never from the file.
 
 import { SPRITE_SPECS } from '../data/sprite-specs.js';
+import { queued } from './load-queue.js';
 
 const BASE = './assets/sprites/';
 const RENDER_SCALE = 2;
 const cache = new Map();     // name -> { canvas, w, h, anchor, source: 'png'|'svg'|'missing' }
+const pending = new Map();   // name -> promise, so a sprite is never requested twice
 
 function loadImage(url) {
   return new Promise((resolve, reject) => {
@@ -39,14 +41,19 @@ function placeholder(name, w, h) {
   return canvas;
 }
 
-async function loadOne(name) {
-  if (cache.has(name)) return;
+function loadOne(name) {
+  if (cache.has(name)) return Promise.resolve();
+  if (!pending.has(name)) pending.set(name, fetchSprite(name).finally(() => pending.delete(name)));
+  return pending.get(name);
+}
+
+async function fetchSprite(name) {
   const spec = SPRITE_SPECS[name];
   if (!spec) { console.warn('[sprites] no spec for', name, '- add it to data/sprite-specs.js'); return; }
   let canvas = null, source = 'missing';
   for (const ext of ['png', 'svg']) {
     try {
-      canvas = rasterise(await loadImage(`${BASE}${name}.${ext}`), spec.w, spec.h);
+      canvas = rasterise(await queued(() => loadImage(`${BASE}${name}.${ext}`)), spec.w, spec.h);
       source = ext;
       break;
     } catch (_) { /* try the next format */ }

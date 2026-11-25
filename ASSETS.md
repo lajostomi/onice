@@ -140,7 +140,11 @@ the sender under it. `hint_arrow` must point **right** (the game rotates it).
 | `mug_front` | 220 × 220 | bottom-centre | Mug outer wall + handle (over the coffee) | 🤖 |
 | `steam` | 80 × 140 | bottom-centre | Steam curl (finish) | 🤖 |
 | `spill` | 280 × 80 | centre | Puddle when overflowing | 🤖 |
-*(The coffee stream, liquid level and target band are drawn in code.)*
+*(The coffee stream, liquid level, droplets and target band are drawn in code. The finish also uses `ui/sticker_perfect`.)*
+
+Drawing notes: `machine` has its spout at the bottom centre (the stream starts there). Both mug images share one canvas: glass body
+from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body, inside x 220). `mug_back` is the pale inside;
+`mug_front` must be **see-through** (outline, handle and shine only) so the coffee shows.
 
 ---
 

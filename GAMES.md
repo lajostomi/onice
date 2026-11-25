@@ -105,7 +105,7 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
   **Added:** a colour-coded legend (← ARCHIVE, ↑ TRASH, REPLY →) at the bottom of the screen at all difficulties; the chip you
   are heading for grows. The arrow hint (difficulty < 0.3) sits at the right end of the card.
 
-### Coffee Pour — `coffee-pour` ☐
+### Coffee Pour — `coffee-pour` ☑
 - Verb: **"POUR!"** · Gesture: hold · Base duration: 4 s · Timeout = fail · Background: tomato `#FF4B3E`
 - Scene: an office coffee machine above a mug. The mug has a dotted fill line (a target band).
 - Goal: hold to pour and release when the coffee is inside the target band.
@@ -117,6 +117,11 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Sounds: `pour_loop` (pitch rises as the mug fills, like a real pour), `pour_stop`, `spill_splash`, `success_jingle`.
 - Success lines: "Barista-grade.", "Fuel acquired.", "That's the good stuff."
 - Desktop note: hold the mouse button anywhere on screen.
+- **As built:** band 22 % → 12 % of the mug, centred at a random 62–78 %. Filling the whole mug takes `lerp(2.4, 1.6, difficulty)` s,
+  capped so the band is reached within ~65 % of the timer. Release window ≈ 530 ms early, 190 ms late in the day. Wobble above
+  difficulty 0.7. One attempt: releasing below or above the band fails; a touch that pours under 4 % is ignored (accidental tap).
+  Still holding when time runs out = fail. The band pulses while the level is inside it only below difficulty 0.5.
+  PERFECT within the middle ~⅓ of the band.
 
 ---
 

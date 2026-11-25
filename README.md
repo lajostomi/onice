@@ -11,10 +11,11 @@ Read `CLAUDE.md` for the project brief, `GAMES.md` for the game list, `ASSETS.md
 Browsers block ES modules from `file://`, so serve the folder:
 
 ```
-python3 -m http.server 8000
+python serve.py
 ```
 
-(On Windows, `python -m http.server 8000` — or `py -m http.server 8000`.)
+(Mac: `python3 serve.py`.) `python3 -m http.server 8000` also works, but its very short connection queue can leave the page
+half-loaded (especially on Windows); `serve.py` fixes that and also stops the browser showing stale files.
 
 Then open <http://localhost:8000>. Dev mode (from step 3): <http://localhost:8000/?dev>
 
@@ -47,7 +48,7 @@ harmless 404. They disappear as you add your own files.
 
 1. Put the computer and the iPad on the **same Wi-Fi network**.
 2. Find the computer's local IP address (Windows: `ipconfig` → "IPv4 Address"; Mac: System Settings → Wi-Fi → Details).
-3. Start the server so it listens on the network (Python does by default): `python -m http.server 8000`.
+3. Start the server (it listens on the network by default): `python serve.py`.
    If Windows asks about the firewall, allow it on **private** networks.
 4. On the iPad open Safari and go to `http://<that-ip>:8000` (for example `http://192.168.1.23:8000`).
 5. Rotate the iPad to landscape.
