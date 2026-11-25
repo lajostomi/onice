@@ -111,6 +111,11 @@ checkboxes centred 98 px from the left edge and text starting 152 px from it. Ke
 | `pencil_yellow` | 40 × 220 | centre | | 🤖 |
 | `highlighter_green` | 56 × 200 | centre | | 🤖 |
 
+Drawing notes: draw all pens **upright with the tip at the bottom** (the game rotates them; in the case they lie flat, tip to the right;
+shadows are drawn by code). `desk_top` covers the whole screen, so keep its middle calm. `case_front` must be transparent except the
+two end pockets and the bottom rim, so the pens show through. `case_closed` should have its zip line about 54 px from the top and a
+silhouette close to `case_back`'s; during the zip it is stretched to 1.3× height, then settles to its real size.
+
 ### Inbox Zero — `assets/sprites/inbox-zero/`
 | File | Size (px) | Anchor | Notes | Status |
 |---|---|---|---|---|

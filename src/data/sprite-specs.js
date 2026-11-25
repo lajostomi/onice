@@ -46,4 +46,15 @@ export const SPRITE_SPECS = {
   'todo-list/checkbox_empty':  { w: 64,   h: 64,  anchor: C },
   'todo-list/tick_mark':       { w: 72,   h: 72,  anchor: C },
   'todo-list/pen':             { w: 60,   h: 220, anchor: BC },
+
+  // ---- Monday: Tidy the Pens ----
+  'tidy-pens/desk_top':        { w: 1024, h: 768, anchor: TL },
+  'tidy-pens/case_back':       { w: 320,  h: 200, anchor: C },
+  'tidy-pens/case_front':      { w: 320,  h: 120, anchor: C },
+  'tidy-pens/case_closed':     { w: 320,  h: 160, anchor: C },
+  'tidy-pens/pen_blue':        { w: 40,   h: 220, anchor: C },
+  'tidy-pens/pen_red':         { w: 40,   h: 220, anchor: C },
+  'tidy-pens/pen_black':       { w: 40,   h: 220, anchor: C },
+  'tidy-pens/pencil_yellow':   { w: 40,   h: 220, anchor: C },
+  'tidy-pens/highlighter_green': { w: 56, h: 200, anchor: C },
 };

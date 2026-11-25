@@ -67,7 +67,7 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
   "Refill the stapler", "Say \"great question\"", "Mute yourself", "Find the good mug". Early in the day a pulsing ring marks the first box.
   Finish: stamp lands at 0.18 s, the page flips away from 0.4 s.
 
-### Tidy the Pens — `tidy-pens` ☐
+### Tidy the Pens — `tidy-pens` ☑
 - Verb: **"TIDY!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: mint `#3DDC97`
 - Scene: a top-down desk with 3–5 pens scattered at angles and an open pencil case.
 - Goal: drag every pen into the pencil case.
@@ -79,6 +79,10 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Sounds: `pen_pickup`, `pen_drop_clack`, `case_zip`, `success_jingle`.
 - Success lines: "A place for everything.", "Marie Kondo is weeping.", "Desk: zen."
 - Desktop note: click-drag. Use a generous grab radius (finger-sized) and a slight lift/shadow on pickup.
+- **As built:** pens = `lerp(3, 5, difficulty)`, capped at `floor(1.8 × timer seconds)` (so 4 pens at speed 2.2). A pen can be grabbed
+  within 62 px of its centre line; held pens float 44 px above the grab point. Dropping counts if the pen *or* the finger is over the
+  case (drop zone 380 × 270 px; a dashed glow shows it). The case starts sliding above difficulty 0.6 (up to ±130 px).
+  Pens lie flat in the case. Finish: zip from 0.14 s to 0.46 s, then the case plumps shut with stars.
 
 ### Inbox Zero — `inbox-zero` ☐
 - Verb: **"SORT!"** · Gesture: swipe · Base duration: 5 s · Timeout = fail · Background: violet `#7B5CFF`

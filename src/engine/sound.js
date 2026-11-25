@@ -171,6 +171,23 @@ const RECIPES = {
     tone(out, { type: 'triangle', f: note(C5) * o.pitch, t: 0.02, dur: 0.16, vol: 0.3 });
     tone(out, { type: 'sine', f: note(C6) * o.pitch, t: 0.05, dur: 0.12, vol: 0.12 });
   },
+  // Tidy the Pens
+  pen_pickup: (out) => {
+    tone(out, { type: 'triangle', f: 520, f2: 940, dur: 0.07, vol: 0.28 });
+    noise(out, { dur: 0.025, vol: 0.14, ftype: 'highpass', f: 3500 });
+  },
+  pen_drop_clack: (out, o) => {
+    // Hollow plastic: a bright knock and a tiny second bounce.
+    [[0, 1], [0.065, 0.45]].forEach(([t, v]) => {
+      noise(out, { t, dur: 0.035, vol: 0.45 * v, ftype: 'bandpass', f: 2200 * o.pitch, q: 2.5 });
+      tone(out, { type: 'square', f: 420 * o.pitch, f2: 240 * o.pitch, t, dur: 0.05, vol: 0.2 * v, lp: 2400 });
+    });
+  },
+  case_zip: (out) => {
+    // A zip = lots of tiny teeth, rising in pitch, over a soft swoosh.
+    for (let i = 0; i < 18; i++) noise(out, { t: i * 0.017, dur: 0.018, vol: 0.28, ftype: 'bandpass', f: 1400 + i * 220, q: 4 });
+    noise(out, { dur: 0.32, vol: 0.14, ftype: 'bandpass', f: 900, f2: 4800, q: 1.2 });
+  },
   stamp_thunk: (out) => {
     tone(out, { type: 'sine', f: 140, f2: 40, dur: 0.22, vol: 0.8 });
     noise(out, { dur: 0.09, vol: 0.35, ftype: 'lowpass', f: 1800 });

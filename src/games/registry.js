@@ -4,9 +4,10 @@
 
 import wipeMonitor from './wipe-monitor.js';
 import todoList from './todo-list.js';
+import tidyPens from './tidy-pens.js';
 import testTap from './test-tap.js';
 
-export const ALL_GAMES = [wipeMonitor, todoList, testTap];
+export const ALL_GAMES = [wipeMonitor, todoList, tidyPens, testTap];
 
 export const getGame = (id) => ALL_GAMES.find((g) => g.id === id);
 
