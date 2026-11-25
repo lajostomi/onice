@@ -298,11 +298,86 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 
 ## THURSDAY — Day 4 · Sneaky & social (base speed 1.45)
 
-- **Elevator Close** — `elevator-close` ☐ · "CLOSE!" · jab the close-door button before the coworker you're avoiding gets in.
-- **Last Pizza Slice** — `last-pizza` ☐ · "GRAB!" · grab the last slice in the gap between coworker glances.
-- **Fake Busy** — `fake-busy` ☐ · "LOOK BUSY!" · keep the mouse moving so your status doesn't go Away. *(timeout = win)*
-- **Send a Heart** — `send-heart` ☐ · "REACT!" · send a heart to your work crush's message, not to the boss's message right next to it.
-- **End the Call** — `end-call` ☐ · "HANG UP!" · hit the end-call button the moment the meeting says "any other questions?… no? great".
+Five little social crimes: **mash, creep, fidget, pick, wait.** Through a Thursday the speed goes 1.45 → 2.05, so every game
+must also be winnable on the shortest timer (`baseDuration / speed`, never under 2 s). *(Draft, awaiting approval.)*
+
+### Elevator Close — `elevator-close` ☐
+- Verb: **"CLOSE!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: emerald `#1FA37A`
+- Scene: seen from inside the lift: two sliding doors, a big close-door button, and an over-friendly coworker jogging toward you, waving.
+- Goal: jab the close button until the doors shut.
+- Win: the doors are fully shut before the coworker arrives (at 85 % of the timer).
+- Fail: the coworker gets a hand in ("Hold the door!"), or time out. Each tap closes the doors a notch; they slide back open slowly if you stop.
+- Difficulty: 5 → 9 taps (capped by what the timer allows, about 4 per second). Above 0.65 an OPEN button sits beside CLOSE and
+  the two sometimes swap places; tapping OPEN pushes the doors back two notches.
+- Satisfying finish: the doors meet with a weighty *shunk*, a soft *ding*, the floor number ticks up and you do a tiny relieved slump.
+  The coworker's muffled face squashes against the gap just too late.
+- Sounds: `button_jab` (rises with each tap), `doors_shut`, `elevator_ding`, `hold_the_door`, `success_jingle`.
+- Success lines: "Alone at last.", "You saw nothing. They saw nothing.", "Small talk: dodged."
+- Desktop note: click repeatedly, or mash Space.
+- Assets: `lift_inside` 1024 × 768 top-left · `door_panel` 260 × 560 top-left (mirrored for the other side) · `button_close` / `button_open`
+  160 × 160 centre · `coworker_jog` 260 × 380 bottom-centre · `coworker_squash` 200 × 300 bottom-centre.
+
+### Last Pizza Slice — `last-pizza` ☐
+- Verb: **"GRAB!"** · Gesture: hold · Base duration: 5 s · Timeout = fail · Background: rust `#B5562B`
+- Scene: a break-room table with one slice left in the box, your hand at the bottom edge, and coworkers behind the table looking away.
+- Goal: hold to sneak your hand to the slice; let go whenever someone looks.
+- Win: the hand reaches the slice.
+- Fail: holding while anyone is looking ("Caught!"), or time out. Letting go freezes the hand where it is.
+- Difficulty: 1 → 3 coworkers, longer looks, and above 0.7 a fake-out (a head twitches but doesn't turn). A "?" bubble always warns
+  0.25 s before a real look, and there is a 0.15 s grace to let go. Reaching takes about 35 % of the timer in total, and the looks are
+  scheduled so there is always enough unwatched time.
+- Satisfying finish: you snatch the slice, a long cheese string stretches and *snaps*, a happy chomp, and the coworkers stare at the empty box.
+- Sounds: `sneak_creep` (looping while the hand moves), `uh_oh`, `caught_gasp`, `cheese_stretch`, `chomp`, `success_jingle`.
+- Success lines: "Finders, keepers.", "Stealth lunch.", "Nobody saw. Everybody knows."
+- Desktop note: hold the mouse button anywhere, or hold Space.
+- Assets: `breakroom` 1024 × 768 top-left · `pizza_box` 420 × 300 centre · `slice` 160 × 180 centre · `hand_sneaky` 180 × 420 top-centre
+  · `head_away` / `head_look` 220 × 240 bottom-centre. *(The cheese string and "?" bubble are drawn by the game.)*
+
+### Fake Busy — `fake-busy` ☐
+- Verb: **"LOOK BUSY!"** · Gesture: drag · Base duration: 5 s · **Timeout = win** · Background: olive `#7A8B2E`
+- Scene: a desk with a mousepad and mouse, and a monitor showing your chat status: a big green "Active" dot with a ring draining around it.
+- Goal: keep wiggling the mouse so your status never turns Away.
+- Win: still Active when time runs out.
+- Fail: the ring empties ("Away"). Holding still or lifting the finger both drain it; moving refills it.
+- Difficulty: the ring empties faster (1.0 s → 0.6 s of stillness), tiny jitters stop counting, and above 0.6 the mousepad shrinks
+  (movement only counts on the pad). Every game starts with a 0.6 s grace.
+- Satisfying finish: the dot pulses a glorious green, a stack of fake charts fills the screen, the boss walks past and gives a thumbs up.
+- Sounds: `mouse_wiggle` (looping, follows speed), `status_warning`, `status_away`, `boss_approve`, `success_jingle`.
+- Success lines: "Employee of the wiggle.", "So productive. Allegedly.", "Status: thriving."
+- Desktop note: click-drag the mouse around the pad.
+- Assets: `desk_busy` 1024 × 768 top-left · `mousepad` 440 × 300 centre · `mouse_device` 120 × 160 centre · `status_active` / `status_away`
+  180 × 180 centre · `boss_thumbs` 240 × 340 bottom-centre. *(The draining ring and charts are drawn by the game.)*
+
+### Send a Heart — `send-heart` ☐
+- Verb: **"REACT!"** · Gesture: tap · Base duration: 4 s · Timeout = fail · Background: hot pink `#FF3D8B`
+- Scene: a team chat with a few messages; your work crush, Sam, is pinned at the top with a heart, and the boss's message sits right next to Sam's.
+- Goal: tap Sam's message to send it a heart.
+- Win: one tap on any message from Sam.
+- Fail: hearting anyone else (the boss replies "…?"), or time out.
+- Difficulty: 3 → 5 messages. Above 0.4 new messages arrive and push the list up; above 0.7 a lookalike coworker with a similar
+  avatar joins. Pushes never happen in the last 0.25 s before the timer ends, and rows stay at least 90 px tall.
+- Satisfying finish: a heart pops onto the message and multiplies into floating hearts, Sam types "…" and sends back a ☺.
+- Sounds: `message_pop`, `heart_pop`, `heart_return`, `awkward_ping`, `success_jingle`.
+- Success lines: "Subtle. Very subtle.", "Sam reacted back!", "HR has no notes."
+- Desktop note: click.
+- Assets: `chat_window` 760 × 640 centre · `avatar_crush` / `avatar_boss` / `avatar_twin` / `avatar_other` 100 × 100 centre
+  · `heart_big` 120 × 110 centre. *(Message text and bubbles are drawn by the game.)*
+
+### End the Call — `end-call` ☐
+- Verb: **"HANG UP!"** · Gesture: timing · Base duration: 5 s · Timeout = fail · Background: night navy `#2B2D5E`
+- Scene: a video call grid; the host's speech bubble works through "Any other questions?… No?… Great!" above a red end-call button.
+- Goal: tap the red button right after "Great!".
+- Win: one tap while the "Great!" window is open.
+- Fail: tapping early ("Leaving so soon?"), missing the window (someone says "Actually, one more thing"), or time out.
+- Difficulty: the window shrinks 0.9 s → 0.45 s, and the pauses between lines get irregular. Above 0.65 there is a fake-out
+  ("Grea… t question, Alex") before the real "Great!". "Great!" always lands at 45–70 % of the timer.
+- Satisfying finish: the video tiles blink off one by one, the window collapses like an old TV, and a cosy "You left the meeting" with a
+  steaming mug. Within the first 0.15 s of the window: `sticker_perfect`.
+- Sounds: `call_blah` (mumble per line), `call_great`, `hang_up_click`, `tile_blink`, `one_more_thing`, `success_jingle`.
+- Success lines: "Freedom.", "First one out. Champion.", "That could have been an email."
+- Desktop note: click, or press Space.
+- Assets: `call_window` 860 × 620 centre · `caller_host` / `caller_a` / `caller_b` / `caller_c` 240 × 180 centre
+  · `end_button` 150 × 150 centre · `mug_cosy` 180 × 200 centre. *(Speech bubbles are drawn by the game.)*
 
 ## FRIDAY — Day 5 · Hardware & special inputs (base speed 1.60)
 
