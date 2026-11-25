@@ -16,8 +16,9 @@ export function createDayComplete(s) {
   const squash = createSquash();
   let t = 0, stamped = false, sparkleTimer = 0;
   const buttons = createButtons([
-    { label: 'NEXT DAY', x: 270, y: 660, run: () => startDay(s.day + 1) },
-    { label: 'TITLE', x: 610, y: 660, run: () => nav.go(createTitle()), size: 40, w: 280 },
+    // The main action sits on the right; going back to the title is a quiet second choice.
+    { label: 'TITLE', x: 190, y: 660, run: () => nav.go(createTitle()), quiet: true, size: 32, w: 200, h: 72 },
+    { label: 'NEXT DAY', x: 480, y: 660, run: () => startDay(s.day + 1) },
   ]);
 
   return {

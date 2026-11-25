@@ -1,10 +1,20 @@
 // Shared canvas buttons (uses the ui/button_start sprite, label drawn in the display font).
 // Usage: const buttons = createButtons([{ label: 'START', x: 512, y: 600, run: () => … }]);
+//        `quiet: true` makes a low-key secondary button.
 //        in the screen: onDown → buttons.down(p), onUp → buttons.up(p), update → buttons.update(dt), draw → buttons.draw(g)
 
 import { drawSprite } from './sprites.js';
 import { drawDisplayText } from './text.js';
 import { sound } from './sound.js';
+
+// A secondary button: just an outline and plain lettering, no fill colour, shadow or breathing.
+function drawQuiet(g, b, scale) {
+  g.save(); g.translate(b.x, b.y); g.scale(scale, scale);
+  g.fillStyle = b.pressed ? 'rgba(26,26,26,0.12)' : 'rgba(255,253,246,0.25)'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 4;
+  g.beginPath(); g.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2); g.fill(); g.stroke();
+  drawDisplayText(g, b.label, 0, 0, { size: b.size ?? 34, fill: '#1A1A1A', outlineWidth: 0.1, outline: 'rgba(0,0,0,0)' });
+  g.restore();
+}
 
 export function createButtons(list) {
   const items = list.map((b) => ({ w: 320, h: 100, pressed: false, pop: 0, t: Math.random() * 6, ...b }));
@@ -29,6 +39,7 @@ export function createButtons(list) {
         const idle = 1 + Math.sin(b.t * 3) * 0.015;                      // gentle breathing
         const press = b.pressed ? 0.93 : 1;
         const s = idle * press * (1 + b.pop * 0.08);        // pop = little bounce after a click
+        if (b.quiet) { drawQuiet(g, b, press * (1 + b.pop * 0.08)); continue; }
         drawSprite(g, 'ui/button_start', b.x, b.y, { scaleX: s * (b.w / 320), scaleY: s * (b.h / 100) });
         drawDisplayText(g, b.label, b.x - 2, b.y - 4, { size: b.size ?? 46, scale: s, rot: -0.02 });
       }
