@@ -268,24 +268,22 @@ so every game must also be winnable on the shortest timer (`baseDuration / speed
 - **As built:** 0 → 3 obstacle boxes at separate heights; PROFIT drifts ±70 px above difficulty 0.75. **Differs from the draft:** it wins the moment the line reaches PROFIT (no need to lift).
 
 ### Paper Toss — `paper-toss` ☑
-- Verb: **"TOSS!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
-- Scene: a crumpled paper ball in the foreground, a bin across the office, and a desk fan blowing sideways.
-- Goal: aim the ball into the bin, minding the wind.
+- Verb: **"TOSS!"** · Gesture: flick · Base duration: 5 s · Timeout = fail · Background: sky `#5CCBFF`
+- Scene: a crumpled paper ball in the foreground and a bin across the office, off to one side.
+- Goal: flick the ball toward the bin.
 - Win: one ball lands in the bin.
-- Fail: you miss with every ball (3 early, 2 late in the day), or time out.
-- Difficulty: the wind gets stronger, the calm gets shorter and the bin shrinks a little. While you drag, a dotted line shows the flight
-  (only its first part late in the day). The fan regularly turns away; a bar above it shows when. Aim is forgiving: near misses rim in.
+- Fail: you miss with all 3 balls, or time out.
+- Difficulty: the bin shrinks a little, stands further to the side and forgives less.
 - Satisfying finish: *swish*, the bin wobbles, confetti paper bursts out and "NOTHING BUT BIN" slams in.
-- Sounds: `paper_crumple`, `paper_whoosh`, `bin_swish`, `paper_miss`, `fan_hum` (looping), `success_jingle`.
+- Sounds: `paper_crumple`, `paper_whoosh`, `bin_swish`, `paper_miss`, `success_jingle`.
 - Success lines: "Nothing but bin.", "The office goes wild. Quietly.", "Wasted talent. Literally."
-- Desktop note: click on the ball, drag toward the bin and release; the length of the drag sets the distance.
+- Desktop note: click on the ball, swipe toward the bin and release.
 - Assets: `office_floor` 1024 × 768 top-left · `paper_ball` 110 × 110 centre · `bin_back` 220 × 260 bottom-centre
-  · `bin_front` 220 × 200 bottom-centre · `fan` / `fan_back` 220 × 280 bottom-centre · `fan_blades` 160 × 160 centre.
-- **As built:** the ball flies 2.2 × as far as you drag (minimum 40 px, upward). The line bends with the wind as it is right now; a landing ring
-  shows below difficulty 0.65 and turns green on target below 0.5. Late in the day only the first 62 % of the line is drawn.
-  The fan's cycle (windy → turning → calm → turning) lasts 70 % of the timer (1.7–3 s); calm is 36 % → 26 % of it, and the first turn
-  comes at 16–26 % of the timer. Rim-in radius 112 → 82 px; wind drift 55 → 175 px; 3 balls below difficulty 0.55, then 2.
-  **Changed after playtest:** drag-to-aim with a visible line replaced flicking; the sweeping fan became a clear turn-away routine.
+  · `bin_front` 220 × 200 bottom-centre.
+- **As built:** only the swipe's direction counts (at least 40 px, upward); the ball always flies as far as the bin, at any speed.
+  It follows the finger a little while held. The bin stands 140–220 px left or right of centre; a throw counts within 125 → 90 px of it.
+  "FLICK IT!" shows below difficulty 0.3.
+  **Changed after playtest:** the fan, the wind and the dotted aiming line were removed, because this was one of the hardest games.
 
 ### Paper Shredder — `paper-shredder` ☑
 - Verb: **"SHRED!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: raspberry `#D7385E`

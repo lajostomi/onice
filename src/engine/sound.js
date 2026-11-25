@@ -418,21 +418,6 @@ const LOOPS = {
   dry_scratch: friction({ base: 3800, span: 2400, q: 3, vol: 0.4, grain: 47 }),
   wind_gust: friction({ base: 300, span: 900, q: 0.8, vol: 0.6 }),
 
-  // A desk fan: soft rushing air with a slow flutter. set({ speed }) = wind strength 0..1.
-  fan_hum: (out) => {
-    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 500;
-    const gain = ctx.createGain(); gain.gain.value = 0;
-    const flutter = ctx.createOscillator(); flutter.frequency.value = 17;
-    const depth = ctx.createGain(); depth.gain.value = 120;
-    flutter.connect(depth).connect(flt.frequency);
-    src.connect(flt).connect(gain).connect(out); src.start(); flutter.start();
-    return {
-      set({ speed = 0 }) { gain.gain.setTargetAtTime(speed * 0.35, ctx.currentTime, 0.08); flt.frequency.setTargetAtTime(350 + speed * 650, ctx.currentTime, 0.1); },
-      stop() { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => { try { src.stop(); flutter.stop(); } catch (_) { /* already stopped */ } }, 250); },
-    };
-  },
-
   // Pouring into a mug: rushing water whose resonance rises as the mug fills, like a real pour.
   // set({ level }) with level 0..1.
   pour_loop: (out, params) => {

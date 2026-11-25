@@ -131,9 +131,6 @@ export const SPRITE_SPECS = {
   'paper-toss/paper_ball': { w: 110, h: 110, anchor: C },
   'paper-toss/bin_back': { w: 220, h: 260, anchor: BC },
   'paper-toss/bin_front': { w: 220, h: 200, anchor: BC },
-  'paper-toss/fan': { w: 220, h: 280, anchor: BC },
-  'paper-toss/fan_back': { w: 220, h: 280, anchor: BC },
-  'paper-toss/fan_blades': { w: 160, h: 160, anchor: C },
 
   // ---- Wednesday: Paper Shredder ----
   'paper-shredder/shredder': { w: 460, h: 300, anchor: BC },
