@@ -432,6 +432,8 @@ It still shows up earlier in the day as a normal game.
 - Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(Scratches and ink are drawn by the game.)*
 - **As built:** ink needed = `lerp(2200, 3800)` px, capped at about 980 px per second of timer; "fast" = 450 → 750 px/s. Slow movement counts
   a fifth; 10 % of the meter leaks per idle second. On touch the nib sits 60 px above the finger.
+  **Made clearer after playtest:** a zig-zag and "SCRIBBLE FAST!" show at every difficulty until the first fast stroke; "FASTER!" appears after
+  0.25 s of slow movement; fast strokes leave blue ink from the very first one, growing solid as the meter fills.
 
 ### Dust the Keyboard — `dust-keyboard` ☑
 - Verb: **"BLOW!"** · Gesture: mic (fallback rub / Space) · Base duration: 5 s · Timeout = fail · Background: grape `#5B2A86`

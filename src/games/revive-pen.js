@@ -1,7 +1,8 @@
 // REVIVE THE PEN — scribble hard until the ink comes back.  (Friday · gesture: rub)
 //
 // Same structure as wipe-monitor.js. Only fast strokes really fill the ink meter. The scratches stay on
-// the paper (on an off-screen canvas) and turn from dry grey to wet blue as the ink wakes up.
+// the paper (on an off-screen canvas): slow ones are dry grey, fast ones sputter blue, more as the ink wakes up.
+// The words above the paper say what to do: "SCRIBBLE FAST!" until it works, "FASTER!" when too slow.
 
 const PAPER = { x: 470, y: 400, left: 110, right: 830, top: 160, bottom: 645 };
 const METER = { x: 918, y: 200, w: 52, h: 420 };
@@ -9,6 +10,8 @@ const FAST_PX_PER_S = 1400;     // used to keep the target reachable on short ti
 const SLOW_WORTH = 0.2;         // slow movement counts this much
 const LEAK = 0.1;               // meter lost per idle second
 const LIFT = 60;                // on touch the nib sits above the finger
+const CRAWL = 0.25;             // s of slow movement before "FASTER!"
+const HINT = { x: 470, y: 112 };
 const FINISH = 0.6;
 
 export default {
@@ -35,7 +38,8 @@ export default {
 
     // ---- State ----
     let phase = 'play', t = 0, endT = 0;
-    let ink = 0, pen = { x: 590, y: 520 }, last = null, speed = 0, moved = 9, used = false;
+    let ink = 0, pen = { x: 590, y: 520 }, last = null, speed = 0, moved = 9;
+    let stirred = 9, crawl = 0, woke = false;      // time since any movement, time spent too slow, first fast stroke
     let flourished = false;
     const layer = api.createCanvas(width, height);
     const lg = layer.getContext('2d');
@@ -53,13 +57,12 @@ export default {
     const onPaper = (q) => ({ x: clamp(q.x, PAPER.left, PAPER.right), y: clamp(q.y, PAPER.top, PAPER.bottom) });
 
     function stroke(from, to, dist, isFast) {
-      // Grey and broken at first; blue ink starts to sputter through past halfway.
-      const wet = clamp((ink - 0.4) / 0.6, 0, 1);
+      // Every stroke scratches grey; fast ones also leave blue, from small blips to a solid wet line.
       lg.strokeStyle = 'rgba(110,110,110,0.6)'; lg.lineWidth = isFast ? 3.5 : 2;
       lg.setLineDash([14, 9]); lg.beginPath(); lg.moveTo(from.x, from.y); lg.lineTo(to.x, to.y); lg.stroke(); lg.setLineDash([]);
-      if (wet > 0 && isFast) {
-        lg.strokeStyle = `rgba(30,90,220,${0.25 + wet * 0.75})`; lg.lineWidth = 2 + wet * 5;
-        lg.setLineDash([6 + wet * 60, 20 * (1 - wet)]); lg.beginPath(); lg.moveTo(from.x, from.y); lg.lineTo(to.x, to.y); lg.stroke(); lg.setLineDash([]);
+      if (isFast) {
+        lg.strokeStyle = `rgba(30,90,220,${0.7 + ink * 0.3})`; lg.lineWidth = 4 + ink * 4;
+        lg.setLineDash([9 + ink * 60, 24 * (1 - ink)]); lg.beginPath(); lg.moveTo(from.x, from.y); lg.lineTo(to.x, to.y); lg.stroke(); lg.setLineDash([]);
       }
     }
 
@@ -80,8 +83,8 @@ export default {
         const isFast = speed >= fast;
         ink = Math.min(1, ink + (dist * (isFast ? 1 : SLOW_WORTH)) / need);
         stroke(pen, next, dist, isFast);
-        if (isFast) moved = 0;
-        used = true;
+        if (isFast) { moved = 0; woke = true; }
+        stirred = 0;
       }
       pen = next;
       if (ink >= 1) succeed();
@@ -108,9 +111,11 @@ export default {
       get ink() { return ink; },
       get need() { return need; },
       get fast() { return fast; },
+      get hint() { return phase !== 'play' ? '' : crawl >= CRAWL ? 'FASTER!' : woke ? '' : 'SCRIBBLE FAST!'; },
 
       update(dt) {
-        t += dt; moved += dt; if (phase !== 'play') endT += dt;
+        t += dt; moved += dt; stirred += dt; if (phase !== 'play') endT += dt;
+        crawl = phase === 'play' && stirred < 0.15 && speed < fast ? crawl + dt : 0;
         particles.update(dt); bow.update(dt);
         if (phase === 'play' && api.timeLeft() > 0 && moved > 0.15) { ink = Math.max(0, ink - LEAK * dt); speed *= Math.max(0, 1 - dt * 8); }
         if (phase === 'play') scratch.set({ speed: moved < 0.12 && api.timeLeft() > 0 ? speed / 2200 : 0 });
@@ -137,11 +142,16 @@ export default {
         } else {
           const jitter = moved < 0.1 ? Math.sin(t * 70) * 0.06 : 0;
           draw(g, 'revive-pen/ballpoint', pen.x, pen.y, { rot: 0.45 + jitter });
-          if (!used && difficulty < 0.3) {                          // early in the day: show the gesture
+          if (!woke) {                                              // show the gesture until the first fast stroke
             g.save(); g.strokeStyle = '#2E86FF'; g.lineWidth = 8; g.lineCap = 'round'; g.setLineDash([4, 20]); g.lineDashOffset = -t * 90;
             g.beginPath(); g.moveTo(220, 380);
             for (let i = 1; i <= 6; i++) g.lineTo(220 + i * 65, i % 2 ? 300 : 440);
             g.stroke(); g.restore();
+          }
+          if (this.hint) {
+            const slow = this.hint === 'FASTER!';
+            text.drawDisplayText(g, this.hint, HINT.x + (slow ? Math.sin(t * 45) * 7 : 0), HINT.y,
+              { size: slow ? 92 : 68, fill: slow ? '#FF4B3E' : '#FFFDF6', rot: -0.04, scale: 1 + Math.sin(t * 10) * 0.04, shadow: 6 });
           }
         }
         particles.draw(g);
