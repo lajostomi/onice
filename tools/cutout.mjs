@@ -13,7 +13,9 @@ const dom = execFileSync(EDGE, ['--headless=new', `--user-data-dir=${profile}`, 
 const found = dom.match(/JSON:(\{.*\}):END/s);
 if (!found) throw new Error('No result. Is the server running, and are the photos in art-source/?');
 
-for (const [name, data] of Object.entries(JSON.parse(found[1]))) {
+const { sprites, missing } = JSON.parse(found[1]);
+if (missing.length) console.log('not in art-source/ yet:', missing.join(', '));
+for (const [name, data] of Object.entries(sprites)) {
   const file = new URL(`../assets/styles/pixel/${name}.png`, import.meta.url);
   fs.mkdirSync(new URL('.', file), { recursive: true });
   fs.writeFileSync(file, Buffer.from(data.split(',')[1], 'base64'));

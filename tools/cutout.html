@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>cutout</title>
 <!--
-  Turns a photo on a green backdrop (art-source/) into a pixel-style sprite with a dark ink outline.
+  Turns photos on a green or magenta backdrop (art-source/) into pixel-style sprites with a dark ink outline.
   Not part of the game. Run it with:  node tools/cutout.mjs   (while the game server is running)
 -->
 <pre id="out"></pre>
@@ -11,70 +11,187 @@ const INK = '#181040';      // the pixel style's outline colour
 const SCALE = 3;            // output pixels per logical sprite pixel
 const OUTLINE = 5;          // outline thickness in logical px (about two chunky pixels)
 
-// w, h: the sprite's size from ASSETS.md. crop: [x, y, width, height] in the photo; leave out to crop to the subject.
+// One entry per sprite to make. Boxes given as [x, y, width, height] are fractions of the photo (0 to 1).
+//   photo    file in art-source/ (default: the entry's name)
+//   to       sprite name, as in ASSETS.md        w, h   its size there
+//   region   only look at this part of the photo (for pictures with several objects)
+//   crop     use exactly this box; otherwise the picture is cropped to the subject
+//   key      backdrop colour: 'green' (default), 'magenta' or 'none';  soft: [solid below, gone above]
+//   anchor   'centre' (default), 'top', 'bottom', or 'tip' (bottom with no gap, for pens)
+//   stretch  [x, y] to make a shape chunkier or fit its box;  turn: true rotates it half a turn
+//   behind   fills see-through holes (a doorway, a porthole)
+//   extra    draws on the photo before it is shrunk
+//   round    cuts a circle (profile pictures) on this colour;  tile: true makes a rounded rectangle
+
 // Pictures of the same person share one crop, so they swap without jumping.
-const HEAD = { w: 220, h: 240, anchor: 'bottom', crop: [730, 60, 1320, 1320] };
+const HEAD = { w: 220, h: 240, anchor: 'bottom', cropPx: [730, 60, 1320, 1320] };
+const pen = (photo, from, width, name, w, h, wide, more) => ({
+  photo, region: [from, 0, width, 1], to: name, w, h, stretch: [wide, 1], outline: 3,
+  key: photo === 'pens_set' ? 'magenta' : 'green', ...more,
+});
+const avatar = (to, colour, extra) => ({ to: `send-heart/${to}`, w: 100, h: 100, crop: [0.14, 0.0, 0.72, 0.96], round: colour, extra, outline: 4 });
+const caller = (to) => ({ to: `end-call/${to}`, w: 240, h: 180, key: 'none', tile: true });
+const TIP = { anchor: 'tip' };
+
 const JOBS = {
   head_look:  { ...HEAD, to: 'last-pizza/head_look' },
   head_away:  { ...HEAD, to: 'last-pizza/head_away' },
-  paper_ball: { w: 110, h: 110, anchor: 'centre', to: 'paper-toss/paper_ball' },
+  paper_ball: { w: 110, h: 110, to: 'paper-toss/paper_ball' },
+
+  avatar_sam:   avatar('avatar_crush', '#FF77C8', heartEyes),
+  avatar_twin:  avatar('avatar_twin', '#FF9AD5', glasses),
+  avatar_other: avatar('avatar_other', '#5CCBFF'),
+  boss_face:    avatar('avatar_boss', '#9A9AB0'),
+  boss_thumbs:  { to: 'fake-busy/boss_thumbs', w: 240, h: 340, anchor: 'bottom' },
+  boss_peek:    { to: 'paper-shredder/door_boss', w: 240, h: 420, anchor: 'bottom', stretch: [1, 1.38],
+                  behind: { rect: [0.34, 0.08, 0.26, 0.91], fill: '#2E2038' } },
+  coworker_jog:    { to: 'elevator-close/coworker_jog', w: 260, h: 380, anchor: 'bottom', soft: [30, 65] },
+  coworker_squash: { to: 'elevator-close/coworker_squash', w: 200, h: 300, soft: [30, 65], stretch: [1, 1.35],
+                     behind: { circle: [0.5, 0.495, 0.222], fill: '#BFE8F2' } },
+  caller_host: caller('caller_host'),
+  caller_a:    caller('caller_a'),
+  caller_b:    caller('caller_b'),
+  caller_c:    caller('caller_c'),
+
+  cloth:       { to: 'wipe-monitor/cloth', w: 140, h: 110 },
+  pen_blue:    pen('pens_set', 0.08, 0.16, 'tidy-pens/pen_blue', 40, 220, 1.4),
+  pen_red:     pen('pens_set', 0.26, 0.14, 'tidy-pens/pen_red', 40, 220, 1.4),
+  pen_black:   pen('pens_set', 0.43, 0.14, 'tidy-pens/pen_black', 40, 220, 1.4),
+  pencil:      pen('pens_set', 0.60, 0.12, 'tidy-pens/pencil_yellow', 40, 220, 1.7),
+  green_pen:   pen('pens_set', 0.74, 0.18, 'tidy-pens/highlighter_green', 56, 200, 1.15),
+  todo_pen:    pen('pens_set', 0.08, 0.16, 'todo-list/pen', 60, 220, 1.6, TIP),
+  revive_pen:  pen('pens_set', 0.08, 0.16, 'revive-pen/ballpoint', 60, 240, 1.6, TIP),
+  fountain:    pen('special_pens', 0.27, 0.11, 'signature/fountain_pen', 60, 220, 1.35, TIP),
+  marker:      pen('special_pens', 0.41, 0.17, 'highlighter/marker', 80, 220, 1.1, TIP),
+  marker_cap:  pen('special_pens', 0.59, 0.16, 'highlighter/marker_cap', 60, 80, 1, { turn: true }),
+  tape_dispenser: { to: 'tape-dispenser/dispenser', w: 220, h: 180, stretch: [1, 1.35] },
+  plug:        { to: 'cable-untangle/plug', w: 140, h: 90, stretch: [1, 1.3] },
+  mouse:       { to: 'fake-busy/mouse_device', w: 120, h: 160 },
+  badge:       { to: 'swipe-card/badge_swipe', w: 220, h: 150, extra: badgeFace },
+  crumb_a:     { photo: 'crumbs', region: [0, 0, 0.355, 1], to: 'dust-keyboard/crumb_a', w: 48, h: 48, outline: 3, shrink: 0.8 },
+  crumb_b:     { photo: 'crumbs', region: [0.36, 0, 0.3, 0.55], to: 'dust-keyboard/crumb_b', w: 48, h: 48, outline: 3, shrink: 0.8 },
+  crumb_c:     { photo: 'crumbs', region: [0.668, 0.37, 0.332, 0.63], to: 'dust-keyboard/crumb_c', w: 48, h: 48, outline: 3, shrink: 0.8 },
+  jam_sheet:   { to: 'printer-jam/jam_sheet', w: 320, h: 380, anchor: 'top', stretch: [1.15, 1] },
+  jam_torn:    { to: 'printer-jam/jam_sheet_torn', w: 320, h: 200, anchor: 'top', crop: [0.32, 0.46, 0.36, 0.39] },
+  work_bag:    { to: 'turn-clock/work_bag', w: 240, h: 200, anchor: 'bottom' },
 };
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
-/** Make the green backdrop see-through and take the green cast off the edges. */
-function keyGreen(img) {
+// Sam's cartoon heart eyes: [x, y] of each eye as fractions of the photo.
+function heartEyes(g, W, H) {
+  for (const [ex, ey] of [[0.6, 0.385], [0.74, 0.392]]) {
+    const r = W * 0.052, x = ex * W, y = ey * H;
+    g.beginPath(); g.moveTo(x, y + r);
+    g.bezierCurveTo(x - r * 1.7, y - r * 0.1, x - r * 0.8, y - r * 1.4, x, y - r * 0.45);
+    g.bezierCurveTo(x + r * 0.8, y - r * 1.4, x + r * 1.7, y - r * 0.1, x, y + r);
+    g.lineWidth = W * 0.022; g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#FF2D55'; g.fill();
+  }
+}
+
+// The lookalike's glasses, drawn thick so they still read when the picture is tiny.
+function glasses(g, W, H) {
+  g.strokeStyle = INK; g.lineWidth = W * 0.024; g.lineCap = 'round';
+  const r = W * 0.072;
+  for (const [x, y, rx] of [[0.585, 0.39, 1], [0.755, 0.395, 0.75]]) { g.beginPath(); g.ellipse(x * W, y * H, r * rx, r, 0, 0, 7); g.stroke(); }
+  g.beginPath(); g.moveTo(0.585 * W + r, 0.385 * H); g.lineTo(0.755 * W - r * 0.75, 0.388 * H);
+  g.moveTo(0.585 * W - r, 0.385 * H); g.lineTo(0.38 * W, 0.4 * H); g.stroke();
+}
+
+// The office worker's face goes in the badge's blue photo box.
+async function badgeFace(g, W, H) {
+  const worker = await load('../assets/styles/pixel/ui/worker_idle.png');
+  const [x, y, w, h] = [0.197 * W, 0.236 * H, 0.178 * W, 0.378 * H];
+  const sw = 150, sh = sw * h / w;
+  g.drawImage(worker, 300 - sw / 2, 40, sw, sh, x, y, w, h);
+}
+
+/** Make the backdrop see-through and take its colour cast off the edges. */
+function key(img, colour = 'green', [solid, gone] = [40, 90]) {
   const c = canvas(img.naturalWidth, img.naturalHeight), g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(img, 0, 0);
+  if (colour === 'none') return c;
   const data = g.getImageData(0, 0, c.width, c.height), p = data.data;
   for (let i = 0; i < p.length; i += 4) {
-    const other = Math.max(p[i], p[i + 2]), green = p[i + 1] - other;
-    p[i + 3] = 255 * Math.min(1, Math.max(0, (90 - green) / 50));   // solid below 40, gone above 90
-    if (green > 0) p[i + 1] = other;
+    const cast = colour === 'magenta' ? Math.min(p[i], p[i + 2]) - p[i + 1] : p[i + 1] - Math.max(p[i], p[i + 2]);
+    p[i + 3] = 255 * Math.min(1, Math.max(0, (gone - cast) / (gone - solid)));
+    if (cast <= 0) continue;
+    if (colour === 'magenta') { p[i] -= cast; p[i + 2] -= cast; } else p[i + 1] -= cast;
   }
   g.putImageData(data, 0, 0);
   return c;
 }
 
-/** Bounding box of everything that isn't see-through. */
-function bounds(c) {
-  const p = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
-  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
-    if (p[(y * c.width + x) * 4 + 3] < 128) continue;
+/** Bounding box, inside `area`, of everything that isn't see-through. */
+function bounds(c, [ax, ay, aw, ah]) {
+  const p = c.getContext('2d').getImageData(ax, ay, aw, ah).data;
+  let x0 = aw, y0 = ah, x1 = 0, y1 = 0;
+  for (let y = 0; y < ah; y++) for (let x = 0; x < aw; x++) {
+    if (p[(y * aw + x) * 4 + 3] < 128) continue;
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
   }
-  return [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+  return [ax + x0, ay + y0, x1 - x0 + 1, y1 - y0 + 1];
 }
 
-function cut(img, job) {
-  const keyed = keyGreen(img);
-  const [cx, cy, cw, ch] = job.crop ?? bounds(keyed);
-  const out = canvas(job.w * SCALE, job.h * SCALE);
-  const edge = OUTLINE * SCALE;
-  const fit = Math.min((out.width - 2 * edge) / cw, (out.height - 2 * edge) / ch);
-  const dw = cw * fit, dh = ch * fit;
-  const x = (out.width - dw) / 2;
-  const y = job.anchor === 'bottom' ? out.height - edge - dh : (out.height - dh) / 2;
+async function cut(img, job) {
+  const keyed = key(img, job.key, job.soft);
+  const W = keyed.width, H = keyed.height, kg = keyed.getContext('2d');
+  const px = ([x, y, w, h]) => [x * W, y * H, Math.min(w, 1 - x) * W, h * H].map(Math.floor);
+  if (job.behind) {
+    kg.save(); kg.globalCompositeOperation = 'destination-over'; kg.fillStyle = job.behind.fill; kg.beginPath();
+    if (job.behind.rect) kg.rect(...px(job.behind.rect));
+    else { const [x, y, r] = job.behind.circle; kg.arc(x * W, y * H, r * W, 0, 7); }
+    kg.fill(); kg.restore();
+  }
+  if (job.extra) await job.extra(kg, W, H);
 
-  const subject = canvas(out.width, out.height);
-  subject.getContext('2d').drawImage(keyed, cx, cy, cw, ch, x, y, dw, dh);
+  const out = canvas(job.w * SCALE, job.h * SCALE), g = out.getContext('2d');
+  const edge = (job.outline ?? OUTLINE) * SCALE;
+  g.imageSmoothingQuality = 'high';
+
+  if (job.tile || job.round) {                       // a photo in a frame: fill the shape, then ink around it
+    const [cx, cy, cw, ch] = job.crop ? px(job.crop) : [0, 0, W, H];
+    const fill = Math.max(out.width / cw, out.height / ch);
+    g.beginPath();
+    if (job.round) g.arc(out.width / 2, out.height / 2, out.width / 2 - edge / 2, 0, 7);
+    else g.roundRect(edge / 2, edge / 2, out.width - edge, out.height - edge, 14 * SCALE);
+    g.save(); g.clip();
+    if (job.round) { g.fillStyle = job.round; g.fillRect(0, 0, out.width, out.height); }
+    g.drawImage(keyed, cx, cy, cw, ch, (out.width - cw * fill) / 2, (out.height - ch * fill) / 2, cw * fill, ch * fill);
+    g.restore();
+    g.lineWidth = edge; g.strokeStyle = INK; g.stroke();
+    return out.toDataURL('image/png');
+  }
+
+  const [cx, cy, cw, ch] = job.cropPx ?? (job.crop ? px(job.crop) : bounds(keyed, px(job.region ?? [0, 0, 1, 1])));
+  const [sx, sy] = job.stretch ?? [1, 1];
+  const fit = (job.shrink ?? 1) * Math.min((out.width - 2 * edge) / (cw * sx), (out.height - 2 * edge) / (ch * sy));
+  const dw = cw * sx * fit, dh = ch * sy * fit;
+  const x = (out.width - dw) / 2;
+  const y = { bottom: out.height - edge - dh, tip: out.height - edge / 2 - dh, top: edge }[job.anchor] ?? (out.height - dh) / 2;
+
+  const subject = canvas(out.width, out.height), sg = subject.getContext('2d');
+  sg.imageSmoothingQuality = 'high';
+  if (job.turn) { sg.translate(x + dw / 2, y + dh / 2); sg.rotate(Math.PI); sg.translate(-x - dw / 2, -y - dh / 2); }
+  sg.drawImage(keyed, cx, cy, cw, ch, x, y, dw, dh);
   // The outline is an ink-coloured copy of the shape, stamped in a circle around it.
   const ink = canvas(out.width, out.height), ig = ink.getContext('2d');
   ig.drawImage(subject, 0, 0);
   ig.globalCompositeOperation = 'source-in'; ig.fillStyle = INK; ig.fillRect(0, 0, out.width, out.height);
-  const g = out.getContext('2d');
   for (let a = 0; a < 32; a++) g.drawImage(ink, Math.cos(a / 32 * 2 * Math.PI) * edge, Math.sin(a / 32 * 2 * Math.PI) * edge);
   g.drawImage(subject, 0, 0);
   return out.toDataURL('image/png');
 }
 
 const only = new URLSearchParams(location.search).get('only')?.split(',');
-const result = {};
+const result = {}, missing = [];
 for (const [name, job] of Object.entries(JOBS)) {
   if (only && !only.includes(name)) continue;
-  result[job.to] = cut(await load(`../art-source/${name}.jpg`), job);
+  const photo = job.photo ?? name;
+  const img = await load(`../art-source/${photo}.jpg`).catch(() => load(`../art-source/${photo}.png`)).catch(() => null);
+  if (img) result[job.to] = await cut(img, job);
+  else missing.push(photo);
 }
-document.getElementById('out').textContent = 'JSON:' + JSON.stringify(result) + ':END';
+document.getElementById('out').textContent = 'JSON:' + JSON.stringify({ sprites: result, missing }) + ':END';
 </script>
