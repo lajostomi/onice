@@ -69,7 +69,7 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
 | File | Size (px) | Anchor | Notes | Status |
 |---|---|---|---|---|
-| `pay_envelope` | 440 × 320 | centre | Bulging pay envelope; the game swells it and draws the tears on top | 🤖 |
+| `pay_envelope` | 440 × 320 | centre | Bulging pay envelope; the game swells and shakes it | 🤖 |
 | `pay_envelope_torn` | 440 × 240 | centre | The burst envelope that drops away | 🤖 |
 | `pay_note` | 160 × 84 | centre | Invented play money (no real currency) | 🤖 |
 | `pay_coin` | 56 × 56 | centre | Blank gold coin with a star | 🤖 |

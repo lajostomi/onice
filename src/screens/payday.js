@@ -20,13 +20,6 @@ const RAIN = { from: 0.5, to: 2.4, every: 0.035 };    // s after the burst: a se
 const SLIP_AT = 2.2;                     // s after the burst: the payslip slides up
 const MAX_MONEY = 260;                   // keeps an iPad comfortable
 const COLUMN = 32;                       // width of one slice of the pile
-// The tears that spread across the envelope, one more for every few taps.
-const CRACKS = [
-  [[-190, -40], [-130, -8], [-150, 26], [-92, 52]],
-  [[188, 70], [128, 48], [140, 8], [86, -18]],
-  [[-30, -108], [-4, -62], [-46, -34], [-12, 6]],
-  [[40, 140], [62, 96], [24, 74], [58, 36]],
-];
 
 export function createPayday(s) {
   const particles = createParticles();
@@ -123,14 +116,6 @@ export function createPayday(s) {
     g.save();
     g.translate(ENVELOPE.x, ENVELOPE.y); g.rotate(tremble); g.scale(pop * swell * squash.sx, pop * swell * squash.sy);
     drawSprite(g, 'ui/pay_envelope', 0, 0);
-    // Tears: a dark rip with a glint of money inside.
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    CRACKS.slice(0, Math.floor(taps / 2)).forEach((line) => {
-      for (const [colour, width] of [['#1A1A1A', 16], ['#3DDC97', 6]]) {
-        g.strokeStyle = colour; g.lineWidth = width; g.beginPath();
-        line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
-      }
-    });
     g.restore();
   }
 
