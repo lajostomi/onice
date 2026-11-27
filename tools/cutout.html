@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cutout</title>
+<!--
+  Turns a photo on a green backdrop (art-source/) into a pixel-style sprite with a dark ink outline.
+  Not part of the game. Run it with:  node tools/cutout.mjs   (while the game server is running)
+-->
+<pre id="out"></pre>
+<script type="module">
+const INK = '#181040';      // the pixel style's outline colour
+const SCALE = 3;            // output pixels per logical sprite pixel
+const OUTLINE = 5;          // outline thickness in logical px (about two chunky pixels)
+
+// w, h: the sprite's size from ASSETS.md. crop: [x, y, width, height] in the photo; leave out to crop to the subject.
+// Pictures of the same person share one crop, so they swap without jumping.
+const HEAD = { w: 220, h: 240, anchor: 'bottom', crop: [730, 60, 1320, 1320] };
+const JOBS = {
+  head_look:  { ...HEAD, to: 'last-pizza/head_look' },
+  head_away:  { ...HEAD, to: 'last-pizza/head_away' },
+  paper_ball: { w: 110, h: 110, anchor: 'centre', to: 'paper-toss/paper_ball' },
+};
+
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+/** Make the green backdrop see-through and take the green cast off the edges. */
+function keyGreen(img) {
+  const c = canvas(img.naturalWidth, img.naturalHeight), g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const data = g.getImageData(0, 0, c.width, c.height), p = data.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const other = Math.max(p[i], p[i + 2]), green = p[i + 1] - other;
+    p[i + 3] = 255 * Math.min(1, Math.max(0, (90 - green) / 50));   // solid below 40, gone above 90
+    if (green > 0) p[i + 1] = other;
+  }
+  g.putImageData(data, 0, 0);
+  return c;
+}
+
+/** Bounding box of everything that isn't see-through. */
+function bounds(c) {
+  const p = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+    if (p[(y * c.width + x) * 4 + 3] < 128) continue;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+}
+
+function cut(img, job) {
+  const keyed = keyGreen(img);
+  const [cx, cy, cw, ch] = job.crop ?? bounds(keyed);
+  const out = canvas(job.w * SCALE, job.h * SCALE);
+  const edge = OUTLINE * SCALE;
+  const fit = Math.min((out.width - 2 * edge) / cw, (out.height - 2 * edge) / ch);
+  const dw = cw * fit, dh = ch * fit;
+  const x = (out.width - dw) / 2;
+  const y = job.anchor === 'bottom' ? out.height - edge - dh : (out.height - dh) / 2;
+
+  const subject = canvas(out.width, out.height);
+  subject.getContext('2d').drawImage(keyed, cx, cy, cw, ch, x, y, dw, dh);
+  // The outline is an ink-coloured copy of the shape, stamped in a circle around it.
+  const ink = canvas(out.width, out.height), ig = ink.getContext('2d');
+  ig.drawImage(subject, 0, 0);
+  ig.globalCompositeOperation = 'source-in'; ig.fillStyle = INK; ig.fillRect(0, 0, out.width, out.height);
+  const g = out.getContext('2d');
+  for (let a = 0; a < 32; a++) g.drawImage(ink, Math.cos(a / 32 * 2 * Math.PI) * edge, Math.sin(a / 32 * 2 * Math.PI) * edge);
+  g.drawImage(subject, 0, 0);
+  return out.toDataURL('image/png');
+}
+
+const only = new URLSearchParams(location.search).get('only')?.split(',');
+const result = {};
+for (const [name, job] of Object.entries(JOBS)) {
+  if (only && !only.includes(name)) continue;
+  result[job.to] = cut(await load(`../art-source/${name}.jpg`), job);
+}
+document.getElementById('out').textContent = 'JSON:' + JSON.stringify(result) + ':END';
+</script>

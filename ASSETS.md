@@ -20,7 +20,8 @@ and nothing listed here is unused.
 `assets/sprites/` are pixelated by it; a file of the same name in `assets/styles/pixel/` wins over them. So to change
 how a sprite looks in the game, put your picture in the style folder (same sub-folder and name).
 Files there now: `ui/office_bg`, `ui/worker_*` (5), `coffee-pour/machine`, `coffee-pour/mug_back`,
-`coffee-pour/mug_front`, `last-pizza/hand_sneaky`, `last-pizza/slice`, and the font `Jersey10-Regular.ttf`.
+`coffee-pour/mug_front`, `last-pizza/hand_sneaky`, `last-pizza/slice`, `last-pizza/head_away`, `last-pizza/head_look`,
+`paper-toss/paper_ball`, and the font `Jersey10-Regular.ttf`.
 
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 

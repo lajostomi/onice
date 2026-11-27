@@ -32,6 +32,10 @@ Play another with `?art=<folder>`, for example <http://localhost:8000/?dev&lab&a
 **Photos in pixel styles:** cut the background away, save as PNG with the sprite's name and drop it in. It is pixelated
 automatically and keeps its proportions, so it doesn't need to be an exact size. Use your own photos.
 
+**Photos on a green backdrop** (see [GEMINI_PROMPTS.md](../../GEMINI_PROMPTS.md)): put the JPG in `art-source/`, add a
+line for it in `JOBS` in `tools/cutout.html` and, with the server running, run `node tools/cutout.mjs`. It removes the
+green, adds the ink outline and saves the sprite into the `pixel` folder.
+
 The template lists the main colours, each swapped for itself. Games have more colours of their own; add any of them the same way.
 Only use fonts whose licence allows bundling, and credit them in `CREDITS.md`.
 
