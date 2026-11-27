@@ -41,7 +41,7 @@ README.md  CLAUDE.md  GAMES.md  ASSETS.md  BUILD_ORDER.md  CREDITS.md
 src/
   main.js            boot, canvas scaling, screen manager
   engine/            input.js, loop.js, sprites.js, sound.js, fx.js, text.js, storage.js, rng.js
-  screens/           title.js, badge-in.js, day-select.js, runner.js, interstitial.js, day-complete.js, burnout.js, dev-menu.js
+  screens/           title.js, badge-in.js, day-select.js, runner.js, interstitial.js, day-complete.js, payday.js, burnout.js, dev-menu.js
   games/             one file per microgame: wipe-monitor.js, todo-list.js, ...
   games/registry.js  list of all microgames + which day they belong to
   data/messages.js   success / fail lines
@@ -86,7 +86,8 @@ assets/
 - **Speed rises through the day:** `speed = dayBaseSpeed + 0.6 * dayProgress` (dayProgress 0 → 1).
   9 AM is calm and leaves time to enjoy the satisfying finish. 4:59 PM is chaos. Every game must work at both ends.
 - **Lunch break** at the first game that crosses 12:30: a short interstitial that **refills 1 coffee** (max 3).
-- At 17:00: Day Complete screen, which unlocks the next day. Friday's 17:00 ends the week (weekend ending screen).
+- At 17:00: Day Complete screen, which unlocks the next day. Friday's 17:00 ends the week: **Payday** (tap the pay envelope
+  until it bursts into money; no timer, no fail, the same pay whatever the performance), then the weekend ending screen.
 - *Future (not now):* a longer "boss" microgame at 16:59 each day.
 
 ### Lives = coffee

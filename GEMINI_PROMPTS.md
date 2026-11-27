@@ -164,5 +164,16 @@ This time include a hand: an open reaching hand and bare forearm, back of the ha
 straight up, the arm running off the bottom edge of the image.
 ```
 
+## Payday — the end-of-week reward (4 images)
+The game already has drawn placeholders for these. Use the Section 2 setup message. The money must be **invented play
+money**: no real currency, no numbers.
+
+| Save as | Ratio | Prompt |
+|---|---|---|
+| `pay_envelope` | 4:3 | A very fat, bulging tan paper pay envelope front-on, closed with a round red seal, the tops of a few plain mint green paper notes sticking out. |
+| `pay_envelope_torn` | 16:9 | 📎 attach `pay_envelope`. The same envelope burst open and empty, its top ripped into jagged edges, same angle and width. |
+| `pay_note` | 16:9 | One single flat toy banknote seen from directly above: mint green with a simple darker green border and a plain round emblem showing a coffee cup. Not like any real currency. Magenta background. |
+| `pay_coin` | 1:1 | A shiny gold toy coin front-on with a single raised star in the middle. |
+
 ## After generating
 Tell Claude which files are in `art-source/`. Note for the credits: these are AI-generated with Google Gemini.

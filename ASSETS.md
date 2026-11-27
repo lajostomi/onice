@@ -65,6 +65,15 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `fx_star` | 48 × 48 | centre | Win particle | 🤖 |
 | `fx_puff` | 96 × 96 | centre | Dust/smoke puff | 🤖 |
 
+**Payday screen** (in `assets/sprites/ui/` too):
+
+| File | Size (px) | Anchor | Notes | Status |
+|---|---|---|---|---|
+| `pay_envelope` | 440 × 320 | centre | Bulging pay envelope; the game swells it and draws the tears on top | 🤖 |
+| `pay_envelope_torn` | 440 × 240 | centre | The burst envelope that drops away | 🤖 |
+| `pay_note` | 160 × 84 | centre | Invented play money (no real currency) | 🤖 |
+| `pay_coin` | 56 × 56 | centre | Blank gold coin with a star | 🤖 |
+
 **Drawing notes for the shared sprites** (these are what the code assumes):
 - `button_start`, `day_banner`: draw them **blank**, the label is written by the game in the display font.
 - `title_logo`, `lunch_sign`, `stamp_done`, `sticker_perfect`: the words are part of the drawing (my placeholders use a system font; yours can be lettered by hand).
@@ -395,6 +404,8 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `day_complete` | Fanfare at 17:00 |
 | `burnout` | Sad trombone |
 | `weekend` | Friday ending celebration |
+| `pay_tap` | Payday: each tap on the envelope, rising |
+| `pay_burst` | Payday: the envelope bursts and coins rain. Tossing money reuses `coin_shower` |
 | `interstitial_beat` 🔁 | Simple beat, tempo follows speed |
 | `fx_sparkle` | Glitter on win |
 | `stamp_thunk` | Rubber stamp |

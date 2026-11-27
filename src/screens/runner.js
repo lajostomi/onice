@@ -27,7 +27,7 @@ import { pickMessage } from '../data/messages.js';
 import { drawOffice, drawCoffees } from './interstitial.js';
 import { createDayComplete } from './day-complete.js';
 import { createBurnout } from './burnout.js';
-import { createWeekend } from './weekend.js';
+import { createPayday } from './payday.js';
 
 const SLAM_TIME = 0.7;
 const WIN_FINISH = 0.6;      // the satisfying finish
@@ -174,7 +174,7 @@ export function createRunner(s, mode) {
 
   function finishDay() {
     unlockDay(s.day + 1);
-    nav.go(s.day >= 5 ? createWeekend(s) : createDayComplete(s));
+    nav.go(s.day >= 5 ? createPayday(s) : createDayComplete(s));      // payday leads on to the weekend
   }
 
   // ----- screen interface -----

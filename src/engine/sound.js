@@ -154,6 +154,20 @@ const RECIPES = {
     tone(out, { type: 'sine', f: 800, f2: 2400, t: 0.95, dur: 0.5, vol: 0.2 });          // party whistle
     noise(out, { t: 1.4, dur: 0.6, vol: 0.12, ftype: 'highpass', f: 5000 });                // confetti
   },
+  // Payday: a papery thump for each tap on the envelope (rising), then the whole thing bursting.
+  pay_tap: (out, o) => {
+    tone(out, { type: 'sine', f: 200 * o.pitch, f2: 90 * o.pitch, dur: 0.12, vol: 0.5 });
+    noise(out, { dur: 0.1, vol: 0.3, ftype: 'bandpass', f: 900 * o.pitch, f2: 2200 * o.pitch, q: 3 });
+    tone(out, { type: 'triangle', f: 520 * o.pitch, f2: 760 * o.pitch, t: 0.02, dur: 0.09, vol: 0.16 });
+  },
+  pay_burst: (out) => {
+    tone(out, { type: 'sine', f: 180, f2: 40, dur: 0.35, vol: 0.8 });                          // boom
+    noise(out, { dur: 0.3, vol: 0.5, ftype: 'highpass', f: 900, f2: 4000 });                   // rip
+    for (let i = 0; i < 34; i++) {                                                              // coins raining
+      const t = 0.08 + i * 0.045 + Math.random() * 0.03;
+      tone(out, { type: i % 3 ? 'sine' : 'square', f: 1570 + Math.random() * 1500, t, dur: 0.12, vol: i % 3 ? 0.13 : 0.07 });
+    }
+  },
   fx_sparkle: (out, o) => {
     for (let i = 0; i < 4; i++) {
       tone(out, { type: 'sine', f: (2200 + Math.random() * 2200) * o.pitch, t: i * 0.045 + Math.random() * 0.02, dur: 0.12, vol: 0.12 });

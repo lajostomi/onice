@@ -74,6 +74,10 @@ const JOBS = {
   jam_sheet:   { to: 'printer-jam/jam_sheet', w: 320, h: 380, anchor: 'top', stretch: [1.15, 1] },
   jam_torn:    { to: 'printer-jam/jam_sheet_torn', w: 320, h: 200, anchor: 'top', crop: [0.32, 0.46, 0.36, 0.39] },
   work_bag:    { to: 'turn-clock/work_bag', w: 240, h: 200, anchor: 'bottom' },
+  pay_envelope:      { to: 'ui/pay_envelope', w: 440, h: 320 },
+  pay_envelope_torn: { to: 'ui/pay_envelope_torn', w: 440, h: 240 },
+  pay_note:          { to: 'ui/pay_note', w: 160, h: 84, key: 'magenta', outline: 3 },
+  pay_coin:          { to: 'ui/pay_coin', w: 56, h: 56, outline: 3 },
 };
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });

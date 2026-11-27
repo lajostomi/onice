@@ -7,6 +7,8 @@ import { ALL_GAMES } from '../games/registry.js';
 import { startDay, startSingle, startStyleLab } from './runner.js';
 import { theme, DEFAULT_STYLE } from '../engine/theme.js';
 import { createTitle } from './title.js';
+import { createPayday } from './payday.js';
+import { createSession } from '../engine/session.js';
 import { mic } from '../engine/mic.js';
 
 export function createDevMenu() {
@@ -30,7 +32,7 @@ export function createDevMenu() {
     <label><input type="checkbox" id="dv-trail"> pointer trail</label>
     <label><input type="checkbox" id="dv-badge"> skip badge-in</label>
     <div class="row"><button id="dv-mic">Test mic</button><b id="dv-mic-v">off</b></div>
-    <button id="dv-title">Title screen</button>
+    <div class="row"><button id="dv-title">Title screen</button><button id="dv-payday">Payday</button></div>
     <small>Keys: N next · W win · F fail</small>`;
   const style = document.createElement('style');
   style.textContent = `
@@ -75,6 +77,7 @@ export function createDevMenu() {
     }, 100);
   };
   $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
+  $('dv-payday').onclick = () => { nav.go(createPayday(createSession({ day: 5, ids: ALL_GAMES.filter((g) => g.day === 5).map((g) => g.id), seed: 1 }))); blur(); };
   $('dv-lab').onclick = () => { startStyleLab(); blur(); };
   // Switching art style reloads the page (every picture, colour and font is loaded afresh) into the lab.
   $('dv-art').onchange = (e) => {

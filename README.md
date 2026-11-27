@@ -36,6 +36,7 @@ How to make one: [assets/styles/README.md](assets/styles/README.md).
 Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click to expand):
 - launch any single game (looping), set the speed (0.5–3.0), infinite coffee, start any day (1–5),
   show FPS, draw the pointer trail, "skip badge-in" (used from step 9), back to the title.
+- **Payday** jumps straight to the end-of-week reward.
 - Keys while playing: **N** next game (counts as a win) · **W** force win · **F** force fail. **Space** starts from the title.
 - The **speed** and **diff** sliders let you test any game at any point of the day (e.g. speed 2.2, difficulty 1).
 - Test-only URL extras: `?dev&ts=4` runs the game 4× faster, `?dev&seed=42` replays the same day.
@@ -48,6 +49,9 @@ All five days (25 games) are built. Reach each next day with **NEXT DAY**, or fr
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
 speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).
 3 coffees: a fail loses one, 0 = burnout. The first game that crosses 12:30 triggers lunch (+1 coffee).
+
+Friday 17:00 leads to **Payday**: tap the pay envelope (or press Space) until it bursts, play with the money, then
+**WEEKEND**.
 Friday's 15th game is always Turn the Clock.
 
 ## Microphone (Friday: Dust the Keyboard)
