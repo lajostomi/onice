@@ -8,7 +8,6 @@ import { startDay, startSingle, startStyleLab } from './runner.js';
 import { theme, DEFAULT_STYLE } from '../engine/theme.js';
 import { createTitle } from './title.js';
 import { createPayday } from './payday.js';
-import { createSession } from '../engine/session.js';
 import { mic } from '../engine/mic.js';
 
 export function createDevMenu() {
@@ -77,7 +76,7 @@ export function createDevMenu() {
     }, 100);
   };
   $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
-  $('dv-payday').onclick = () => { nav.go(createPayday(createSession({ day: 5, ids: ALL_GAMES.filter((g) => g.day === 5).map((g) => g.id), seed: 1 }))); blur(); };
+  $('dv-payday').onclick = () => { nav.go(createPayday()); blur(); };
   $('dv-lab').onclick = () => { startStyleLab(); blur(); };
   // Switching art style reloads the page (every picture, colour and font is loaded afresh) into the lab.
   $('dv-art').onchange = (e) => {

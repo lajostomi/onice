@@ -174,7 +174,7 @@ export function createRunner(s, mode) {
 
   function finishDay() {
     unlockDay(s.day + 1);
-    nav.go(s.day >= 5 ? createPayday(s) : createDayComplete(s));      // payday leads on to the weekend
+    nav.go(s.day >= 5 ? createPayday() : createDayComplete(s));      // payday leads on to the weekend
   }
 
   // ----- screen interface -----

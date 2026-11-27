@@ -21,13 +21,13 @@ const SLIP_AT = 2.2;                     // s after the burst: the payslip slide
 const MAX_MONEY = 260;                   // keeps an iPad comfortable
 const COLUMN = 32;                       // width of one slice of the pile
 
-export function createPayday(s) {
+export function createPayday() {
   const particles = createParticles();
   const squash = createSquash();
   const money = [];                      // notes and coins
   const pile = new Array(Math.ceil(W / COLUMN)).fill(0);   // how high the money is stacked in each slice
   let t = 0, taps = 0, burstT = -1, rainClock = 0, lastToss = 0, fanfare = false;
-  const buttons = createButtons([{ label: 'WEEKEND', x: 790, y: 668, run: () => nav.go(createWeekend(s)), size: 42 }]);
+  const buttons = createButtons([{ label: 'WEEKEND', x: 790, y: 668, run: () => nav.go(createWeekend()), size: 42 }]);
   buttons.items[0].hidden = true;
 
   const rand = (a, b) => a + Math.random() * (b - a);
