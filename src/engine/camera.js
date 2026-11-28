@@ -1,14 +1,15 @@
-// The front camera, used only to notice that it has been COVERED (the magnet card on the badge screen).
+// The front camera, used only to notice that something SUDDENLY covers it (the magnet card on the badge screen).
 // Each frame is shrunk to 32 × 24 and averaged to one brightness number. No picture is shown, stored or sent.
-// Needs HTTPS or localhost; everywhere else the manual button does the job.
+// The room's brightness is re-measured all the time, so slow changes (the camera adjusting, clouds, a lamp
+// dimming) are followed and ignored; only a quick drop counts. Needs HTTPS or localhost.
 
 const EVERY = 100;                    // ms between readings
-const WARM_UP = 400;                  // ms ignored while the camera sets its exposure
-const BASELINE = 500;                 // ms used to measure how bright the room is
-export const DARK_SHARE = 0.25;       // covered = darker than this share of the baseline…
-export const DARK_MAX = 45;           // …and darker than this, on a 0–255 scale
-export const TOO_DIM = 30;            // a room darker than this can't be told apart from a covered lens
-const HOLD = 400;                     // ms it has to stay covered
+const WARM_UP = 800;                  // ms before drops count, while the camera finds its exposure
+const FOLLOW = 0.2;                   // how fast the room brightness follows the picture (share per reading)
+export const DROP_SHARE = 0.55;       // a card = suddenly darker than this share of the room…
+export const DROP_MIN = 18;           // …and by at least this much, on a 0–255 scale
+export const TOO_DIM = 22;            // a room darker than this leaves no drop to notice
+const HOLD = 300;                     // ms it has to stay covered
 
 export const cameraSupported = () => !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia);
 
@@ -31,10 +32,10 @@ export function watchCamera({ onCovered, onError }) {
     stream = video = null;
   }
 
-  function setBaseline(value) {
+  /** Remember the room as it looks now (only called while nothing is covering the lens). */
+  function remeasure(value) {
     state.baseline = value;
-    state.threshold = Math.min(DARK_MAX, value * DARK_SHARE);
-    state.phase = value < TOO_DIM ? 'too-dim' : 'watching';
+    state.threshold = Math.max(0, Math.min(value * DROP_SHARE, value - DROP_MIN));
   }
 
   async function start() {
@@ -55,7 +56,6 @@ export function watchCamera({ onCovered, onError }) {
     const canvas = document.createElement('canvas');
     canvas.width = 32; canvas.height = 24;
     const g = canvas.getContext('2d', { willReadFrequently: true });
-    const samples = [];
     const began = performance.now();
     let coveredSince = null;
     state.phase = 'warming';
@@ -67,21 +67,18 @@ export function watchCamera({ onCovered, onError }) {
       for (let i = 0; i < p.length; i += 4) sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
       state.light = sum / (p.length / 4);
 
-      const now = performance.now(), age = now - began;
-      if (state.phase === 'warming') {
-        if (age >= WARM_UP) samples.push(state.light);
-        if (age < WARM_UP + BASELINE || !samples.length) return;
-        setBaseline(samples.reduce((a, b) => a + b, 0) / samples.length);
+      const now = performance.now();
+      if (now - began < WARM_UP) { remeasure(state.light); state.phase = 'warming'; return; }
+      state.phase = state.baseline < TOO_DIM ? 'too-dim' : 'watching';
+      // A sudden drop below the line: hold the room value still and see whether it stays covered.
+      if (state.phase === 'watching' && state.light < state.threshold) {
+        coveredSince ??= now;
+        state.held = Math.min(1, (now - coveredSince) / HOLD);
+        if (state.held >= 1) { state.phase = 'done'; stop(); onCovered(); }
         return;
       }
-      // Real cameras often start dark and brighten over a second or two, so the room's brightness keeps
-      // following the picture UPWARDS. It never follows it down: that would be the card.
-      if (state.light > state.baseline) setBaseline(state.baseline + (state.light - state.baseline) * 0.5);
-      if (state.phase !== 'watching') return;
-      if (state.light >= state.threshold) { coveredSince = null; state.held = 0; return; }
-      coveredSince ??= now;
-      state.held = Math.min(1, (now - coveredSince) / HOLD);
-      if (state.held >= 1) { state.phase = 'done'; stop(); onCovered(); }
+      coveredSince = null; state.held = 0;
+      remeasure(state.baseline + (state.light - state.baseline) * FOLLOW);
     }, EVERY);
   }
 

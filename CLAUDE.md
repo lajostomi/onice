@@ -117,8 +117,9 @@ assets/
 - Title screen → **"Badge in to start"**: the player covers the iPad's front camera with their office magnet card.
 - Detection: after the player taps "Use badge reader", request the front camera (`facingMode: 'user'`, low resolution).
   Every ~100 ms, draw the frame to a tiny offscreen canvas (e.g. 32×24) and compute mean luminance.
-  Measure a baseline over the first 0.5 s. Accept the badge when luminance drops below ~25% of baseline
-  (and below an absolute threshold) for 400 ms or more. Then: a green light, BEEP, "Access granted", and stop the camera stream.
+  Re-measure the room brightness continuously and react only to a SUDDEN change (changed 2026-11-28): accept the badge
+  when luminance quickly drops to under ~55% of the recent room value (and by a clear amount) and stays there for
+  300 ms. Slow changes are followed and ignored. Then: a green light, BEEP, "Access granted", and stop the camera stream.
 - No on-screen pointer to the camera (decided 2026-11-28): a printed badge reader mounted on the iPad shows where to hold
   the card. Don't show the live camera image; show a badge-reader illustration whose light reacts.
 - **Fallback (always visible):** "Badge in manually" button + Space/Enter key. Also used when permission is denied or no camera is present.
