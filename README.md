@@ -41,6 +41,8 @@ node tools/make-sw.mjs
 The offline cache is off on `localhost` (add `?sw` to try it). On the published site, an updated version downloads in the
 background and appears the next time the game is opened.
 
+Step-by-step publishing instructions: [PUBLISHING.md](PUBLISHING.md).
+
 ## iPad checklist
 Test on the real device, from the published (HTTPS) address:
 
