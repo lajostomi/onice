@@ -21,6 +21,8 @@ const OUTLINE = 5;          // outline thickness in logical px (about two chunky
 //   stretch  [x, y] to make a shape chunkier or fit its box;  turn: true rotates it half a turn
 //   behind   fills see-through holes (a doorway, a porthole)
 //   extra    draws on the photo before it is shrunk
+//   slices   [photo box, sprite box] pairs to place parts exactly (sprite boxes in sprite pixels)
+//   window   [x, y, width, height] in sprite pixels: cut a see-through opening (the coffee shows through)
 //   round    cuts a circle (profile pictures) on this colour;  tile: true makes a rounded rectangle
 
 // Pictures of the same person share one crop, so they swap without jumping.
@@ -32,6 +34,11 @@ const pen = (photo, from, width, name, w, h, wide, more) => ({
 const avatar = (to, colour, extra) => ({ to: `send-heart/${to}`, w: 100, h: 100, crop: [0.14, 0.0, 0.72, 0.96], round: colour, extra, outline: 4 });
 const caller = (to) => ({ to: `end-call/${to}`, w: 240, h: 180, key: 'none', tile: true });
 const TIP = { anchor: 'tip' };
+// The mug has to sit exactly where coffee-pour.js pours: body and handle are placed separately.
+const MUG = { photo: 'mug', w: 220, h: 220, outline: 3, slices: [
+  [[0.334, 0.16, 0.3185, 0.718], [20, 14, 150, 202]],
+  [[0.652, 0.16, 0.148, 0.718], [169.6, 14, 46.4, 202]],
+] };
 
 const JOBS = {
   head_look:  { ...HEAD, to: 'last-pizza/head_look' },
@@ -50,7 +57,7 @@ const JOBS = {
                      behind: { circle: [0.5, 0.495, 0.222], fill: '#BFE8F2' } },
   caller_host: caller('caller_host'),
   caller_a:    caller('caller_a'),
-  caller_b:    caller('caller_b'),
+  caller_b:    { ...caller('caller_b'), crop: [0.2, 0.1, 0.66, 0.66] },
   caller_c:    caller('caller_c'),
 
   cloth:       { to: 'wipe-monitor/cloth', w: 140, h: 110 },
@@ -74,10 +81,13 @@ const JOBS = {
   jam_sheet:   { to: 'printer-jam/jam_sheet', w: 320, h: 380, anchor: 'top', stretch: [1.15, 1] },
   jam_torn:    { to: 'printer-jam/jam_sheet_torn', w: 320, h: 200, anchor: 'top', crop: [0.32, 0.46, 0.36, 0.39] },
   work_bag:    { to: 'turn-clock/work_bag', w: 240, h: 200, anchor: 'bottom' },
-  pay_envelope:      { to: 'ui/pay_envelope', w: 440, h: 320 },
+  pay_envelope:      { to: 'ui/pay_envelope', w: 440, h: 320, stretch: [1, 1.2] },
   pay_envelope_torn: { to: 'ui/pay_envelope_torn', w: 440, h: 240 },
   pay_note:          { to: 'ui/pay_note', w: 160, h: 84, key: 'magenta', outline: 3 },
   pay_coin:          { to: 'ui/pay_coin', w: 56, h: 56, outline: 3 },
+  hand:        { to: 'last-pizza/hand_sneaky', w: 180, h: 420, anchor: 'top', stretch: [1, 1.2], outline: 4 },
+  mug_back:    { ...MUG, to: 'coffee-pour/mug_back' },
+  mug_front:   { ...MUG, to: 'coffee-pour/mug_front', window: [35, 30, 120, 170] },
 };
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -138,6 +148,15 @@ function bounds(c, [ax, ay, aw, ah]) {
   return [ax + x0, ay + y0, x1 - x0 + 1, y1 - y0 + 1];
 }
 
+/** Draw a cut-out with its outline: an ink-coloured copy of the shape, stamped in a circle around it. */
+function inked(g, subject, edge) {
+  const ink = canvas(subject.width, subject.height), ig = ink.getContext('2d');
+  ig.drawImage(subject, 0, 0);
+  ig.globalCompositeOperation = 'source-in'; ig.fillStyle = INK; ig.fillRect(0, 0, ink.width, ink.height);
+  for (let a = 0; a < 32; a++) g.drawImage(ink, Math.cos(a / 32 * 2 * Math.PI) * edge, Math.sin(a / 32 * 2 * Math.PI) * edge);
+  g.drawImage(subject, 0, 0);
+}
+
 async function cut(img, job) {
   const keyed = key(img, job.key, job.soft);
   const W = keyed.width, H = keyed.height, kg = keyed.getContext('2d');
@@ -168,6 +187,20 @@ async function cut(img, job) {
     return out.toDataURL('image/png');
   }
 
+  const subject = canvas(out.width, out.height), sg = subject.getContext('2d');
+  sg.imageSmoothingQuality = 'high';
+  if (job.slices) {
+    for (const [from, to] of job.slices) sg.drawImage(keyed, ...px(from), ...to.map((v) => v * SCALE));
+    inked(g, subject, edge);
+    if (job.window) {                                  // see-through, with an ink line round the opening
+      const [x, y, w, h] = job.window.map((v) => v * SCALE);
+      g.beginPath(); g.roundRect(x, y, w, h, [6, 6, 28, 28].map((r) => r * SCALE));
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.fill(); g.restore();
+      g.lineWidth = edge; g.strokeStyle = INK; g.stroke();
+    }
+    return out.toDataURL('image/png');
+  }
+
   const [cx, cy, cw, ch] = job.cropPx ?? (job.crop ? px(job.crop) : bounds(keyed, px(job.region ?? [0, 0, 1, 1])));
   const [sx, sy] = job.stretch ?? [1, 1];
   const fit = (job.shrink ?? 1) * Math.min((out.width - 2 * edge) / (cw * sx), (out.height - 2 * edge) / (ch * sy));
@@ -175,16 +208,9 @@ async function cut(img, job) {
   const x = (out.width - dw) / 2;
   const y = { bottom: out.height - edge - dh, tip: out.height - edge / 2 - dh, top: edge }[job.anchor] ?? (out.height - dh) / 2;
 
-  const subject = canvas(out.width, out.height), sg = subject.getContext('2d');
-  sg.imageSmoothingQuality = 'high';
   if (job.turn) { sg.translate(x + dw / 2, y + dh / 2); sg.rotate(Math.PI); sg.translate(-x - dw / 2, -y - dh / 2); }
   sg.drawImage(keyed, cx, cy, cw, ch, x, y, dw, dh);
-  // The outline is an ink-coloured copy of the shape, stamped in a circle around it.
-  const ink = canvas(out.width, out.height), ig = ink.getContext('2d');
-  ig.drawImage(subject, 0, 0);
-  ig.globalCompositeOperation = 'source-in'; ig.fillStyle = INK; ig.fillRect(0, 0, out.width, out.height);
-  for (let a = 0; a < 32; a++) g.drawImage(ink, Math.cos(a / 32 * 2 * Math.PI) * edge, Math.sin(a / 32 * 2 * Math.PI) * edge);
-  g.drawImage(subject, 0, 0);
+  inked(g, subject, edge);
   return out.toDataURL('image/png');
 }
 

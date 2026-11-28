@@ -19,16 +19,15 @@ and nothing listed here is unused.
 **The default look is the `pixel` style** ([assets/styles/README.md](assets/styles/README.md)). Pictures in
 `assets/sprites/` are pixelated by it; a file of the same name in `assets/styles/pixel/` wins over them. So to change
 how a sprite looks in the game, put your picture in the style folder (same sub-folder and name).
-Files there now: the drawn `ui/office_bg`, `coffee-pour/machine` and `last-pizza/slice`; the photos `ui/worker_*` (5),
-`coffee-pour/mug_back`, `coffee-pour/mug_front`, `last-pizza/hand_sneaky`; the font `Jersey10-Regular.ttf`; and these
-photos made by `tools/cutout.html` from `art-source/`:
-- people: `last-pizza/head_away`, `head_look`, `fake-busy/boss_thumbs`, `paper-shredder/door_boss`,
-  `elevator-close/coworker_jog`, `coworker_squash`, `send-heart/avatar_*` (4), `end-call/caller_host`, `caller_a`,
-  `caller_c` (`caller_b` is still the drawing)
-- objects: `paper-toss/paper_ball`, `wipe-monitor/cloth`, `todo-list/pen`, `tidy-pens/` (the 4 pens and pencil),
-  `revive-pen/ballpoint`, `signature/fountain_pen`, `highlighter/marker`, `marker_cap`, `tape-dispenser/dispenser`,
-  `cable-untangle/plug`, `fake-busy/mouse_device`, `swipe-card/badge_swipe`, `dust-keyboard/crumb_*` (3),
-  `printer-jam/jam_sheet`, `jam_sheet_torn`, `turn-clock/work_bag`
+Files there now: the drawn `ui/office_bg`, `coffee-pour/machine` and `last-pizza/slice`; the photos `ui/worker_*` (5);
+the font `Jersey10-Regular.ttf`; and these photos made by `tools/cutout.html` from `art-source/`:
+- people: `last-pizza/head_away`, `head_look`, `hand_sneaky`, `fake-busy/boss_thumbs`, `paper-shredder/door_boss`,
+  `elevator-close/coworker_jog`, `coworker_squash`, `send-heart/avatar_*` (4), `end-call/caller_*` (4)
+- objects: `coffee-pour/mug_back`, `mug_front`, `paper-toss/paper_ball`, `wipe-monitor/cloth`, `todo-list/pen`,
+  `tidy-pens/` (the 4 pens and pencil), `revive-pen/ballpoint`, `signature/fountain_pen`, `highlighter/marker`,
+  `marker_cap`, `tape-dispenser/dispenser`, `cable-untangle/plug`, `fake-busy/mouse_device`, `swipe-card/badge_swipe`,
+  `dust-keyboard/crumb_*` (3), `printer-jam/jam_sheet`, `jam_sheet_torn`, `turn-clock/work_bag`
+- payday: `ui/pay_envelope`, `pay_envelope_torn`, `pay_note`, `pay_coin`
 
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
