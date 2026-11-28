@@ -84,8 +84,10 @@ wobble).
 - **BADGE IN MANUALLY** (or Space / Enter) always works, and is used automatically if the camera is refused or missing.
 - Only the average brightness of a 32 × 24 copy is measured; nothing is shown, saved or sent.
 - The camera needs `localhost` or HTTPS. On the iPad over Wi-Fi (`http://192.168…`) only the manual button works.
-- Test it on this computer: <http://localhost:8000/?dev>, open **Badge reader** in the DEV panel. A black box shows the
-  live light, the room baseline and the "covered" threshold (tuning values are at the top of `src/engine/camera.js`).
+- Test it on this computer: <http://localhost:8000/?dev>, open **Badge reader** in the DEV panel. Tuning values are at
+  the top of `src/engine/camera.js`.
+- The screen doesn't show where the lens is: the printed badge reader mounted on the iPad does. Leave a hole over the
+  lens, so it sees the room until a card covers it.
 
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
 speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).

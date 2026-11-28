@@ -119,7 +119,8 @@ assets/
   Every ~100 ms, draw the frame to a tiny offscreen canvas (e.g. 32×24) and compute mean luminance.
   Measure a baseline over the first 0.5 s. Accept the badge when luminance drops below ~25% of baseline
   (and below an absolute threshold) for 400 ms or more. Then: a green light, BEEP, "Access granted", and stop the camera stream.
-- Show where the camera is ("Hold your card over the camera ●"). Don't show the live camera image; show a badge-reader illustration whose light reacts.
+- No on-screen pointer to the camera (decided 2026-11-28): a printed badge reader mounted on the iPad shows where to hold
+  the card. Don't show the live camera image; show a badge-reader illustration whose light reacts.
 - **Fallback (always visible):** "Badge in manually" button + Space/Enter key. Also used when permission is denied or no camera is present.
 
 ### Success messages
