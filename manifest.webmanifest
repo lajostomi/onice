@@ -1,6 +1,6 @@
 {
-  "name": "The Satisfying Office Game",
-  "short_name": "Office Game",
+  "name": "OnIce",
+  "short_name": "OnIce",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

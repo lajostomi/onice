@@ -1,4 +1,4 @@
-# The Satisfying Office Game
+# OnIce
 
 A WarioWare-style collection of 3–5-second touch microgames about the *satisfying* side of office work.
 Made for iPad (landscape, finger input); fully playable on desktop with a mouse.

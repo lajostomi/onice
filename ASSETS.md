@@ -38,7 +38,7 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
 | File | Size (px) | Anchor | Notes | Status |
 |---|---|---|---|---|
-| `title_logo` | 700 × 260 | centre | "THE SATISFYING OFFICE GAME" logo | 🤖 |
+| `title_logo` | 700 × 260 | centre | The OnIce logo: a rocker switch (OFF / ON) followed by ICE | 🤖 |
 | `button_start` | 320 × 100 | centre | Chunky button | 🤖 |
 | `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area (not shown in game yet) | 🤖 |
 | `badge_reader_light_red` | 40 × 40 | centre | Light: waiting (not shown in game yet) | 🤖 |

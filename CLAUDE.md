@@ -1,4 +1,6 @@
-# THE SATISFYING OFFICE GAME — Master Brief
+# ONICE — Master Brief
+
+> The game is called **OnIce** ("office, turned on"). "The Satisfying Office Game" was only the working title.
 
 > This file is the project brief. Read it at the start of every session and follow it.
 > Companion files: `GAMES.md` (every microgame's spec), `ASSETS.md` (exact asset list — keep it updated),
