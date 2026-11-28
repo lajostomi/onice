@@ -175,5 +175,12 @@ money**: no real currency, no numbers.
 | `pay_note` | 16:9 | One single flat toy banknote seen from directly above: mint green with a simple darker green border and a plain round emblem showing a coffee cup. Not like any real currency. Magenta background. |
 | `pay_coin` | 1:1 | A shiny gold toy coin front-on with a single raised star in the middle. |
 
+## Rotate screen (1 image)
+Use the Section 2 setup message.
+
+| Save as | Ratio | Prompt |
+|---|---|---|
+| `rotate_device` | 3:4 | One modern tablet with a plain purple protective case, standing upright in portrait orientation, seen exactly front-on, the screen a flat glossy light blue with nothing on it. |
+
 ## After generating
 Tell Claude which files are in `art-source/`. Note for the credits: these are AI-generated with Google Gemini.

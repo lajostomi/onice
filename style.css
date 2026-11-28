@@ -68,6 +68,7 @@ canvas {
 #rotate small { font-size: min(6vmin, 40px); line-height: 1.1; }
 
 /* Portrait → landscape, a pause to read it, then back. */
+#rotate image { image-rendering: pixelated; }     /* chunky pixels, like the rest of the game */
 #rotate .tablet { transform-origin: 110px 106px; animation: turn 2.2s ease-in-out infinite; }
 @keyframes turn {
   0%, 15%   { transform: rotate(0deg); }

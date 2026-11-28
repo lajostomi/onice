@@ -21,6 +21,7 @@ const OUTLINE = 5;          // outline thickness in logical px (about two chunky
 //   stretch  [x, y] to make a shape chunkier or fit its box;  turn: true rotates it half a turn
 //   behind   fills see-through holes (a doorway, a porthole)
 //   extra    draws on the photo before it is shrunk
+//   scale    output pixels per sprite pixel (default 3; small for pictures shown outside the canvas)
 //   slices   [photo box, sprite box] pairs to place parts exactly (sprite boxes in sprite pixels)
 //   window   [x, y, width, height] in sprite pixels: cut a see-through opening (the coffee shows through)
 //   round    cuts a circle (profile pictures) on this colour;  tile: true makes a rounded rectangle
@@ -81,6 +82,8 @@ const JOBS = {
   jam_sheet:   { to: 'printer-jam/jam_sheet', w: 320, h: 380, anchor: 'top', stretch: [1.15, 1] },
   jam_torn:    { to: 'printer-jam/jam_sheet_torn', w: 320, h: 200, anchor: 'top', crop: [0.32, 0.46, 0.36, 0.39] },
   work_bag:    { to: 'turn-clock/work_bag', w: 240, h: 200, anchor: 'bottom' },
+  // Shown by index.html, not the canvas, so it is saved already pixel-sized.
+  rotate_device: { to: 'ui/rotate_device', w: 300, h: 300, scale: 0.4, outline: 7 },
   pay_envelope:      { to: 'ui/pay_envelope', w: 440, h: 320, stretch: [1, 1.2] },
   pay_envelope_torn: { to: 'ui/pay_envelope_torn', w: 440, h: 240 },
   pay_note:          { to: 'ui/pay_note', w: 160, h: 84, key: 'magenta', outline: 3 },
@@ -169,8 +172,9 @@ async function cut(img, job) {
   }
   if (job.extra) await job.extra(kg, W, H);
 
-  const out = canvas(job.w * SCALE, job.h * SCALE), g = out.getContext('2d');
-  const edge = (job.outline ?? OUTLINE) * SCALE;
+  const scale = job.scale ?? SCALE;
+  const out = canvas(job.w * scale, job.h * scale), g = out.getContext('2d');
+  const edge = (job.outline ?? OUTLINE) * scale;
   g.imageSmoothingQuality = 'high';
 
   if (job.tile || job.round) {                       // a photo in a frame: fill the shape, then ink around it

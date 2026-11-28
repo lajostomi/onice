@@ -28,6 +28,7 @@ the font `Jersey10-Regular.ttf`; and these photos made by `tools/cutout.html` fr
   `marker_cap`, `tape-dispenser/dispenser`, `cable-untangle/plug`, `fake-busy/mouse_device`, `swipe-card/badge_swipe`,
   `dust-keyboard/crumb_*` (3), `printer-jam/jam_sheet`, `jam_sheet_torn`, `turn-clock/work_bag`
 - payday: `ui/pay_envelope`, `pay_envelope_torn`, `pay_note`, `pay_coin`
+- rotate screen: `ui/rotate_device`
 
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
@@ -43,7 +44,7 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `badge_reader_light_red` | 40 × 40 | centre | Light: waiting (not shown in game yet) | 🤖 |
 | `badge_reader_light_green` | 40 × 40 | centre | Light: access granted (not shown in game yet) | 🤖 |
 | `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top (not shown in game yet) | 🤖 |
-| `rotate_device` | 300 × 300 | centre | "Rotate your iPad" illustration (not shown in game yet) | 🤖 |
+| `rotate_device` | 300 × 300 | centre | The tablet on the "Rotate your iPad" screen, upright (it turns). `index.html` shows the pixel-style PNG directly | 🤖 |
 | `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |
 | `worker_idle` | 240 × 320 | bottom-centre | Player character, neutral | 🤖 |
 | `worker_happy` | 240 × 320 | bottom-centre | Celebrating a win | 🤖 |
