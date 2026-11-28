@@ -1,5 +1,4 @@
-// "Use the microphone?" Shown once when the game starts, before the first day.
-// (The badge-in screen in step 9 can hand over to this one.)
+// "Use the microphone?" Shown once when the game starts, before the badge reader.
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawDisplayText, drawBodyText } from '../engine/text.js';

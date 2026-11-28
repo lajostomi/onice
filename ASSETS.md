@@ -28,7 +28,7 @@ the font `Jersey10-Regular.ttf`; and these photos made by `tools/cutout.html` fr
   `marker_cap`, `tape-dispenser/dispenser`, `cable-untangle/plug`, `fake-busy/mouse_device`, `swipe-card/badge_swipe`,
   `dust-keyboard/crumb_*` (3), `printer-jam/jam_sheet`, `jam_sheet_torn`, `turn-clock/work_bag`
 - payday: `ui/pay_envelope`, `pay_envelope_torn`, `pay_note`, `pay_coin`
-- rotate screen: `ui/rotate_device`
+- rotate screen: `ui/rotate_device`; badge screen: `ui/badge_card`
 
 Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 
@@ -40,10 +40,11 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 |---|---|---|---|---|
 | `title_logo` | 700 × 260 | centre | The OnIce logo: a rocker switch (OFF / ON) followed by ICE | 🤖 |
 | `button_start` | 320 × 100 | centre | Chunky button | 🤖 |
-| `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area (not shown in game yet) | 🤖 |
-| `badge_reader_light_red` | 40 × 40 | centre | Light: waiting (not shown in game yet) | 🤖 |
-| `badge_reader_light_green` | 40 × 40 | centre | Light: access granted (not shown in game yet) | 🤖 |
-| `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top (not shown in game yet) | 🤖 |
+| `badge_reader` | 200 × 260 | centre | Wall card reader with a status light area | 🤖 |
+| `badge_reader_light_red` | 40 × 40 | centre | Light: waiting | 🤖 |
+| `badge_reader_light_green` | 40 × 40 | centre | Light: access granted | 🤖 |
+| `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top | 🤖 |
+| `lock` | 90 × 110 | centre | Padlock on days that are still locked | 🤖 |
 | `rotate_device` | 300 × 300 | centre | The tablet on the "Rotate your iPad" screen, upright (it turns). `index.html` shows the pixel-style PNG directly | 🤖 |
 | `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |
 | `worker_idle` | 240 × 320 | bottom-centre | Player character, neutral | 🤖 |

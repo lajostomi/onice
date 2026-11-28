@@ -8,6 +8,8 @@ import { startDay, startSingle, startStyleLab } from './runner.js';
 import { theme, DEFAULT_STYLE } from '../engine/theme.js';
 import { createTitle } from './title.js';
 import { createPayday } from './payday.js';
+import { createBadgeIn } from './badge-in.js';
+import { createDaySelect } from './day-select.js';
 import { mic } from '../engine/mic.js';
 
 export function createDevMenu() {
@@ -32,6 +34,7 @@ export function createDevMenu() {
     <label><input type="checkbox" id="dv-badge"> skip badge-in</label>
     <div class="row"><button id="dv-mic">Test mic</button><b id="dv-mic-v">off</b></div>
     <div class="row"><button id="dv-title">Title screen</button><button id="dv-payday">Payday</button></div>
+    <div class="row"><button id="dv-badge-screen">Badge reader</button><button id="dv-days">Day select</button></div>
     <small>Keys: N next · W win · F fail</small>`;
   const style = document.createElement('style');
   style.textContent = `
@@ -77,6 +80,8 @@ export function createDevMenu() {
   };
   $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
   $('dv-payday').onclick = () => { nav.go(createPayday()); blur(); };
+  $('dv-badge-screen').onclick = () => { nav.go(createBadgeIn()); blur(); };
+  $('dv-days').onclick = () => { nav.go(createDaySelect()); blur(); };
   $('dv-lab').onclick = () => { startStyleLab(); blur(); };
   // Switching art style reloads the page (every picture, colour and font is loaded afresh) into the lab.
   $('dv-art').onchange = (e) => {

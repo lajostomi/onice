@@ -67,6 +67,12 @@ export function createSession({ day, ids, seed, finaleId = null }) {
 }
 
 export const getUnlockedDay = () => loadValue('unlockedDay', 1);
+export const isDayDone = (day) => day < getUnlockedDay() || (day === 5 && loadValue('weekDone', false));
+/** Call at 5 PM: remembers that the day was finished and opens the next one. */
+export function finishedDay(day) {
+  if (day >= 5) saveValue('weekDone', true);
+  unlockDay(day + 1);
+}
 export function unlockDay(day) {
   if (day > getUnlockedDay()) saveValue('unlockedDay', Math.min(5, day));
 }

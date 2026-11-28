@@ -26,6 +26,7 @@ export const SPRITE_SPECS = {
   'ui/clock_hand_hour':        { w: 16,   h: 60,  anchor: BC },
   'ui/clock_hand_minute':      { w: 12,   h: 76,  anchor: BC },
   'ui/timer_bar_frame':        { w: 900,  h: 40,  anchor: C },
+  'ui/lock':                   { w: 90,   h: 110,  anchor: C },
   'ui/day_banner':             { w: 600,  h: 140, anchor: C },
   'ui/pay_envelope':           { w: 440,  h: 320, anchor: C },
   'ui/pay_envelope_torn':      { w: 440,  h: 240, anchor: C },

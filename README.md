@@ -43,8 +43,18 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 ## How a day works
 
-All five days (25 games) are built. Reach each next day with **NEXT DAY**, or from the DEV panel
-(the proper day-select screen comes in step 9).
+All five days (25 games) are built.
+
+**Start:** **BADGE IN** on the title → (first time) the microphone question → the badge reader → **day select**.
+Finishing a day unlocks the next (saved in the browser). **NEXT DAY** on the day-complete screen continues directly.
+
+### Badge reader (camera)
+- **USE BADGE READER** asks for the front camera. Cover the lens with a card for about half a second.
+- **BADGE IN MANUALLY** (or Space / Enter) always works, and is used automatically if the camera is refused or missing.
+- Only the average brightness of a 32 × 24 copy is measured; nothing is shown, saved or sent.
+- The camera needs `localhost` or HTTPS. On the iPad over Wi-Fi (`http://192.168…`) only the manual button works.
+- Test it on this computer: <http://localhost:8000/?dev>, open **Badge reader** in the DEV panel. A black box shows the
+  live light, the room baseline and the "covered" threshold (tuning values are at the top of `src/engine/camera.js`).
 
 15 games (3 shuffled passes of that day's games), the clock runs 9:00 → 17:00 in 32-minute steps,
 speed = day base + 0.6 × progress. A game's timer is `baseDuration / speed` (never under 2 s).

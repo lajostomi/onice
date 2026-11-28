@@ -1,4 +1,4 @@
-// Minimal title screen. The badge-in step (step 9) will slot in between this and the first game.
+// Title screen. BADGE IN → (first time: the microphone question) → badge reader → day select.
 
 import { LOGICAL_W, LOGICAL_H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
@@ -7,7 +7,8 @@ import { createSquash } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
 import { dev } from '../engine/dev.js';
-import { startDay } from './runner.js';
+import { createBadgeIn } from './badge-in.js';
+import { createDaySelect } from './day-select.js';
 import { createMicAsk } from './mic-ask.js';
 import { mic } from '../engine/mic.js';
 import { nav } from '../engine/nav.js';
@@ -17,11 +18,13 @@ export function createTitle() {
   const squash = createSquash();
   const start = () => {
     sound.play('ui_start');
+    // Dev mode can jump straight past the badge reader.
+    const next = () => nav.go(dev.enabled && dev.skipBadge ? createDaySelect() : createBadgeIn());
     // First start: ask about the microphone now, so no prompt ever interrupts a game.
-    if (mic.shouldAsk()) nav.go(createMicAsk(() => startDay(1)));
-    else startDay(1);
+    if (mic.shouldAsk()) nav.go(createMicAsk(next));
+    else next();
   };
-  const buttons = createButtons([{ label: 'START', x: 380, y: 560, run: start }]);
+  const buttons = createButtons([{ label: 'BADGE IN', x: 380, y: 560, run: start }]);
   return {
     background: '#FFC93C',
     onDown(p) { if (!buttons.down(p)) { squash.hit(0.6); } },
@@ -34,7 +37,7 @@ export function createTitle() {
       drawSprite(g, 'ui/title_logo', LOGICAL_W / 2, 230 + bob, { scaleX: squash.sx, scaleY: squash.sy, rot: Math.sin(t * 1.3) * 0.02 });
       drawSprite(g, 'ui/worker_idle', 820, 740, { scaleX: squash.sx, scaleY: squash.sy });
       buttons.draw(g);
-      drawBodyText(g, 'Tap START (or press Space)', 380, 640, { align: 'center', size: 22 });
+      drawBodyText(g, 'Tap BADGE IN (or press Space)', 380, 640, { align: 'center', size: 22 });
       if (dev.enabled) drawBodyText(g, 'dev mode on — see the DEV panel, top left', 380, 680, { align: 'center', size: 18, weight: 500 });
     },
   };

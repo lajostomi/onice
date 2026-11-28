@@ -19,7 +19,7 @@ import { createRng } from '../engine/rng.js';
 import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
 import {
-  createSession, speedFor, difficultyFor, clockLabel, unlockDay,
+  createSession, speedFor, difficultyFor, clockLabel, finishedDay,
   MINUTES_PER_GAME, LUNCH_AT, MAX_COFFEE, GAMES_PER_DAY, DAY_NAMES, DAY_START,
 } from '../engine/session.js';
 import { gamesForDay, getGame, spritesFor } from '../games/registry.js';
@@ -173,7 +173,7 @@ export function createRunner(s, mode) {
   }
 
   function finishDay() {
-    unlockDay(s.day + 1);
+    finishedDay(s.day);
     nav.go(s.day >= 5 ? createPayday() : createDayComplete(s));      // payday leads on to the weekend
   }
 
