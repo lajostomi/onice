@@ -4,7 +4,7 @@
 import { LOGICAL_W as W } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
 import { drawDisplayText, DISPLAY_FONT, wrapText } from '../engine/text.js';
-import { ease } from '../engine/fx.js';
+import { ease, boil } from '../engine/fx.js';
 import { clockLabel, MAX_COFFEE } from '../engine/session.js';
 
 const INK = '#1A1A1A';
@@ -67,9 +67,10 @@ export function drawOffice(g, o) {
   const bounce = Math.abs(Math.sin(o.beat * Math.PI));
   const mood = o.mood === 'happy' ? 'ui/worker_happy' : o.mood === 'sad' ? 'ui/worker_sad' : 'ui/worker_idle';
   const sad = o.mood === 'sad';
-  drawSprite(g, mood, 250, 740 - (sad ? 0 : bounce * 26), {
+  const wob = boil(o.t, 3);
+  drawSprite(g, mood, 250 + wob.dx, 740 - (sad ? 0 : bounce * 26), {
     scaleX: 1.45 * (1 + (sad ? 0 : (1 - bounce) * 0.03)), scaleY: 1.45 * (1 - (sad ? 0.03 : (1 - bounce) * 0.03)),
-    rot: sad ? 0 : Math.sin(o.beat * Math.PI * 2) * 0.03,
+    rot: (sad ? 0 : Math.sin(o.beat * Math.PI * 2) * 0.03) + wob.rot,
   });
 
   const pop = ease.outBack(Math.min(1, o.t / 0.25));

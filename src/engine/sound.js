@@ -488,6 +488,20 @@ const LOOPS = {
   },
 };
 
+// ---------- The mix ----------
+// Volume corrections, from measuring every sound: the success jingle sits on top, big noises are tamed and
+// tiny clicks are lifted. Only for the synth versions (real recordings in assets/sounds/ are played as they are).
+const MIX = {
+  success_jingle: 1.2, lunch_bell: 0.65, interstitial_beat: 0.51, wind_gust: 0.64, tape_pull: 0.58, burnout: 0.9,
+  wipe_squeak: 0.77, mouse_wiggle: 0.8, dry_scratch: 0.79, pen_scratch: 0.8, paper_miss: 1.15,
+  hang_up_click: 1.15, shred_crunch: 1.17, paper_free: 1.24, note_tear: 1.26, board_oops: 1.27, marker_oops: 1.35,
+  call_blah: 1.4, tape_oops: 1.51, email_swoosh: 1.58, confetti_pop: 1.68, pen_drop_clack: 1.72, marker_cap: 1.76,
+  paper_crumple: 1.76, paper_whoosh: 1.82, arrow_snap: 2.04, uh_oh: 2.09, button_jab: 2.19, case_zip: 2.32,
+  timer_tick: 2.4, block_pickup: 2.45, plug_pickup: 2.48, note_peel: 2.63, pen_pickup: 2.85, page_pickup: 2.92,
+  ui_tap: 3.05, counter_tick: 3.2, crumb_scatter: 3.18, message_pop: 3.27, tile_blink: 4, clock_ratchet: 4,
+  upload_tick: 4, note_grab: 4, paper_creak: 4, fail_buzz: 1.53,
+};
+
 // ---------- Public API ----------
 export const sound = {
   /** Call on the first pointerdown. iOS only lets audio start after a user gesture. */
@@ -558,6 +572,7 @@ export const sound = {
     }
     const recipe = RECIPES[name];
     if (!recipe) { console.warn('[sound] unknown sound', name); return; }
+    out.gain.value = o.vol * (MIX[name] ?? 1);
     recipe(out, o);
   },
 
@@ -568,7 +583,7 @@ export const sound = {
     if (!c || !LOOPS[name]) return noop;
     if (c.state !== 'running') c.resume();
     const out = c.createGain();
-    out.gain.value = 1;
+    out.gain.value = MIX[name] ?? 1;
     out.connect(master);
     const handle = LOOPS[name](out, params);
     return {

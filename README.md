@@ -48,6 +48,9 @@ All five days (25 games) are built.
 **Start:** **BADGE IN** on the title → (first time) the microphone question → the badge reader → **day select**.
 Finishing a day unlocks the next (saved in the browser). **NEXT DAY** on the day-complete screen continues directly.
 
+**Settings** (bottom of the title screen, saved): **SOUND** loud / quiet / off, **SHAKE** full / less (also stops the line
+wobble).
+
 ### Badge reader (camera)
 - **USE BADGE READER** asks for the front camera. Cover the lens with a card for about half a second.
 - **BADGE IN MANUALLY** (or Space / Enter) always works, and is used automatically if the camera is refused or missing.

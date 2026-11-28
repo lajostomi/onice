@@ -3,7 +3,7 @@
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
 import { drawDisplayText, drawBodyText } from '../engine/text.js';
-import { createParticles, createSquash, ease, shake } from '../engine/fx.js';
+import { createParticles, createSquash, ease, shake, boil } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
 import { nav } from '../engine/nav.js';
@@ -36,7 +36,8 @@ export function createDayComplete(s) {
       g.fillStyle = this.background; g.fillRect(0, 0, W, H);
       shake.apply(g);
       const pop = ease.outBack(Math.min(1, t / 0.5));
-      drawSprite(g, 'ui/day_banner', W / 2, 105, { scale: pop });
+      const wob = boil(t, 4);
+      drawSprite(g, 'ui/day_banner', W / 2 + wob.dx, 105 + wob.dy, { scale: pop, rot: wob.rot });
       drawDisplayText(g, DAY_NAMES[s.day - 1].toUpperCase(), W / 2, 99, { size: 76, scale: pop, rot: -0.02 });
       drawDisplayText(g, 'DAY COMPLETE', W / 2, 205, { size: 62, fill: '#FFC93C', rot: 0.03, scale: pop, shadow: 6 });
       drawDisplayText(g, clockLabel(s.clock), W / 2, 270, { size: 36 });

@@ -3,7 +3,7 @@
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
 import { drawDisplayText, drawBodyText } from '../engine/text.js';
-import { createParticles, ease, shake } from '../engine/fx.js';
+import { createParticles, ease, shake, boil } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
 import { nav } from '../engine/nav.js';
@@ -34,7 +34,8 @@ export function createBurnout(s) {
       g.fillStyle = this.background; g.fillRect(0, 0, W, H);
       shake.apply(g);
       const pop = ease.outBack(Math.min(1, t / 0.5));
-      drawSprite(g, 'ui/worker_burnt', W / 2, 565, { scale: 1.2, rot: Math.sin(t * 2) * 0.02 });
+      const wob = boil(t, 5, 1.6);
+      drawSprite(g, 'ui/worker_burnt', W / 2 + wob.dx, 565 + wob.dy, { scale: 1.2, rot: Math.sin(t * 2) * 0.02 + wob.rot });
       particles.draw(g);
       // The title goes over the smoke; the small print sits at the bottom, well clear of it.
       drawDisplayText(g, 'BURNOUT', W / 2, 90, { size: 120, fill: '#FF4B3E', rot: -0.04, scale: pop, shadow: 8 });

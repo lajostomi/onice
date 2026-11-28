@@ -46,6 +46,31 @@ export const shake = {
   restore(g) { g.restore(); },
 };
 
+// ---------- Line boil ----------
+// Idle art twitches a hair, 8 times a second, like drawings redrawn by hand. "Reduce shake" turns it off.
+export function boil(t, seed = 0, amount = 1) {
+  if (settings.reduceShake) return { dx: 0, dy: 0, rot: 0 };
+  const frame = Math.floor(t * 8) + seed * 17;
+  const wobble = (n) => Math.sin(frame * 12.9898 + n * 78.233) % 1;   // the same value all through one frame
+  return { dx: wobble(1) * 1.6 * amount, dy: wobble(2) * 1.6 * amount, rot: wobble(3) * 0.008 * amount };
+}
+
+// ---------- Block wipe ----------
+// A grid of blocks that shrinks away to reveal the new scene. k runs 0 (covered) → 1 (gone).
+export function drawBlockWipe(g, k, width = 1024, height = 768) {
+  if (k >= 1) return;
+  const size = 128;
+  for (let row = 0; row * size < height; row++) {
+    for (let col = 0; col * size < width; col++) {
+      const delay = (col + row) * 0.045;                              // sweeps from the top left
+      const s = size * (1 - clamp((k - delay) / 0.45, 0, 1));
+      if (s <= 0) continue;
+      g.fillStyle = (col + row) % 2 ? '#7B5CFF' : '#FF77C8';
+      g.fillRect(col * size + (size - s) / 2, row * size + (size - s) / 2, s + 1, s + 1);
+    }
+  }
+}
+
 // ---------- Squash & stretch ----------
 // A damped spring: hit(1) makes the thing squash flat then wobble back. Use sx/sy as drawSprite scaleX/scaleY.
 export function createSquash() {

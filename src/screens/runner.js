@@ -9,7 +9,7 @@ import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite, loadSprites } from '../engine/sprites.js';
 import * as spriteApi from '../engine/sprites.js';
 import * as fxApi from '../engine/fx.js';
-import { shake, ease } from '../engine/fx.js';
+import { shake, ease, drawBlockWipe } from '../engine/fx.js';
 import { sound } from '../engine/sound.js';
 import { mic } from '../engine/mic.js';
 import * as textApi from '../engine/text.js';
@@ -251,6 +251,9 @@ export function createRunner(s, mode) {
       if (phase === 'interstitial' || phase === 'lunch') drawOfficePhase(g);
       else { drawBackdrop(g); drawGamePhase(g); }
       shake.restore(g);
+      // A quick block wipe each time the scene changes: office ↔ game.
+      if (phase === 'slam') drawBlockWipe(g, t / 0.28);
+      else if (phase === 'interstitial' && !inter.intro) drawBlockWipe(g, t / 0.28);
     },
   };
 
