@@ -30,7 +30,7 @@ export function createDayComplete(s) {
       t += dt; shake.update(dt); squash.update(dt); particles.update(dt); buttons.update(dt);
       if (!stamped && t > 0.6) { stamped = true; sound.play('stamp_thunk'); shake.add(14); squash.hit(1); particles.burst(505, 440, { kind: 'star', count: 14 }); }
       sparkleTimer -= dt;
-      if (sparkleTimer < 0 && t > 0.8) { sparkleTimer = 0.35; particles.burst(120 + Math.random() * 780, 200 + Math.random() * 300, { kind: 'sparkle', count: 3, speed: 90, life: 0.8 }); }
+      if (sparkleTimer < 0 && t > 0.8) { sparkleTimer = 0.35; particles.burst(Math.random() < 0.3 ? 100 + Math.random() * 150 : 760 + Math.random() * 190, 130 + Math.random() * 150, { kind: 'sparkle', count: 3, speed: 90, life: 0.8 }); }
     },
     draw(g) {
       g.fillStyle = this.background; g.fillRect(0, 0, W, H);

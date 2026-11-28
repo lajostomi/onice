@@ -158,7 +158,7 @@ export default {
             const pop = ease.outBack(clamp(endT / 0.2, 0, 1));
             g.save(); g.translate(512 + Math.sin(endT * 60) * 10 * Math.max(0, 1 - endT * 2), 250); g.scale(pop, pop);
             g.fillStyle = '#FF4B3E'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 7;
-            g.beginPath(); g.roundRect(-330, -55, 660, 110, 30); g.fill(); g.stroke();
+            g.beginPath(); g.roundRect(-362, -66, 724, 132, 30); g.fill(); g.stroke();
             g.restore();
             text.drawDisplayText(g, reason, 512, 250, { size: 46, scale: pop });
           }

@@ -99,7 +99,11 @@ export default {
 
       draw(g) {
         draw(g, 'turn-clock/wall_clock', CLOCK.x, CLOCK.y, { scaleX: bounce.sx, scaleY: bounce.sy });
-        if (phase === 'win') sunset(g, ease.outBack(clamp(endT / 0.25, 0, 1)));
+        if (phase === 'win') {
+          g.save(); g.translate(CLOCK.x, CLOCK.y); g.scale(bounce.sx, bounce.sy); g.translate(-CLOCK.x, -CLOCK.y);   // squashes with the clock
+          sunset(g, ease.outCubic(clamp(endT / 0.25, 0, 1)));
+          g.restore();
+        }
         else wedge(g, TARGET - tolerance, TARGET + tolerance, 212, `rgba(61,220,151,${phase === 'play' && inZone() ? 0.85 : 0.45})`);
 
         // Hands: the minute hand spins along with the hour hand.

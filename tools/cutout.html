@@ -71,7 +71,7 @@ const JOBS = {
   fountain:    pen('special_pens', 0.27, 0.11, 'signature/fountain_pen', 60, 220, 1.35, TIP),
   marker:      pen('special_pens', 0.41, 0.17, 'highlighter/marker', 80, 220, 1.1, TIP),
   marker_cap:  pen('special_pens', 0.59, 0.16, 'highlighter/marker_cap', 60, 80, 1, { turn: true }),
-  tape_dispenser: { to: 'tape-dispenser/dispenser', w: 220, h: 180, stretch: [1, 1.35] },
+  tape_dispenser: { to: 'tape-dispenser/dispenser', w: 220, h: 180, stretch: [1, 1.35], shrink: 0.86 },
   plug:        { to: 'cable-untangle/plug', w: 140, h: 90, stretch: [1, 1.3] },
   mouse:       { to: 'fake-busy/mouse_device', w: 120, h: 160 },
   badge:       { to: 'swipe-card/badge_swipe', w: 220, h: 150, extra: badgeFace },

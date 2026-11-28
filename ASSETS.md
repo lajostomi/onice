@@ -189,7 +189,6 @@ from x 24 to 166, rim at y 20, floor at y 204 (the handle goes right of the body
 | `note_yellow` | 240 × 240 | **top-centre** | Blank note; sticky strip at the top | 🤖 |
 | `note_pink` | 240 × 240 | top-centre | | 🤖 |
 | `note_blue` | 240 × 240 | top-centre | | 🤖 |
-| `note_torn` | 240 × 140 | centre | The ripped-off part | 🤖 |
 *(Note text is drawn with the font.)*
 
 ### Highlighter — `assets/sprites/highlighter/`

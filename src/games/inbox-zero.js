@@ -109,12 +109,13 @@ export default {
     }
 
     // ---- Drawing helpers ----
-    function drawCard(g, card, x, y, { scale = 1, rot = 0, alpha = 1 } = {}) {
+    function drawCard(g, card, x, y, { scale = 1, rot = 0, alpha = 1, blank = false } = {}) {
       g.save();
       g.globalAlpha *= alpha;
       g.translate(x, y); g.rotate(rot); g.scale(scale, scale);
       draw(g, card.kind.sprite, 0, 0);
       g.fillStyle = card.kind.ink; g.textAlign = 'left'; g.textBaseline = 'middle';
+      if (blank) { g.restore(); return; }
       if (card.name === 'spam') {                               // the shouting is part of the sprite
         g.font = `700 22px ${text.BODY_FONT}`; g.fillText(card.sender, -162, 24);
       } else {
@@ -155,7 +156,7 @@ export default {
       for (let i = visible.length - 1; i >= 0; i--) {
         const depth = i + (1 - k);                             // cards slide up one place after a swipe
         const y = CARD.y + depth * 34, scale = 1 - depth * 0.06;
-        if (i > 0) { drawCard(g, visible[i], CARD.x, y, { scale }); continue; }
+        if (i > 0) { drawCard(g, visible[i], CARD.x, y, { scale, blank: true }); continue; }
         let x = CARD.x + offset.x, cy = y + offset.y, rot = offset.x * 0.0006;
         if (phase === 'fail') {                                // lurch the wrong way and shudder
           const v = VECTOR[wrong] || [0, 1], lurch = 70 * Math.min(1, endT * 8);

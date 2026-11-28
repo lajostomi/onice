@@ -98,7 +98,7 @@ export default {
         // The door, and the boss's shadow creeping toward the shredder as time runs out.
         const left = api.timeLeft();
         const passed = left > 0 ? 1 - left / api.duration : (phase === 'play' && t > 1 ? 1 : 0);
-        draw(g, 'paper-shredder/door_boss', 892, 570, { scale: 1 + (phase === 'play' ? passed * 0.08 : 0) });
+        draw(g, 'paper-shredder/door_boss', 874, 570, { scale: 1 + (phase === 'play' ? passed * 0.08 : 0) });
         if (phase === 'play') {
           const k = ease.inQuad(clamp(passed, 0, 1));
           g.fillStyle = `rgba(26,10,30,${0.2 + 0.3 * k})`;
@@ -109,7 +109,7 @@ export default {
         const total = secrets;
         const fill = clamp((eaten + pages.filter((q) => q.state === 'eating').reduce((a, q) => a + q.age / EAT, 0)) / total, 0, 1);
         const burst = phase === 'win' ? ease.outBack(clamp((endT - 0.2) / 0.25, 0, 1)) : 0;
-        if (fill > 0) draw(g, 'paper-shredder/strips', SHREDDER.x, SHREDDER.y - 170, { scaleX: 0.82 + burst * 0.45, scaleY: 0.25 + fill * 0.45 + burst * 0.18 });
+        if (fill > 0) draw(g, 'paper-shredder/strips', SHREDDER.x, SHREDDER.y - 170, { scaleX: 0.82 + burst * 0.1, scaleY: 0.25 + fill * 0.45 + burst * 0.08 });
 
         g.save(); g.translate(SHREDDER.x, SHREDDER.y); g.scale(chew.sx, chew.sy); g.translate(-SHREDDER.x, -SHREDDER.y);
         draw(g, 'paper-shredder/shredder', SHREDDER.x, SHREDDER.y);

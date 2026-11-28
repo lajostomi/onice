@@ -35,14 +35,18 @@ export function drawCoffees(g, cx, cy, full, { scale = 1, spacing = 84, popIndex
 }
 
 function bubble(g, x, y, w, h, tailToX) {
+  // The box and its tail are ONE outline, so there is no seam where they join.
+  const trace = (ox, oy) => {
+    const r = 28, l = x + ox, t = y + oy;
+    g.beginPath(); g.moveTo(l + r, t);
+    g.arcTo(l + w, t, l + w, t + h, r); g.arcTo(l + w, t + h, l, t + h, r); g.arcTo(l, t + h, l, t, r);
+    g.lineTo(l, t + h * 0.8); g.lineTo(tailToX + ox, t + h * 0.75); g.lineTo(l, t + h * 0.55);   // tail at the worker
+    g.arcTo(l, t, l + w, t, r); g.closePath();
+  };
   g.save();
-  g.fillStyle = INK; g.beginPath(); g.roundRect(x + 8, y + 10, w, h, 28); g.fill();
+  g.fillStyle = INK; trace(8, 10); g.fill();
   g.fillStyle = '#FFFDF6'; g.strokeStyle = INK; g.lineWidth = 6; g.lineJoin = 'round';
-  g.beginPath(); g.roundRect(x, y, w, h, 28); g.fill(); g.stroke();
-  // tail pointing at the worker
-  g.beginPath(); g.moveTo(x + 2, y + h * 0.55); g.lineTo(tailToX, y + h * 0.75); g.lineTo(x + 2, y + h * 0.8); g.closePath();
-  g.fill(); g.stroke();
-  g.fillStyle = '#FFFDF6'; g.fillRect(x + 1, y + h * 0.57, 8, h * 0.22);
+  trace(0, 0); g.fill(); g.stroke();
   g.restore();
 }
 

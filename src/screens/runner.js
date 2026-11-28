@@ -301,6 +301,9 @@ export function createRunner(s, mode) {
       drawDisplayText(g, `DEV · ${game.id} · x${speed.toFixed(2)}`, 60, 52, { size: 28, align: 'left' });
       return;
     }
+    // Dark plates keep the cups and clock readable over whatever the game draws up there.
+    g.fillStyle = 'rgba(26,26,26,0.55)';
+    g.beginPath(); g.roundRect(22, 32, 158, 60, 20); g.roundRect(W - 218, 32, 184, 88, 20); g.fill();
     drawCoffees(g, 100, 62, s.coffees, { scale: 0.7, spacing: 70 });
     drawDisplayText(g, clockLabel(s.clock), W - 50, 60, { size: 36, align: 'right' });
     drawDisplayText(g, lab ? 'LAB' : `${s.gameIndex + 1}/${GAMES_PER_DAY}`, W - 50, 100, { size: 24, align: 'right' });

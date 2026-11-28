@@ -4,7 +4,7 @@
 // enough unwatched time to win. A "?" bubble warns shortly before every real look.
 
 const SLICE = { x: 512, y: 424 };
-const HAND = { from: 622, to: 468 };   // y of the fingertips at the start and when they reach the slice
+const HAND = { from: 590, to: 468 };   // y of the fingertips at the start and when they reach the slice
 const REACH = 0.35;                    // share of the timer you must spend holding
 const WARN = 0.25;                     // s of "?" before a look
 const GRACE = 0.15;                    // s of holding under someone's eyes before you're caught
@@ -148,13 +148,13 @@ export default {
         if (phase === 'play' && lookNow()) {                    // red edges while someone is watching
           g.save(); g.strokeStyle = 'rgba(255,75,62,0.75)'; g.lineWidth = 26; g.strokeRect(0, 0, width, height); g.restore();
         }
-        if (phase === 'fail') text.drawDisplayText(g, 'CAUGHT!', 512, 150, { size: 130, fill: '#FF4B3E', rot: -0.07, scale: ease.outBack(clamp(endT / 0.2, 0, 1)), shadow: 8 });
+        if (phase === 'fail') text.drawDisplayText(g, 'CAUGHT!', 512, 446, { size: 130, fill: '#FF4B3E', rot: -0.07, scale: ease.outBack(clamp(endT / 0.2, 0, 1)), shadow: 8 });
 
         // Early in the day: hold anywhere (the hint sits away from the hand).
         if (phase === 'play' && !holding() && progress === 0 && difficulty < 0.3) {
           const pulse = 1 + Math.sin(t * 7) * 0.12;
-          g.save(); g.strokeStyle = '#FFFDF6'; g.lineWidth = 8; g.beginPath(); g.arc(846, 560, 56 * pulse, 0, Math.PI * 2); g.stroke(); g.restore();
-          text.drawDisplayText(g, 'HOLD', 846, 560, { size: 36, scale: pulse });
+          g.save(); g.strokeStyle = '#FFFDF6'; g.lineWidth = 8; g.beginPath(); g.arc(846, 636, 52 * pulse, 0, Math.PI * 2); g.stroke(); g.restore();
+          text.drawDisplayText(g, 'HOLD', 846, 636, { size: 36, scale: pulse });
         }
         particles.draw(g);
       },

@@ -26,7 +26,7 @@ export default {
   baseDuration: 4,
   timeoutResult: 'fail',
   background: '#FF77C8',
-  sprites: ['sticky-peel/board', ...COLOURS, 'sticky-peel/note_torn', 'ui/fx_sparkle', 'ui/fx_star'],
+  sprites: ['sticky-peel/board', ...COLOURS, 'ui/fx_sparkle', 'ui/fx_star'],
   sounds: ['note_grab', 'note_peel', 'note_tear', 'success_jingle'],
   successLines: ['No residue. No regrets.', 'Message received. And removed.', 'Smooth operator.'],
 
@@ -139,7 +139,13 @@ export default {
         if (torn) {                                                // the stub stays, the rest comes away
           const n = torn.note;
           g.save(); g.beginPath(); g.rect(n.x - 140, n.y - 20, 280, 66); g.clip(); draw(g, n.sprite, n.x, n.y, { rot: n.rot }); g.restore();
-          draw(g, 'sticky-peel/note_torn', n.x + Math.sin(endT * 50) * 8 * Math.max(0, 1 - endT * 2), torn.y + 40 + endT * 160, { rot: endT * 0.8 });
+          // The loose piece is the lower part of the same note, with a ragged top edge.
+          g.save(); g.translate(n.x + Math.sin(endT * 50) * 8 * Math.max(0, 1 - endT * 2), torn.y + 40 + endT * 160); g.rotate(endT * 0.8);
+          g.beginPath(); g.moveTo(-140, 110);
+          [-52, -22, -60, -30, -58, -20, -50, -28, -56].forEach((y, i) => g.lineTo(-130 + i * 32.5, y));
+          g.lineTo(140, 110); g.closePath(); g.clip();
+          draw(g, n.sprite, 0, -130);
+          g.restore();
           text.drawDisplayText(g, 'RIP', n.x, n.y + 150, { size: 90, fill: '#FF4B3E', rot: -0.1, scale: ease.outBack(clamp(endT / 0.2, 0, 1)) });
         }
         // Early in the day: chevrons rising above the notes show "up, fast".
@@ -147,7 +153,7 @@ export default {
           const n = notes[0], k = (t * 1.8) % 1;
           g.save(); g.strokeStyle = '#FFFDF6'; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round';
           for (let i = 0; i < 3; i++) {
-            const y = n.y + 40 - k * 90 - i * 34;
+            const y = n.y + 120 - k * 70 - i * 34;
             g.globalAlpha = 0.9 - i * 0.25 - k * 0.3;
             g.beginPath(); g.moveTo(n.x - 175, y + 22); g.lineTo(n.x - 150, y); g.lineTo(n.x - 125, y + 22); g.stroke();
           }

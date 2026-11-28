@@ -88,7 +88,6 @@ export const SPRITE_SPECS = {
   'sticky-peel/note_yellow':     { w: 240, h: 240, anchor: TC },
   'sticky-peel/note_pink':       { w: 240, h: 240, anchor: TC },
   'sticky-peel/note_blue':       { w: 240, h: 240, anchor: TC },
-  'sticky-peel/note_torn':       { w: 240, h: 140, anchor: C },
 
   // ---- Tuesday: Highlighter ----
   'highlighter/memo_page':       { w: 820, h: 600, anchor: C },

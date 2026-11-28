@@ -70,10 +70,11 @@ export default {
     function bubble(g, say, great, pop) {
       g.save(); g.translate(BUBBLE.x, BUBBLE.y); g.scale(pop, pop);
       g.fillStyle = great ? '#3DDC97' : '#FFFDF6'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 7; g.lineJoin = 'round';
-      const w = BUBBLE.w, h = BUBBLE.h;
-      g.beginPath(); g.moveTo(-w / 2 + 4, -18); g.lineTo(-w / 2 - 44, 8); g.lineTo(-w / 2 + 4, 26); g.closePath(); g.fill(); g.stroke();
-      g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 44); g.fill(); g.stroke();
-      g.fillRect(-w / 2 - 6, -13, 16, 34);                      // hide the seam between tail and bubble
+      const w = BUBBLE.w, h = BUBBLE.h, r = 44, l = -w / 2, top = -h / 2, tail = h / 2 - r;
+      g.beginPath(); g.moveTo(l + r, top);                        // box and tail as one outline: no seam
+      g.arcTo(-l, top, -l, -top, r); g.arcTo(-l, -top, l, -top, r); g.arcTo(l, -top, l, top, r);
+      g.lineTo(l, tail); g.lineTo(l - 44, 8); g.lineTo(l, -tail);
+      g.arcTo(l, top, -l, top, r); g.closePath(); g.fill(); g.stroke();
       g.restore();
       if (great) text.drawDisplayText(g, say, BUBBLE.x, BUBBLE.y, { size: 84, fill: '#FFC93C', scale: pop });
       else {
@@ -147,7 +148,7 @@ export default {
           }
         } else {
           drawCall(g, 1, 1);
-          if (phase === 'fail') text.drawDisplayText(g, reason, 512, 122, { size: 82, fill: '#FF4B3E', rot: -0.05, scale: ease.outBack(clamp(endT / 0.2, 0, 1)), shadow: 7 });
+          if (phase === 'fail') text.drawDisplayText(g, reason, 512, 94, { size: 82, fill: '#FF4B3E', rot: -0.05, scale: ease.outBack(clamp(endT / 0.2, 0, 1)), shadow: 7 });
         }
         particles.draw(g);
       },

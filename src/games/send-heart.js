@@ -5,7 +5,7 @@
 
 const WIN_C = { x: 512, y: 380 };
 const ROW = { x: 512, w: 690, h: 90, step: 96, top: 238 };   // top = centre of the first row
-const REPLY_X = 950;                 // Sam's reply pops up just right of the chat window
+const REPLY_X = 928;                 // Sam's reply pops up just right of the chat window
 const FINISH = 0.6;
 
 const PEOPLE = {

@@ -10,7 +10,7 @@ const FITS = 0.5;                              // share of the block that must b
 const ON_GRID = 0.35;                          // less than this over the calendar = sent back to the tray
 const LAND = 0.1, FINISH = 0.6;
 
-const NAMES = ['Standup', 'Sync', '1:1', 'Review', 'Retro', 'Budget', 'Demo', 'Q&A', 'Planning', 'Huddle', 'Check-in', 'Pre-meet'];
+const NAMES = ['Standup', 'Sync', '1-on-1', 'Review', 'Retro', 'Budget', 'Demo', 'Q&A', 'Planning', 'Huddle', 'Check-in', 'Pre-meet'];
 const COLOURS = ['#2E86FF', '#3DDC97', '#7B5CFF', '#FF77C8', '#FF8A1E', '#00B8C4'];
 
 export default {

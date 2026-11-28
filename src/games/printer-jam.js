@@ -128,7 +128,7 @@ export default {
           // How far it still has to go.
           for (let i = 0; i < need; i++) {
             g.fillStyle = i < swings ? '#3DDC97' : '#FFFDF6'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 5;
-            g.beginPath(); g.arc(905, 650 - i * 42, 15, 0, Math.PI * 2); g.fill(); g.stroke();
+            g.beginPath(); g.arc(950, 650 - i * 42, 15, 0, Math.PI * 2); g.fill(); g.stroke();
           }
           if (!used && difficulty < 0.3) {                          // early in the day: the zig-zag
             g.save(); g.strokeStyle = '#FFC93C'; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash([4, 22]); g.lineDashOffset = -t * 80;

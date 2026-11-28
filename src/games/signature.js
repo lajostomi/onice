@@ -60,7 +60,7 @@ export default {
     let down = false, drawing = false, last = null, at = 0;
     let moved = 0, strokeSpeed = 0, blot = null, stamped = false, flourished = false;
     const strokes = [];
-    const nib = { x: pts[0].x - 60, y: pts[0].y + 70 };
+    const nib = { x: pts[0].x - 112, y: pts[0].y + 64 };
     const particles = fx.createParticles();
     const scratch = sound.loop('pen_scratch');
 

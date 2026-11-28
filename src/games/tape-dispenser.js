@@ -132,7 +132,7 @@ export default {
           g.strokeStyle = '#FFFDF6'; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round';
           g.beginPath(); g.moveTo(372, 60 + bob); g.lineTo(398, 88 + bob); g.lineTo(424, 60 + bob); g.stroke();
         }
-        draw(g, 'tape-dispenser/dispenser', START - 72, -8);
+        draw(g, 'tape-dispenser/dispenser', START - 62, -8);
         if (phase === 'win' && endT >= 0.18) {
           const k = ease.inQuad(clamp((endT - 0.18) / 0.08, 0, 1));
           draw(g, 'tape-dispenser/sticker_fragile', -10, 118, { scale: lerp(2.6, 1.25, k), rot: -0.14, alpha: 0.4 + 0.6 * k });

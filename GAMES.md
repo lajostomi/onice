@@ -160,7 +160,7 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Success lines: "No residue. No regrets.", "Message received. And removed.", "Smooth operator."
 - Desktop note: click on a note, drag up quickly and release. You must start the flick on a note (generous area).
 - Assets: `board` 1024 × 768 top-left · `note_yellow` / `note_pink` / `note_blue` 240 × 240 top-centre (they bend from the top)
-  · `note_torn` 240 × 140 centre. *(Note text is drawn with the font.)*
+  *(Note text is drawn with the font; the ripped-off piece is cut from the note's own sprite.)*
 - **As built:** notes = `lerp(1, 3, difficulty)`, capped at `floor(1.3 × timer seconds)` (2 at speed 1.75 and above). A peel needs 80 px of
   upward travel at ≥ `lerp(500, 800)` px/s (measured over the last 0.12 s, so pausing first is fine); 150 px at lower speed tears.
 

@@ -116,7 +116,7 @@ export default {
         if (phase === 'win' && !dinged && endT >= 0.2) {
           dinged = true; sound.play('elevator_ding'); fx.shake.add(5);
           particles.burst(DOOR.mid, 140, { kind: 'star', count: 10, speed: 380, life: 0.5 });
-          for (const y of [250, 420, 590]) particles.burst(DOOR.mid, y, { kind: 'puff', count: 2, speed: 160, life: 0.4, gravity: 0, size: 0.6 });
+          for (const y of [180, 640]) particles.burst(DOOR.mid, y, { kind: 'puff', count: 2, speed: 160, life: 0.4, gravity: 0, size: 0.6 });
         }
       },
 
@@ -139,7 +139,6 @@ export default {
           draw(g, 'elevator-close/button_open', BUTTON_X + Math.sin(swapK * Math.PI) * 60, openY(), { scaleX: open.sx, scaleY: open.sy });
           text.drawDisplayText(g, 'OPEN', BUTTON_X + Math.sin(swapK * Math.PI) * 60, openY() + 94, { size: 30 });
         }
-        text.drawDisplayText(g, 'CLOSE', BUTTON_X, closeY() + 94, { size: 30, fill: '#FFC93C' });
 
         // You, in the corner of the lift.
         const face = phase === 'win' ? 'ui/worker_happy' : phase === 'fail' ? 'ui/worker_sad' : 'ui/worker_idle';
@@ -161,6 +160,7 @@ export default {
           g.save(); g.strokeStyle = '#FFFDF6'; g.lineWidth = 8; g.beginPath(); g.arc(BUTTON_X, closeY(), 92 * pulse, 0, Math.PI * 2); g.stroke(); g.restore();
           text.drawDisplayText(g, 'TAP TAP!', BUTTON_X - 10, closeY() - 140, { size: 38, rot: -0.1, scale: pulse });
         }
+        text.drawDisplayText(g, 'CLOSE', BUTTON_X, closeY() + 94, { size: 30, fill: '#FFC93C' });   // over the ring
         particles.draw(g);
       },
 
