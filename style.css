@@ -28,33 +28,54 @@ canvas {
 }
 
 /* ---------- Portrait: "Rotate your iPad" ---------- */
+/* This screen is plain HTML, so it loads the pixel look's font and colours itself. */
+@font-face {
+  font-family: "Rotate Pixel";
+  src: url("./assets/styles/pixel/Jersey10-Regular.ttf");
+}
+
 #rotate {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: #FFC93C;
-  color: #1A1A1A;
-  font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+  box-sizing: border-box;
+  /* the same big checker as the game's flat backgrounds */
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.16) 0 25%, transparent 0 50%) 0 0 / 96px 96px, #FFD810;
+  border: 10px solid #7B2FD6;
+  color: #181040;
+  font-family: "Rotate Pixel", "Trebuchet MS", system-ui, sans-serif;
   text-align: center;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 8px;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  gap: 2vmin;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+           max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 }
+#rotate svg { width: 52vmin; height: 52vmin; max-width: 420px; max-height: 420px; }
+/* Sizes follow the screen width, so the headline always fits on one line. */
 #rotate p {
   margin: 0;
-  font-size: 36px;
-  font-weight: 900;
-  transform: rotate(-2deg);
+  font-size: min(12vmin, 96px);
+  line-height: 1;
+  white-space: nowrap;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.14em #181040;
+  paint-order: stroke fill;        /* outline behind the letters, like the in-game text */
+  transform: rotate(-3deg);
 }
-#rotate small { font-size: 18px; }
-#rotate svg { animation: tilt 1.6s ease-in-out infinite; }
+#rotate small { font-size: min(6vmin, 40px); line-height: 1.1; }
 
-@keyframes tilt {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-90deg); }
+/* Portrait → landscape, a pause to read it, then back. */
+#rotate .tablet { transform-origin: 110px 106px; animation: turn 2.2s ease-in-out infinite; }
+@keyframes turn {
+  0%, 15%   { transform: rotate(0deg); }
+  50%, 80%  { transform: rotate(90deg); }
+  100%      { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rotate .tablet { animation: none; transform: rotate(90deg); }
 }
 
 @media (orientation: portrait) {

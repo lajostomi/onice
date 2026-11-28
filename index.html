@@ -19,11 +19,17 @@
 
   <!-- Shown by CSS only when the device is in portrait. -->
   <div id="rotate" role="alert">
-    <svg viewBox="0 0 200 200" width="180" height="180" aria-hidden="true">
-      <g fill="#FFFDF6" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="62" y="20" width="76" height="110" rx="10" transform="rotate(-8 100 75)"/>
-        <path d="M40 160 q60 40 120 0" fill="none"/>
-        <path d="M150 150 l12 14 l-18 4" fill="none"/>
+    <svg viewBox="0 0 220 220" aria-hidden="true">
+      <g stroke="#181040" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Only the tablet turns; the arrow stays put and shows the way. -->
+        <g class="tablet">
+          <rect x="62" y="38" width="96" height="136" rx="16" fill="#7A52CC"/>
+          <rect x="74" y="55" width="72" height="102" rx="4" fill="#8FD0FF"/>
+          <circle cx="110" cy="46.5" r="3" fill="#181040" stroke="none"/>
+          <path d="M84 84 L104 66 M84 104 L112 79" stroke="#FFFFFF" fill="none"/>
+        </g>
+        <path d="M190 134 Q180 188 126 202" fill="none" stroke-width="8"/>
+        <path d="M138 188 L122 203 L142 212" fill="none" stroke-width="8"/>
       </g>
     </svg>
     <p>Rotate your iPad</p>
