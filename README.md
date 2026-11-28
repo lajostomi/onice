@@ -31,6 +31,32 @@ The game's look is the `pixel` style in `assets/styles/pixel/`; `?art=original` 
 <http://localhost:8000/?dev&lab> loops three test games, and `&art=<folder>` applies another style from `assets/styles/`.
 How to make one: [assets/styles/README.md](assets/styles/README.md).
 
+## Offline and publishing
+After changing any game file, rebuild the offline list **before publishing**:
+
+```
+node tools/make-sw.mjs
+```
+
+The offline cache is off on `localhost` (add `?sw` to try it). On the published site, an updated version downloads in the
+background and appears the next time the game is opened.
+
+## iPad checklist
+Test on the real device, from the published (HTTPS) address:
+
+1. Safari → Share → **Add to Home Screen**. The icon is the ON switch, the name OnIce.
+2. Open it from the Home Screen: full screen, no browser bars. Upright shows the rotate screen; landscape shows the game.
+3. Sound plays after the first tap (check the iPad isn't in silent mode and the volume is up).
+4. No scrolling, zooming, text selection or long-press menu anywhere, even with fast repeated taps and two fingers.
+5. Nothing important sits under the home indicator or the rounded corners.
+6. Badge reader: allow the camera, cover the lens with your card. Note where the lens is and whether it triggers; also try
+   in a dim room, and refusing permission.
+7. Microphone: blow in **Dust the Keyboard**. Does sound output change when the mic turns on?
+8. Every game once with a finger: is anything important hidden under your hand? Too small? Too fast on Friday?
+9. Listen to the mix: is anything harsh or too quiet? Is the win jingle the nicest sound?
+10. Smoothness: any stutter in transitions, Payday's money, or Dust the Keyboard?
+11. Switch to aeroplane mode, close the app fully and reopen it: it should still work.
+
 ## Dev mode
 
 Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click to expand):

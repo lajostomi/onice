@@ -78,6 +78,10 @@ window.addEventListener('keydown', (e) => {
   screen.onKey?.(e.key);
 });
 window.addEventListener('keyup', (e) => screen.onKeyUp?.(e.key));
+// Some iOS versions only start audio when the finger LIFTS, so unlock then as well.
+window.addEventListener('pointerup', () => sound.unlock());
+// No long-press / right-click menu and no pinch zoom (Safari ignores the viewport setting for pinches).
+for (const type of ['contextmenu', 'gesturestart', 'gesturechange', 'dblclick']) window.addEventListener(type, (e) => { if (!e.target.closest?.('#devmenu')) e.preventDefault(); });
 // A key released while the window is in the background never reports it, so let go on blur.
 window.addEventListener('blur', () => screen.onKeyUp?.(' '));
 
@@ -116,3 +120,10 @@ setScreen(dev.styleSheet ? createStyleSheet() : createTitle());
 if (dev.styleLab) startStyleLab();
 loadSprites(spritesFor(ALL_GAMES));     // game art, so START is instant
 sound.preload(sound.names());           // optional override files
+
+// ---- Offline support (the installed Home Screen app) ----
+// Off on localhost, so a reload always shows your latest changes; add ?sw to try it there.
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+if ('serviceWorker' in navigator && window.isSecureContext && (!local || new URLSearchParams(location.search).has('sw'))) {
+  navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('[offline] not available:', err.message));
+}

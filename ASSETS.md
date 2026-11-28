@@ -87,11 +87,13 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 - `fx_puff` is tinted white; make it a soft cloud shape.
 
 ### App icons — `assets/icons/`
+Made from the logo's switch by `node tools/make-icons.mjs`.
+
 | File | Size (px) | Notes | Status |
 |---|---|---|---|
-| `icon-180.png` | 180 × 180 | Apple touch icon (no transparency) | not made yet |
-| `icon-192.png` | 192 × 192 | Manifest icon | not made yet |
-| `icon-512.png` | 512 × 512 | Manifest icon | not made yet |
+| `icon-180.png` | 180 × 180 | Apple touch icon (no transparency) | 🤖 |
+| `icon-192.png` | 192 × 192 | Manifest icon | 🤖 |
+| `icon-512.png` | 512 × 512 | Manifest icon | 🤖 |
 
 ---
 

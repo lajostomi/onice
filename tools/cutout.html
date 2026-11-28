@@ -8,7 +8,7 @@
 <pre id="out"></pre>
 <script type="module">
 const INK = '#181040';      // the pixel style's outline colour
-const SCALE = 3;            // output pixels per logical sprite pixel
+const SCALE = 2;            // output pixels per logical sprite pixel (as in ASSETS.md)
 const OUTLINE = 5;          // outline thickness in logical px (about two chunky pixels)
 
 // One entry per sprite to make. Boxes given as [x, y, width, height] are fractions of the photo (0 to 1).
@@ -21,7 +21,7 @@ const OUTLINE = 5;          // outline thickness in logical px (about two chunky
 //   stretch  [x, y] to make a shape chunkier or fit its box;  turn: true rotates it half a turn
 //   behind   fills see-through holes (a doorway, a porthole)
 //   extra    draws on the photo before it is shrunk
-//   scale    output pixels per sprite pixel (default 3; small for pictures shown outside the canvas)
+//   scale    output pixels per sprite pixel (default 2; small for pictures shown outside the canvas)
 //   slices   [photo box, sprite box] pairs to place parts exactly (sprite boxes in sprite pixels)
 //   window   [x, y, width, height] in sprite pixels: cut a see-through opening (the coffee shows through)
 //   round    cuts a circle (profile pictures) on this colour;  tile: true makes a rounded rectangle
