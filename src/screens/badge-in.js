@@ -17,6 +17,7 @@ const READER = { x: 512, y: 375, scale: 1.3 };
 const LIGHT_Y = READER.y - 70 * READER.scale;    // the lights sit in the reader's dark window
 const LEAVE_AFTER = 1.1;                          // s of "Access granted" before moving on
 const FALLBACK_AFTER = 1.8;                       // s of reading why the camera failed
+const CALIBRATE = new URLSearchParams(location.search).has('calibrate');
 const HINT_AFTER = 10;                            // s of watching before suggesting the button
 
 export function createBadgeIn() {
@@ -111,6 +112,11 @@ export function createBadgeIn() {
       particles.draw(g);
       if (!done) drawBodyText(g, 'Only brightness is measured. Nothing is shown, saved or sent.', W / 2, 738, { align: 'center', size: 20, weight: 500 });
 
+      // Hidden tuning aid: add ?calibrate to the address to see what the camera measures.
+      if (CALIBRATE && reading) {
+        drawBodyText(g, `${reading.phase} · light ${reading.light.toFixed(0)} · room ${reading.baseline.toFixed(0)} · covered below ${reading.threshold.toFixed(0)}`,
+          W / 2, 190, { align: 'center', size: 24 });
+      }
       shake.restore(g);
     },
   };

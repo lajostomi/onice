@@ -31,6 +31,12 @@ export function watchCamera({ onCovered, onError }) {
     stream = video = null;
   }
 
+  function setBaseline(value) {
+    state.baseline = value;
+    state.threshold = Math.min(DARK_MAX, value * DARK_SHARE);
+    state.phase = value < TOO_DIM ? 'too-dim' : 'watching';
+  }
+
   async function start() {
     if (!cameraSupported()) throw new Error('camera not available');
     const got = await navigator.mediaDevices.getUserMedia({
@@ -65,11 +71,12 @@ export function watchCamera({ onCovered, onError }) {
       if (state.phase === 'warming') {
         if (age >= WARM_UP) samples.push(state.light);
         if (age < WARM_UP + BASELINE || !samples.length) return;
-        state.baseline = samples.reduce((a, b) => a + b, 0) / samples.length;
-        state.threshold = Math.min(DARK_MAX, state.baseline * DARK_SHARE);
-        state.phase = state.baseline < TOO_DIM ? 'too-dim' : 'watching';
+        setBaseline(samples.reduce((a, b) => a + b, 0) / samples.length);
         return;
       }
+      // Real cameras often start dark and brighten over a second or two, so the room's brightness keeps
+      // following the picture UPWARDS. It never follows it down: that would be the card.
+      if (state.light > state.baseline) setBaseline(state.baseline + (state.light - state.baseline) * 0.5);
       if (state.phase !== 'watching') return;
       if (state.light >= state.threshold) { coveredSince = null; state.held = 0; return; }
       coveredSince ??= now;

@@ -85,7 +85,8 @@ wobble).
 - Only the average brightness of a 32 × 24 copy is measured; nothing is shown, saved or sent.
 - The camera needs `localhost` or HTTPS. On the iPad over Wi-Fi (`http://192.168…`) only the manual button works.
 - Test it on this computer: <http://localhost:8000/?dev>, open **Badge reader** in the DEV panel. Tuning values are at
-  the top of `src/engine/camera.js`.
+  the top of `src/engine/camera.js`. Add `calibrate` to the address (<http://localhost:8000/?calibrate>) to see the
+  live numbers on the badge screen.
 - The screen doesn't show where the lens is: the printed badge reader mounted on the iPad does. Leave a hole over the
   lens, so it sees the room until a card covers it.
 
