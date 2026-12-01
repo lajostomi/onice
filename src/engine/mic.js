@@ -7,10 +7,14 @@
 import { sound } from './sound.js';
 
 // Tuned 2026-12-01 for the iPad, whose microphone is very quiet with auto gain switched off: blowing hard
-// barely registered with the old values (0.16 / 0.015 / 1.5), and 3× was still too little, so it is now 10×.
-const FULL = 0.016;         // loudness above the room noise that counts as blowing as hard as possible
-const MARGIN = 0.0015;      // ignored: small noises just above the room noise
-const ROOM = 1.25;          // anything under 1.25 × the room noise is the room, not blowing
+// barely registered with the old values (0.16 / 0.015 / 1.5). 3× and 10× were still too little, so it is now
+// about 25×, and the filter lets more of the breath through (see LOWPASS).
+const FULL = 0.006;         // loudness above the room noise that counts as blowing as hard as possible
+const MARGIN = 0.0008;      // ignored: small noises just above the room noise
+const ROOM = 1.2;           // anything under 1.2 × the room noise is the room, not blowing
+// Only the low part of the sound is measured, so the game's own beeps are mostly ignored. It was 500 Hz, but
+// the iPad already filters out much of the low rumble of breath, so the cut is higher now.
+const LOWPASS = 2000;       // Hz
 
 let status = 'unasked';     // 'unasked' | 'on' | 'off'
 
@@ -70,8 +74,7 @@ export const mic = {
         if (stopped) { stopTracks(s); return; }
         stream = s;
         source = context.createMediaStreamSource(s);
-        // Blowing on a microphone is mostly a low rumble; filtering the rest out ignores the game's own beeps.
-        const lowpass = context.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = 500;
+        const lowpass = context.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = LOWPASS;
         analyser = context.createAnalyser(); analyser.fftSize = 1024;
         data = new Float32Array(analyser.fftSize);
         source.connect(lowpass).connect(analyser);

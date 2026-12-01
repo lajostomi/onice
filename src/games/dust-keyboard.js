@@ -9,7 +9,7 @@ const GOAL = 0.9;                  // share of crumbs to remove
 const STICKY = 1.7;                // grip of a sticky crumb (normal ones: 0.35 … 1)
 const BRUSH = 105;                 // px radius cleared by a rubbing finger
 const RUB_PX = 45;                 // px of rubbing that wears away 1.0 grip
-const BLOW_MIN = 0.12;             // mic level below this is ignored
+const BLOW_MIN = 0.1;              // mic level below this is ignored (just above a quiet room's flicker)
 const FINISH = 0.6;
 const RAINBOW = ['#FF4B3E', '#FF8A1E', '#FFC93C', '#3DDC97', '#2E86FF', '#7B5CFF', '#FF77C8'];
 
@@ -34,7 +34,7 @@ export default {
     // ---- Difficulty: more crumbs, sticky ones late in the day ----
     const count = Math.round(lerp(40, 70, difficulty));
     const presses = Math.min(Math.round(lerp(5, 8, difficulty)), Math.floor(duration * 3.2));   // Space presses to clear all
-    const blowTime = duration * 0.4;                                                          // s of full blowing to clear all
+    const blowTime = duration * 0.3;                                                          // s of full blowing to clear all
     const crumbs = Array.from({ length: count }, (_, i) => {
       const sticky = difficulty > 0.6 && i < count * 0.16;
       return {
@@ -133,8 +133,9 @@ export default {
           const level = ear.level();
           if (level > BLOW_MIN) {
             blow = level; touched = true;
-            // Crumbs shiver and the ones with the least grip leave first.
-            for (const c of crumbs) if (!c.gone) { c.x = clamp(c.x + (Math.random() - 0.3) * level * 5, AREA.left, AREA.right); wear(c, (STICKY / blowTime) * level * dt); }
+            // Crumbs shiver and the ones with the least grip leave first. The square root makes a
+            // half-strength blow already do ~70 % of the work, so it never feels like nothing happens.
+            for (const c of crumbs) if (!c.gone) { c.x = clamp(c.x + (Math.random() - 0.3) * level * 5, AREA.left, AREA.right); wear(c, (STICKY / blowTime) * Math.sqrt(level) * dt); }
             check();
           }
         }
