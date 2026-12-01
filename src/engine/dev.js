@@ -1,5 +1,5 @@
 // Shared dev-mode flags. ?dev turns on the dev menu; ?dev=style opens the style sheet instead.
-// ?dev&lab starts the Style Lab straight away. Extra test-only URL params: ?ts=4 (run the game 4× faster), ?seed=123 (replay a day).
+// ?dev&lab starts the Style Lab straight away. ?dev&blow opens the Blow Lab (microphone tuning, screens/blow-lab.js). Extra test-only URL params: ?ts=4 (run the game 4× faster), ?seed=123 (replay a day).
 
 import { loadValue, saveValue } from './storage.js';
 
@@ -10,6 +10,7 @@ export const dev = {
   enabled: on,
   styleSheet: params.get('dev') === 'style',
   styleLab: on && params.has('lab'),
+  blowLab: on && params.has('blow'),
   speedOverride: null,          // null = use the day's speed formula
   difficultyOverride: null,     // null = 0.5 in single-game mode, the day's formula in a real day
   infiniteCoffee: false,

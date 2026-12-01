@@ -454,7 +454,7 @@ It still shows up earlier in the day as a normal game.
 - Desktop note: **all three work at once**, so the mic is never required: blow, drag back and forth over the keys, or mash Space.
 - Mic behaviour: on starting the game (the first press of START) a card asks "Use the microphone?" with **Allow** and **No thanks**, so the
   browser prompt never appears in the middle of a timer. Only loudness is measured; nothing is recorded, stored or sent. Without permission or HTTPS the game simply
-  shows the fallback. Games call `api.mic.listen()` for a level (0–1) and never touch the browser themselves. A dev readout shows the live level for tuning.
+  shows the fallback. Games call `api.mic.listen()` for a level (0–1) and never touch the browser themselves. A dev readout shows the live level for tuning, and the Blow Lab (`?dev&blow`) tunes every microphone setting live on the device.
 - Assets: `keyboard` 880 × 400 centre · `crumb_a` / `crumb_b` / `crumb_c` 48 × 48 centre. *(Wind streaks and the key lights are drawn by the game.)*
 - **As built:** 40 → 70 crumbs; sticky ones (pink dot) are the first 16 % above difficulty 0.6. Space clears all crumbs in 5 → 8 presses
   (never more than 3.2 per second of timer). Full-strength blowing needs 40 % of the timer. Rubbing clears a 105 px brush.

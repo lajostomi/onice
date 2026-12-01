@@ -13,6 +13,7 @@ import { createTitle } from './screens/title.js';
 import { createCornerMenu } from './screens/corner-menu.js';
 import { createStyleSheet } from './screens/style-sheet.js';
 import { createDevMenu } from './screens/dev-menu.js';
+import { createBlowLab } from './screens/blow-lab.js';
 import { startStyleLab } from './screens/runner.js';
 import { ALL_GAMES, spritesFor } from './games/registry.js';
 
@@ -138,6 +139,7 @@ await Promise.all([loadFonts(), loadSprites(shared)]);
 if (dev.enabled) createDevMenu();
 setScreen(dev.styleSheet ? createStyleSheet() : createTitle());
 if (dev.styleLab) startStyleLab();
+if (dev.blowLab) createBlowLab();
 loadSprites(spritesFor(ALL_GAMES));     // game art, so START is instant
 sound.preload([...sound.names(), ...sound.musicNames()]);   // optional override files
 

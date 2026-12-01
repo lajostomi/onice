@@ -9,7 +9,6 @@ const GOAL = 0.9;                  // share of crumbs to remove
 const STICKY = 1.7;                // grip of a sticky crumb (normal ones: 0.35 … 1)
 const BRUSH = 105;                 // px radius cleared by a rubbing finger
 const RUB_PX = 45;                 // px of rubbing that wears away 1.0 grip
-const BLOW_MIN = 0.1;              // mic level below this is ignored (just above a quiet room's flicker)
 const FINISH = 0.6;
 const RAINBOW = ['#FF4B3E', '#FF8A1E', '#FFC93C', '#3DDC97', '#2E86FF', '#7B5CFF', '#FF77C8'];
 
@@ -47,6 +46,7 @@ export default {
 
     // ---- State ----
     let phase = 'play', t = 0, endT = 0;
+    let lastLevel = 0;
     let removed = 0, blow = 0, gust = 0, last = null, scatterWait = 0, clattered = false, touched = false;
     const particles = fx.createParticles();
     const thump = fx.createSquash();
@@ -122,6 +122,8 @@ export default {
       // for tests / the dev tools
       get cleared() { return removed / count; },
       get micLive() { return ear.live; },
+      /** For the Blow Lab: what the microphone hears right now. */
+      get micReadout() { return { live: ear.live, level: lastLevel, min: ear.min, ...ear.raw() }; },
       get left() { return crumbs.filter((c) => !c.gone).map((c) => ({ x: c.x, y: c.y })); },
 
       update(dt) {
@@ -130,8 +132,8 @@ export default {
         gust = Math.max(0, gust - dt * 5);
         blow = 0;
         if (phase === 'play' && api.timeLeft() > 0) {
-          const level = ear.level();
-          if (level > BLOW_MIN) {
+          const level = ear.level(); lastLevel = level;
+          if (level > ear.min) {                                    // the cut-off is a mic setting (Blow Lab)
             blow = level; touched = true;
             // Crumbs shiver and the ones with the least grip leave first. The square root makes a
             // half-strength blow already do ~70 % of the work, so it never feels like nothing happens.

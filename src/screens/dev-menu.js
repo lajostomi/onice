@@ -33,6 +33,7 @@ export function createDevMenu() {
     <label><input type="checkbox" id="dv-trail"> pointer trail</label>
     <label><input type="checkbox" id="dv-badge"> skip badge-in</label>
     <div class="row"><button id="dv-mic">Test mic</button><b id="dv-mic-v">off</b></div>
+    <div class="row"><button id="dv-blowlab">Blow Lab</button><span>tune blowing</span></div>
     <div class="row"><button id="dv-title">Title screen</button><button id="dv-payday">Payday</button></div>
     <div class="row"><button id="dv-badge-screen">Badge reader</button><button id="dv-days">Day select</button></div>
     <small>Keys: N next · W win · F fail</small>`;
@@ -78,6 +79,8 @@ export function createDevMenu() {
       $('dv-mic-v').textContent = `${level.toFixed(2)} (${rms.toFixed(3)} / room ${floor.toFixed(3)})`;
     }, 100);
   };
+  // The Blow Lab needs a fresh page (its panel and microphone start from a tap there).
+  $('dv-blowlab').onclick = () => { const url = new URL(location.href); url.searchParams.set('blow', ''); location.href = url.href; };
   $('dv-title').onclick = () => { goToTitle(); blur(); };
   $('dv-payday').onclick = () => { nav.go(createPayday()); blur(); };
   $('dv-badge-screen').onclick = () => { nav.go(createBadgeIn()); blur(); };

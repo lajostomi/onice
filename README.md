@@ -121,6 +121,11 @@ Friday's 15th game is always Turn the Clock.
 - Rubbing the keys or mashing **Space** always works too.
 - It needs `localhost` or HTTPS, so on the iPad over Wi-Fi it is unavailable until the game is published.
 - In `?dev`, **Test mic** grants permission and shows the live level (and the room noise) for tuning.
+- **Blow Lab** (`?dev&blow`, or the button in the DEV panel): Dust the Keyboard on a loop with a big touch panel. Tap
+  TAP TO START, blow, and watch the meter (green = counts as blowing, red mark = the cut-off). The − / + buttons change the
+  sensitivity, filter and browser clean-up filters while you play. The values are saved on that device, and the panel shows
+  them as one "Send this" line so they can become the defaults in `src/engine/mic.js`. Online:
+  <https://lajostomi.github.io/onice/?dev&blow>. Note that Safari and the Home Screen app keep separate saved values.
   Starting a day from the DEV panel does not ask by itself.
 
 ## Dev pages
