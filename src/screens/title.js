@@ -77,18 +77,20 @@ function createWelcome() {
 
 function createMenu() {
   const next = getUnlockedDay(), weekDone = isDayDone(5);
-  // Story mode plays the week in order. The line under it says where it will start.
+  // Story mode plays the week in order. The line above it says where it will start. STORY MODE lines up with
+  // the worker's torso, like CLOCK IN on the screen before, so the main button doesn't jump; the line goes above
+  // it because below there's only room for DAY PICKER.
   const day = weekDone ? 1 : next;
   const hint = weekDone ? 'Week complete. Start again on Monday.'
     : day === 1 ? 'Monday to Friday, in order.' : `Continue on ${DAY_NAMES[day - 1]}.`;
   const play = () => { sound.play('ui_start'); startDay(day); };
   const buttons = createButtons([
-    { label: 'STORY MODE', x: MAIN_X, y: 480, w: 520, h: 112, size: 46, run: play },
-    { label: 'DAY PICKER', x: MAIN_X, y: 640, w: 340, h: 80, size: 34, quiet: true, run: () => nav.go(createDaySelect()) },
+    { label: 'STORY MODE', x: MAIN_X, y: 565, w: 520, h: 112, size: 46, run: play },
+    { label: 'DAY PICKER', x: MAIN_X, y: 682, w: 340, h: 80, size: 34, quiet: true, run: () => nav.go(createDaySelect()) },
   ]);
   return homeScreen({
     buttons,
     onKey(key) { if (key === ' ' || key === 'Enter') play(); },
-    drawExtra(g) { drawDisplayText(g, hint, MAIN_X, 568, { size: 28 }); },
+    drawExtra(g) { drawDisplayText(g, hint, MAIN_X, 482, { size: 28 }); },
   });
 }
