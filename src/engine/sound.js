@@ -7,6 +7,7 @@
 
 import { loadValue, saveValue } from './storage.js';
 import { queued } from './load-queue.js';
+import { BARS, TEMPO } from '../data/theme-song.js';
 
 let ctx = null;
 let master = null;          // master volume (user setting)
@@ -403,6 +404,42 @@ const LOOPS = {
     };
   },
 
+  // The title theme (the notes are in data/theme-song.js): a music-box melody over soft chords.
+  // `ahead` is how far in advance notes are scheduled, in seconds.
+  title_theme: (out, params) => {
+    const step = 60 / TEMPO / 2, ahead = params.ahead ?? 0.4;
+    const freq = (name) => note({ C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[name[0]] + (Number(name[1]) - 4) * 12);
+    let count = 0, next = ctx.currentTime + 0.1;
+    function eighth(i, t) {
+      const bar = BARS[Math.floor(i / 8) % BARS.length], n = i % 8;
+      if (n === 0) {                                               // the chord swells in under the bar
+        bar.chord.forEach((c) => tone(out, { type: 'sine', f: freq(c), t, dur: step * 8.4, vol: 0.07, a: 0.25 }));
+        tone(out, { type: 'triangle', f: freq(bar.bass), t, dur: step * 3.6, vol: 0.22, a: 0.02 });
+      }
+      if (n === 4) tone(out, { type: 'triangle', f: freq(bar.bass) * 1.5, t, dur: step * 3, vol: 0.16, a: 0.02 });
+      if (n % 2 === 1) {                                           // gentle plucks between the beats
+        const c = bar.chord[[0, 1, 2, 1][(n - 1) / 2]];
+        tone(out, { type: 'triangle', f: freq(c) * 2, t, dur: step * 0.9, vol: 0.07, lp: 2400 });
+      }
+      if (n % 2 === 0 && Math.floor(i / 8) % BARS.length >= 8) noise(out, { t: t + step, dur: 0.05, vol: 0.025, ftype: 'highpass', f: 7000 });
+      const m = bar.tune[n];
+      if (m !== '-') {
+        let hold = 1;
+        while (bar.tune[n + hold] === '-') hold++;
+        const dur = step * hold + 0.25;
+        tone(out, { type: 'sine', f: freq(m), t, dur, vol: 0.24, a: 0.008 });
+        tone(out, { type: 'sine', f: freq(m) * 3, t, dur: dur * 0.35, vol: 0.03, a: 0.004 });     // the music-box glint
+      }
+    }
+    function schedule() {
+      if (next < ctx.currentTime) next = ctx.currentTime + 0.05;   // after a stall, carry on from now
+      while (next < ctx.currentTime + ahead) { eighth(count++, next - ctx.currentTime); next += step; }
+    }
+    schedule();
+    const timer = setInterval(schedule, 60);
+    return { set() {}, stop() { clearInterval(timer); } };
+  },
+
   marker_squeak: friction({ base: 1900, span: 1500, q: 7, vol: 0.5 }),
   pen_scratch: friction({ base: 3200, span: 2600, q: 2, vol: 0.34, grain: 31 }),
   tape_pull: friction({ base: 900, span: 2200, q: 3.5, vol: 0.75, grain: 55 }),
@@ -505,6 +542,9 @@ const MIX = {
   upload_tick: 4, note_grab: 4, paper_creak: 4, fail_buzz: 1.53,
 };
 
+// Music goes straight to the volume setting, so it stays audible while the settings panel is open.
+const MUSIC = new Set(['title_theme']);
+
 // ---------- Public API ----------
 export const sound = {
   /** Call on the first pointerdown. iOS only lets audio start after a user gesture. */
@@ -533,6 +573,7 @@ export const sound = {
   },
 
   names() { return Object.keys(RECIPES); },
+  musicNames() { return [...MUSIC]; },
   loopNames() { return Object.keys(LOOPS); },
   hasOverride(name) { return overrides.has(name); },
 
@@ -589,12 +630,18 @@ export const sound = {
     if (!c || !LOOPS[name]) return noop;
     if (c.state !== 'running') c.resume();
     const out = c.createGain();
+    const music = MUSIC.has(name);
     out.gain.value = MIX[name] ?? 1;
-    out.connect(gameBus);
-    const handle = LOOPS[name](out, params);
+    out.connect(music ? master : gameBus);
+    let handle;
+    if (music && overrides.has(name)) {                  // a recording in assets/sounds/ replaces the tune
+      const src = c.createBufferSource();
+      src.buffer = overrides.get(name); src.loop = true; src.connect(out); src.start();
+      handle = { set() {}, stop: () => src.stop(c.currentTime + 0.8) };
+    } else handle = LOOPS[name](out, params);
     return {
       set: (p) => handle.set(p),
-      stop: () => { handle.stop(); out.gain.setTargetAtTime(0, c.currentTime, 0.03); },
+      stop: () => { handle.stop(); out.gain.setTargetAtTime(0, c.currentTime, music ? 0.15 : 0.03); },
     };
   },
 };

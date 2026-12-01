@@ -30,6 +30,7 @@ function homeScreen({ buttons, onKey, drawExtra }) {
   return {
     background: '#FFC93C',
     isHome: true,                  // the corner menu has no "quit to title" here
+    music: true,
     onDown(p) { if (!buttons.down(p)) squash.hit(0.6); },
     onUp(p) { buttons.up(p); },
     onKey,

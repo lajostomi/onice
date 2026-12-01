@@ -57,6 +57,7 @@ export function createBadgeIn() {
 
   return {
     background: '#5CCBFF',
+    music: true,
     enter() {
       camera = watchCamera({
         onCovered: grant,

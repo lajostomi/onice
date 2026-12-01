@@ -66,6 +66,7 @@ export function createDaySelect() {
 
   return {
     background: '#FFC93C',
+    music: true,
     enter() { sound.play('ui_start'); },
     onDown(p) { if (!buttons.down(p)) pressed = cardAt(p) ?? null; },
     onUp(p) {

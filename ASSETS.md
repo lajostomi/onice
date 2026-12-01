@@ -411,6 +411,7 @@ Small text uses the system sans (Trebuchet MS / Helvetica / Arial); nothing to d
 | `pay_tap` | Payday: each tap on the envelope, rising |
 | `pay_burst` | Payday: the envelope bursts and coins rain. Tossing money reuses `coin_shower` |
 | `interstitial_beat` 🔁 | Simple beat, tempo follows speed |
+| `title_theme` 🔁 | Theme tune on the title, badge and day picker screens (notes in `src/data/theme-song.js`). A `title_theme.mp3` / `.wav` file replaces it |
 | `fx_sparkle` | Glitter on win |
 | `stamp_thunk` | Rubber stamp |
 

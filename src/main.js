@@ -57,7 +57,14 @@ const loading = {
   },
 };
 let screen = loading;
+// The theme plays on screens marked `music: true` and carries on from one to the next without restarting.
+let music = null;
+function setMusic(wanted) {
+  if (wanted && !music) music = sound.loop('title_theme');
+  else if (!wanted && music) { music.stop(); music = null; }
+}
 function setScreen(next) {
+  setMusic(!!next.music);
   menu.close(false);
   screen.destroy?.();
   screen = next;
@@ -132,7 +139,7 @@ if (dev.enabled) createDevMenu();
 setScreen(dev.styleSheet ? createStyleSheet() : createTitle());
 if (dev.styleLab) startStyleLab();
 loadSprites(spritesFor(ALL_GAMES));     // game art, so START is instant
-sound.preload(sound.names());           // optional override files
+sound.preload([...sound.names(), ...sound.musicNames()]);   // optional override files
 
 // ---- Offline support (the installed Home Screen app) ----
 // Off on localhost, so a reload always shows your latest changes; add ?sw to try it there.
