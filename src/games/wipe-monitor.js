@@ -97,18 +97,25 @@ export default {
     }
 
     // ---- Rubbing ----
+    // The brush shape, worked out once: which mask cells around the centre it touches, and how hard.
+    // (Working out ~1000 distances per stamp, hundreds of times per rub, made fast rubbing stutter on tablets.)
+    const brush = [];
+    {
+      const rc = Math.ceil(BRUSH_R / CELL);
+      for (let dj = -rc; dj <= rc; dj++) for (let di = -rc; di <= rc; di++) {
+        const d = Math.hypot(di * CELL, dj * CELL);
+        if (d < BRUSH_R) brush.push(di, dj, Math.min(1, (1 - d / BRUSH_R) * 4));   // full strength in the middle, soft edge
+      }
+    }
+
     function stamp(px, py, dist) {
-      const rc = BRUSH_R / CELL;
-      const i0 = Math.max(0, Math.floor(px / CELL - rc)), i1 = Math.min(MW - 1, Math.ceil(px / CELL + rc));
-      const j0 = Math.max(0, Math.floor(py / CELL - rc)), j1 = Math.min(MH - 1, Math.ceil(py / CELL + rc));
-      for (let j = j0; j <= j1; j++) {
-        for (let i = i0; i <= i1; i++) {
-          const d = Math.hypot((i + 0.5) * CELL - px, (j + 0.5) * CELL - py);
-          if (d >= BRUSH_R) continue;
-          const w = Math.min(1, (1 - d / BRUSH_R) * 4);          // full strength in the middle, soft edge
-          const idx = j * MW + i;
-          dust[idx] = Math.max(0, dust[idx] - (dist * w * hardness[idx]) / (RUB_LEN * passes));
-        }
+      const ci = Math.floor(px / CELL), cj = Math.floor(py / CELL);   // the brush centre snaps to a 4 px cell
+      const amount = dist / (RUB_LEN * passes);
+      for (let k = 0; k < brush.length; k += 3) {
+        const i = ci + brush[k], j = cj + brush[k + 1];
+        if (i < 0 || j < 0 || i >= MW || j >= MH) continue;
+        const idx = j * MW + i;
+        dust[idx] = Math.max(0, dust[idx] - amount * brush[k + 2] * hardness[idx]);
       }
       dirty = true;
     }

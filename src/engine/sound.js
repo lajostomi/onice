@@ -7,6 +7,7 @@
 
 import { loadValue, saveValue } from './storage.js';
 import { queued } from './load-queue.js';
+import { mayExist } from './files.js';
 import { BARS, TEMPO } from '../data/theme-song.js';
 
 let ctx = null;
@@ -591,6 +592,7 @@ export const sound = {
     if (!c) return;
     await Promise.all(names.map(async (name) => {
       for (const ext of ['mp3', 'wav']) {
+        if (!mayExist(`./assets/sounds/${name}.${ext}`)) continue;
         try {
           // Read the whole answer inside the queue slot, so slots free up only when the request is done.
           const res = await queued(async () => {

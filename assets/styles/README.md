@@ -9,7 +9,8 @@ Play another with `?art=<folder>`, for example <http://localhost:8000/?dev&lab&a
 1. Copy `_template` and give the copy a short name (letters, numbers, `-`, `_`).
 2. Add the name to `index.json`, for example `["ink"]`, so the dev menu lists it.
 3. Add pictures with the same paths as in `assets/sprites/`, for example `ink/ui/worker_idle.png` or
-   `ink/coffee-pour/mug_front.svg`. PNGs are drawn at 2× the size in [ASSETS.md](../../ASSETS.md). Anything you
+   `ink/coffee-pour/mug_front.svg`. PNGs are drawn at 2× the size in [ASSETS.md](../../ASSETS.md), or at 1× for a
+   pixel style (it shrinks pictures to its chunky pixels anyway). Anything you
    leave out uses the original.
 4. Edit `theme.json` for the things drawn in code.
 

@@ -1,7 +1,10 @@
 // At most a few file requests at a time. Firing dozens at once overflows the tiny connection queue of
 // `python -m http.server`, and the browser then waits many seconds before retrying (START seemed to hang).
+// A real web host (GitHub Pages) handles many at once, and there a small limit only adds waiting.
 
-const MAX = 4;
+import { publishedMode } from './files.js';
+
+const MAX = publishedMode ? 16 : 4;
 let active = 0;
 const waiting = [];
 

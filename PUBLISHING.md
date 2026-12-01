@@ -16,7 +16,7 @@ A published GitHub Pages site is **public**, and with a free account the reposit
 
    ```
    node tools/make-sw.mjs
-   git add sw.js
+   git add sw.js src/data/asset-files.js
    git commit -m "Rebuild offline list"
    ```
 

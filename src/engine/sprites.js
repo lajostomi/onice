@@ -6,6 +6,7 @@
 
 import { SPRITE_SPECS } from '../data/sprite-specs.js';
 import { queued } from './load-queue.js';
+import { mayExist } from './files.js';
 import { theme } from './theme.js';
 
 const BASE = './assets/sprites/';
@@ -92,8 +93,10 @@ async function fetchSprite(name) {
   // An art style (?art=name) is searched first; whatever it doesn't have comes from the originals.
   for (const base of theme.folder ? [theme.folder, BASE] : [BASE]) {
     for (const ext of ['png', 'svg']) {
+      const url = `${base}${name}.${ext}`;
+      if (!mayExist(url)) continue;
       try {
-        canvas = rasterise(await queued(() => loadImage(`${base}${name}.${ext}`)), spec.w, spec.h, spec.anchor);
+        canvas = rasterise(await queued(() => loadImage(url)), spec.w, spec.h, spec.anchor);
         source = ext;
         break;
       } catch (_) { /* try the next format */ }

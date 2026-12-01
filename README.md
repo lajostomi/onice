@@ -38,7 +38,12 @@ After changing any game file, rebuild the offline list **before publishing**:
 node tools/make-sw.mjs
 ```
 
-The offline cache is off on `localhost` (add `?sw` to try it). On the published site, an updated version downloads in the
+It also writes `src/data/asset-files.js`, the list of art and sound files that exist: the published game asks only for
+those, instead of probing for ~500 optional files that aren't there. A new picture or sound that isn't in the list is
+ignored online until you run the tool.
+
+The offline cache is off on `localhost`, and there every optional file is still tried (add `?sw` to test both like
+the published site). On the published site, an updated version downloads in the
 background and appears the next time the game is opened.
 
 Step-by-step publishing instructions: [PUBLISHING.md](PUBLISHING.md).

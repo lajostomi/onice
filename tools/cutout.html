@@ -8,7 +8,9 @@
 <pre id="out"></pre>
 <script type="module">
 const INK = '#181040';      // the pixel style's outline colour
-const SCALE = 2;            // output pixels per logical sprite pixel (as in ASSETS.md)
+// Output pixels per logical sprite pixel. 1 is plenty: the pixel style shrinks every picture to its chunky
+// pixels (2.56 logical px each) anyway, and 2 made the download five times bigger for no visible gain.
+const SCALE = 1;
 const OUTLINE = 5;          // outline thickness in logical px (about two chunky pixels)
 
 // One entry per sprite to make. Boxes given as [x, y, width, height] are fractions of the photo (0 to 1).
@@ -121,8 +123,9 @@ function glasses(g, W, H) {
 async function badgeFace(g, W, H) {
   const worker = await load('../assets/styles/pixel/ui/worker_idle.png');
   const [x, y, w, h] = [0.197 * W, 0.236 * H, 0.178 * W, 0.378 * H];
-  const sw = 150, sh = sw * h / w;
-  g.drawImage(worker, 300 - sw / 2, 40, sw, sh, x, y, w, h);
+  const k = worker.naturalWidth / 600;               // the numbers below were measured on a 600 px wide photo
+  const sw = 150 * k, sh = sw * h / w;
+  g.drawImage(worker, worker.naturalWidth / 2 - sw / 2, 40 * k, sw, sh, x, y, w, h);
 }
 
 /** Make the backdrop see-through and take its colour cast off the edges. */

@@ -19,6 +19,8 @@ and nothing listed here is unused.
 **The default look is the `pixel` style** ([assets/styles/README.md](assets/styles/README.md)). Pictures in
 `assets/sprites/` are pixelated by it; a file of the same name in `assets/styles/pixel/` wins over them. So to change
 how a sprite looks in the game, put your picture in the style folder (same sub-folder and name).
+PNGs there only need the **listed size (1×)**: the style shrinks every picture to its chunky pixels anyway, so 2× only
+makes the download bigger. (The photos were halved to 1× on 2026-12-01: 10 MB down to 2 MB, same look.)
 Files there now: the drawn `ui/office_bg`, `coffee-pour/machine` and `last-pizza/slice`; the photos `ui/worker_*` (5);
 the font `Jersey10-Regular.ttf`; and these photos made by `tools/cutout.html` from `art-source/`:
 - people: `last-pizza/head_away`, `head_look`, `hand_sneaky`, `fake-busy/boss_thumbs`, `paper-shredder/door_boss`,
