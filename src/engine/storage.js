@@ -4,6 +4,17 @@
 const PREFIX = 'office-game:';
 const memory = {};
 
+// Opening the game with ?reset forgets everything saved (progress and settings), like a first visit.
+// The word is then taken out of the address, so a normal reload doesn't reset again.
+try {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('reset')) {
+    for (const key of Object.keys(window.localStorage)) if (key.startsWith(PREFIX)) window.localStorage.removeItem(key);
+    url.searchParams.delete('reset');
+    window.history.replaceState(null, '', url);
+  }
+} catch (_) { /* storage is blocked, so there is nothing saved to forget */ }
+
 export function loadValue(key, fallback) {
   try {
     const raw = window.localStorage.getItem(PREFIX + key);

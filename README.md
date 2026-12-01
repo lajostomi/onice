@@ -78,6 +78,9 @@ card to the badge reader (or tap the small **BADGE IN MANUALLY**), and you reach
 - **START THE WEEK** plays Monday to Friday in order (later **CONTINUE: <day>**, after Friday **START A NEW WEEK**).
 - **PICK A DAY** shows all five; finishing a day unlocks the next (saved in the browser).
 
+**Start over:** open <http://localhost:8000/?reset> to forget all progress and settings, like a first visit. The browser
+remembers camera and microphone permission separately (reset it with the icon beside the address).
+
 **Corner button** (top right, every screen): **SOUND** loud / quiet / off and **SHAKE** full / less (saved; less also stops
 the line wobble). During a day it is a pause button, and **QUIT TO TITLE** needs a second tap. **Esc** or **P** do the same.
 A day also pauses itself if the game goes into the background or the iPad is turned upright.
