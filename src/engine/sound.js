@@ -404,31 +404,38 @@ const LOOPS = {
     };
   },
 
-  // The title theme (the notes are in data/theme-song.js): a music-box melody over soft chords.
+  // The title theme (the notes are in data/theme-song.js): chiptune lead, hopping bass and a drum kit.
   // `ahead` is how far in advance notes are scheduled, in seconds.
   title_theme: (out, params) => {
     const step = 60 / TEMPO / 2, ahead = params.ahead ?? 0.4;
     const freq = (name) => note({ C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[name[0]] + (Number(name[1]) - 4) * 12);
     let count = 0, next = ctx.currentTime + 0.1;
+    const kick = (t) => tone(out, { type: 'sine', f: 170, f2: 42, t, dur: 0.13, vol: 0.42 });
+    const snare = (t, vol = 0.17) => {
+      noise(out, { t, dur: 0.11, vol, ftype: 'bandpass', f: 1900, q: 0.7 });
+      tone(out, { type: 'triangle', f: 230, f2: 150, t, dur: 0.08, vol: vol * 0.8 });
+    };
     function eighth(i, t) {
-      const bar = BARS[Math.floor(i / 8) % BARS.length], n = i % 8;
-      if (n === 0) {                                               // the chord swells in under the bar
-        bar.chord.forEach((c) => tone(out, { type: 'sine', f: freq(c), t, dur: step * 8.4, vol: 0.07, a: 0.25 }));
-        tone(out, { type: 'triangle', f: freq(bar.bass), t, dur: step * 3.6, vol: 0.22, a: 0.02 });
-      }
-      if (n === 4) tone(out, { type: 'triangle', f: freq(bar.bass) * 1.5, t, dur: step * 3, vol: 0.16, a: 0.02 });
-      if (n % 2 === 1) {                                           // gentle plucks between the beats
-        const c = bar.chord[[0, 1, 2, 1][(n - 1) / 2]];
-        tone(out, { type: 'triangle', f: freq(c) * 2, t, dur: step * 0.9, vol: 0.07, lp: 2400 });
-      }
-      if (n % 2 === 0 && Math.floor(i / 8) % BARS.length >= 8) noise(out, { t: t + step, dur: 0.05, vol: 0.025, ftype: 'highpass', f: 7000 });
+      const index = Math.floor(i / 8) % BARS.length, bar = BARS[index], n = i % 8;
+      const fill = index === BARS.length - 1;                      // the last bar rolls into the repeat
+      // Drums
+      if (n === 0 || n === 4 || (n === 3 && index % 2 === 1)) kick(t);
+      if (n === 2 || n === 6) snare(t);
+      if (fill && n >= 4) { snare(t, 0.09); snare(t + step / 2, 0.12); }
+      noise(out, { t, dur: 0.03, vol: n % 2 ? 0.07 : 0.035, ftype: 'highpass', f: 7500 });
+      if (index === 0 && n === 0) noise(out, { t, dur: 0.5, vol: 0.12, ftype: 'highpass', f: 4000 });   // crash
+      // Bass hops between the note and its octave
+      tone(out, { type: 'square', f: freq(bar.bass) * (n % 2 ? 2 : 1), t, dur: step * 0.8, vol: 0.14, lp: 750 });
+      // Chord stabs off the beat
+      if (n === 1 || n === 3 || n === 6) bar.chord.forEach((c) => tone(out, { type: 'sawtooth', f: freq(c), t, dur: step * 0.5, vol: 0.035, lp: 2600 }));
+      // Lead
       const m = bar.tune[n];
-      if (m !== '-') {
+      if (m !== '-' && m !== '.') {
         let hold = 1;
         while (bar.tune[n + hold] === '-') hold++;
-        const dur = step * hold + 0.25;
-        tone(out, { type: 'sine', f: freq(m), t, dur, vol: 0.24, a: 0.008 });
-        tone(out, { type: 'sine', f: freq(m) * 3, t, dur: dur * 0.35, vol: 0.03, a: 0.004 });     // the music-box glint
+        const dur = step * hold * 0.92;
+        tone(out, { type: 'square', f: freq(m), t, dur, vol: 0.12, a: 0.004, lp: 4200, vib: hold > 1 ? 9 : 0 });
+        tone(out, { type: 'triangle', f: freq(m) / 2, t, dur, vol: 0.09, a: 0.004 });
       }
     }
     function schedule() {
@@ -532,6 +539,7 @@ const LOOPS = {
 // Volume corrections, from measuring every sound: the success jingle sits on top, big noises are tamed and
 // tiny clicks are lifted. Only for the synth versions (real recordings in assets/sounds/ are played as they are).
 const MIX = {
+  title_theme: 1.15,
   success_jingle: 1.2, lunch_bell: 0.65, interstitial_beat: 0.51, wind_gust: 0.64, tape_pull: 0.58, burnout: 0.9,
   wipe_squeak: 0.77, mouse_wiggle: 0.8, dry_scratch: 0.79, pen_scratch: 0.8, paper_miss: 1.15,
   hang_up_click: 1.15, shred_crunch: 1.17, paper_free: 1.24, note_tear: 1.26, board_oops: 1.27, marker_oops: 1.35,
