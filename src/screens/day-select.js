@@ -10,7 +10,8 @@ import { drawBackdrop } from '../engine/theme.js';
 import { sound } from '../engine/sound.js';
 import { DAY_NAMES, isDayDone, isWeekDone } from '../engine/session.js';
 import { startDay } from './runner.js';
-import { goToTitle } from './title.js';
+import { nav } from '../engine/nav.js';
+import { createTitle } from './title.js';
 
 const THEMES = ['Warm-up', 'Precision', 'Drag and puzzle', 'Sneaky and social', 'Hardware chaos'];
 const COLOURS = ['#2E86FF', '#FF77C8', '#3DDC97', '#FF4B3E', '#7B5CFF'];
@@ -21,7 +22,9 @@ export function createDaySelect() {
   const particles = createParticles();
   const cards = DAY_NAMES.map((name, i) => ({ name, day: i + 1, x: cardX(i), squash: createSquash(), shakeT: 0 }));
   let t = 0, pressed = null, note = isWeekDone() ? 'The week is done. Replay any day.' : 'Pick any day.';
-  const buttons = createButtons([{ label: 'TITLE', x: W / 2, y: 690, run: goToTitle, quiet: true, size: 32, w: 200, h: 72 }]);
+  // BACK goes to the main menu (story mode / day picker) without clocking the player out.
+  const back = () => nav.go(createTitle());
+  const buttons = createButtons([{ label: 'BACK', x: W / 2, y: 690, run: back, quiet: true, size: 32, w: 200, h: 72 }]);
 
   const cardAt = (p) => cards.find((c) => Math.abs(p.x - c.x) <= CARD.w / 2 && Math.abs(p.y - CARD.y) <= CARD.h / 2);
 

@@ -81,7 +81,7 @@ All five days (25 games) are built.
 **Start:** the first screen has one **CLOCK IN** button; it asks for the camera and microphone at once. Hold your
 card to the badge reader (or tap the small **BADGE IN MANUALLY**), and you reach the main menu:
 - **STORY MODE** plays Monday to Friday in order; the line above it says which day comes next.
-- **DAY PICKER** has all five days open.
+- **DAY PICKER** has all five days open; its BACK button returns to this menu.
 
 **Next player:** any TITLE or QUIT TO TITLE button clocks the player out. The next player badges in again and story mode
 starts on Monday. Story progress is never saved, so reopening the app also starts on Monday.
