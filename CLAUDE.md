@@ -119,7 +119,7 @@ assets/
   for both permissions together. No separate microphone question.
 - **Badge reader:** the camera starts by itself; the player covers the front camera with their office magnet card.
   A small **Badge in manually** button is the secondary action.
-- **Main menu:** **Start the week** (days in order; "Continue: <day>" once under way) or **Pick a day**.
+- **Main menu:** **Story mode** (the week in order, with a line saying which day comes next) or **Day picker**.
 - **Corner button on every screen:** sound and shake settings; during a day it pauses, with quit to title.
 - Detection: request the front camera (`facingMode: 'user'`, low resolution).
   Every ~100 ms, draw the frame to a tiny offscreen canvas (e.g. 32×24) and compute mean luminance.

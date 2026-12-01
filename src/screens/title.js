@@ -1,6 +1,6 @@
 // The home screen, in two states:
 //   welcome  (not badged in yet)  one notice about the camera and microphone, one button → badge reader
-//   menu     (badged in)          play the week in order, or pick a day
+//   menu     (badged in)          STORY MODE (the week in order) or DAY PICKER
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
@@ -83,15 +83,14 @@ function createWelcome() {
 
 function createMenu() {
   const next = getUnlockedDay(), weekDone = isDayDone(5);
-  // The week is played in order. The button says exactly where it will start.
+  // Story mode plays the week in order. The line under it says where it will start.
   const day = weekDone ? 1 : next;
-  const week = weekDone ? 'START A NEW WEEK' : day === 1 ? 'START THE WEEK' : `CONTINUE: ${DAY_NAMES[day - 1].toUpperCase()}`;
-  const hint = weekDone ? 'Monday to Friday, all over again.'
-    : day === 1 ? 'Monday to Friday, in order.' : 'Carry on where you left off.';
+  const hint = weekDone ? 'Week complete. Start again on Monday.'
+    : day === 1 ? 'Monday to Friday, in order.' : `Continue on ${DAY_NAMES[day - 1]}.`;
   const play = () => { sound.play('ui_start'); startDay(day); };
   const buttons = createButtons([
-    { label: week, x: MAIN_X, y: 480, w: 520, h: 112, size: 46, run: play },
-    { label: 'PICK A DAY', x: MAIN_X, y: 640, w: 340, h: 80, size: 34, quiet: true, run: () => nav.go(createDaySelect()) },
+    { label: 'STORY MODE', x: MAIN_X, y: 480, w: 520, h: 112, size: 46, run: play },
+    { label: 'DAY PICKER', x: MAIN_X, y: 640, w: 340, h: 80, size: 34, quiet: true, run: () => nav.go(createDaySelect()) },
   ]);
   return homeScreen({
     buttons,

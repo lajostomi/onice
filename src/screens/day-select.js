@@ -86,7 +86,7 @@ export function createDaySelect() {
       g.fillStyle = this.background; g.fillRect(0, 0, W, H);
       drawBackdrop(g);
       shake.apply(g);
-      drawDisplayText(g, 'PICK A DAY', W / 2, 112, { size: 100, fill: '#FF77C8', rot: -0.04, scale: ease.outBack(Math.min(1, t / 0.4)), shadow: 8 });
+      drawDisplayText(g, 'DAY PICKER', W / 2, 112, { size: 100, fill: '#FF77C8', rot: -0.04, scale: ease.outBack(Math.min(1, t / 0.4)), shadow: 8 });
       cards.forEach((c, i) => drawCard(g, c, i));
       drawDisplayText(g, note, W / 2, 604, { size: 34 });
       buttons.draw(g);

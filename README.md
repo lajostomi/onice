@@ -75,8 +75,8 @@ All five days (25 games) are built.
 
 **Start:** the first screen explains the camera and microphone; **ALLOW AND CLOCK IN** asks for both at once. Hold your
 card to the badge reader (or tap the small **BADGE IN MANUALLY**), and you reach the main menu:
-- **START THE WEEK** plays Monday to Friday in order (later **CONTINUE: <day>**, after Friday **START A NEW WEEK**).
-- **PICK A DAY** shows all five; finishing a day unlocks the next (saved in the browser).
+- **STORY MODE** plays Monday to Friday in order; the line under it says which day comes next.
+- **DAY PICKER** shows all five; finishing a day unlocks the next (saved in the browser).
 
 **Start over:** open <http://localhost:8000/?reset> to forget all progress and settings, like a first visit. The browser
 remembers camera and microphone permission separately (reset it with the icon beside the address).
