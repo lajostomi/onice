@@ -7,9 +7,9 @@
 import { sound } from './sound.js';
 
 // Tuned 2026-12-01 for the iPad, whose microphone is very quiet with auto gain switched off: blowing hard
-// barely registered with the old values (0.16 / 0.015 / 1.5), so it is now about 3× more sensitive.
-const FULL = 0.05;          // loudness above the room noise that counts as blowing as hard as possible
-const MARGIN = 0.005;       // ignored: small noises just above the room noise
+// barely registered with the old values (0.16 / 0.015 / 1.5), and 3× was still too little, so it is now 10×.
+const FULL = 0.016;         // loudness above the room noise that counts as blowing as hard as possible
+const MARGIN = 0.0015;      // ignored: small noises just above the room noise
 const ROOM = 1.25;          // anything under 1.25 × the room noise is the room, not blowing
 
 let status = 'unasked';     // 'unasked' | 'on' | 'off'

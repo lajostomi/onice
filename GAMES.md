@@ -459,8 +459,8 @@ It still shows up earlier in the day as a normal game.
 - **As built:** 40 → 70 crumbs; sticky ones (pink dot) are the first 16 % above difficulty 0.6. Space clears all crumbs in 5 → 8 presses
   (never more than 3.2 per second of timer). Full-strength blowing needs 40 % of the timer. Rubbing clears a 105 px brush.
   The microphone is only open while this game is on screen, with a 500 Hz low-pass so the game's own sounds are mostly ignored.
-  **Changed after user testing (2026-12-01):** about 3× more sensitive (full blow at 0.05 above the room noise instead of 0.16),
-  because on the iPad even hard blowing barely registered.
+  **Changed after user testing (2026-12-01):** 10× more sensitive (full blow at 0.016 above the room noise instead of 0.16),
+  because on the iPad even hard blowing barely registered (3× was tried first and was still too little).
 
 ### Printer Jam — `printer-jam` ☑
 - Verb: **"UNJAM!"** · Gesture: drag · Base duration: 5 s · Timeout = fail · Background: brick `#C1292E`
