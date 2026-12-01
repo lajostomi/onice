@@ -28,7 +28,6 @@ export const SPRITE_SPECS = {
   'ui/timer_bar_frame':        { w: 900,  h: 40,  anchor: C },
   'ui/btn_menu':               { w: 68,   h: 68,   anchor: C },
   'ui/btn_pause':              { w: 68,   h: 68,   anchor: C },
-  'ui/lock':                   { w: 90,   h: 110,  anchor: C },
   'ui/day_banner':             { w: 600,  h: 140, anchor: C },
   'ui/pay_envelope':           { w: 440,  h: 320, anchor: C },
   'ui/pay_envelope_torn':      { w: 440,  h: 240, anchor: C },

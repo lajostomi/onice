@@ -117,11 +117,11 @@ Five different gestures, so Monday teaches the whole vocabulary: **rub, tap, dra
 - Sounds: `pour_loop` (pitch rises as the mug fills, like a real pour), `pour_stop`, `spill_splash`, `success_jingle`.
 - Success lines: "Barista-grade.", "Fuel acquired.", "That's the good stuff."
 - Desktop note: hold the mouse button anywhere on screen.
-- **As built:** the line sits at a random 62–78 % of the mug; releasing within ±10 % → ±6.5 % of it wins (the tolerance isn't drawn).
+- **As built:** the line sits at a random 62–78 % of the mug; releasing within ±5.5 % → ±4 % of it wins (the tolerance isn't drawn; tightened from ±10 → ±6.5 % after user testing, 2026-12-01).
   Filling the whole mug takes `lerp(2.4, 1.6, difficulty)` s, capped so the line is reached within ~65 % of the timer. Release window
-  ≈ 480 ms early, 210 ms late in the day. Wobble above difficulty 0.7. One attempt: releasing outside the tolerance fails; a touch
+  ≈ 260 ms early, 130 ms late in the day. Wobble above difficulty 0.7. One attempt: releasing outside the tolerance fails; a touch
   that pours under 4 % is ignored (accidental tap). Still holding when time runs out = fail. The line glows while the level is close
-  enough only below difficulty 0.5. PERFECT within the middle ~⅓ of the tolerance.
+  enough only below difficulty 0.5. PERFECT within the middle ~⅓ of the tolerance (at least ±1.4 %).
   **Changed after playtest:** one line instead of a dashed band; the machine lost its coloured buttons and face.
 
 ---
@@ -174,7 +174,7 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
 - Satisfying finish: the yellow ink glows left to right, the sentence lifts off the page, big and proud, and the cap clicks onto the pen.
 - Sounds: `marker_squeak` (looping, follows stroke speed), `marker_cap`, `marker_oops`, `success_jingle`.
 - Success lines: "Key takeaway: you.", "Very important. Very yellow.", "Nobody will miss that."
-- Desktop note: click-drag. **On touch, the pen tip sits 60 px above the finger** so the ink stays visible; with a mouse it is at the cursor.
+- Desktop note: click-drag. The ink goes exactly under the finger or cursor (changed 2026-12-01: a 60 px lift on touch looked misaligned in user testing).
 - Assets: `memo_page` 820 × 600 centre · `marker` 80 × 220 bottom-centre (tip) · `marker_cap` 60 × 80 centre · `margin_arrow` 80 × 60 centre.
   *(Sentences and ink are drawn by the game.)*
 - **As built:** allowed overshoot at either end 80 → 40 px; 50 px of ink outside the zone (in total) fails. Mid-line sentences
@@ -196,7 +196,7 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
   · `folder` 820 × 300 bottom-centre · `stamp_approved` 280 × 130 centre. *(The squiggle and ink are drawn by the game.)*
 - **As built:** 2 → 4 loops, reduced if the path would need more than 420 px per second of timer. Ink starts only at the green dot and
   you advance by passing near the next points, so shortcuts don't count. Win at 96 % of the path.
-  **Added:** on touch the nib sits 50 px above the finger (as in Highlighter).
+  **Added:** on touch the nib sits 50 px above the finger.
 
 ### Tape Dispenser — `tape-dispenser` ☑
 - Verb: **"TAPE!"** · Gesture: drag · Base duration: 4 s · Timeout = fail · Background: lime `#A6E22E`

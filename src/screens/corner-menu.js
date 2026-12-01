@@ -11,8 +11,7 @@ import { drawDisplayText, drawBodyText } from '../engine/text.js';
 import { settings } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
-import { nav } from '../engine/nav.js';
-import { createTitle } from './title.js';
+import { goToTitle } from './title.js';
 
 export const CORNER = { x: 948, y: 64, size: 68 };
 
@@ -46,7 +45,7 @@ export function createCornerMenu(current) {
         // Quitting in the middle of a day throws the day away, so that takes a second tap.
         if (screen.pausable && !sure) { sure = true; this.label = 'TAP AGAIN TO QUIT'; return; }
         close(false);
-        nav.go(createTitle());
+        goToTitle();
       } },
     ], { ui: true });
   };

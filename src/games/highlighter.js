@@ -5,7 +5,6 @@
 
 const PAGE = { x: 512, y: 372 };
 const TEXT_X = 232, TEXT_MAX = 600;
-const TOUCH_LIFT = 60;           // on touch the pen tip sits above the finger, so the ink stays visible
 const SLICE = 4;                 // px
 const NEED = 0.9;                // share of the sentence to cover
 const STRAY_LIMIT = 50;          // px of ink outside the sentence before it fails
@@ -69,7 +68,9 @@ export default {
     const squeak = sound.loop('marker_squeak');
 
     const coverage = () => covered.reduce((a, b) => a + b, 0) / covered.length;
-    const penPoint = (p) => ({ x: p.x, y: p.y - (p.type === 'touch' ? TOUCH_LIFT : 0) });
+    // The ink goes exactly where the finger is (changed 2026-12-01). It used to sit 60 px above the finger on
+    // touch, but in user testing that read as misaligned. The marker body hangs off to the side, not underneath.
+    const penPoint = (p) => ({ x: p.x, y: p.y });
 
     function stroke(a, b) {
       const dist = Math.hypot(b.x - a.x, b.y - a.y);

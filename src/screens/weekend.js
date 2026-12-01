@@ -6,13 +6,12 @@ import { drawDisplayText, drawBodyText } from '../engine/text.js';
 import { createParticles, ease, shake } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
-import { nav } from '../engine/nav.js';
-import { createTitle } from './title.js';
+import { goToTitle } from './title.js';
 
 export function createWeekend() {
   const particles = createParticles();
   let t = 0, confetti = 0;
-  const buttons = createButtons([{ label: 'TITLE', x: W / 2, y: 690, run: () => nav.go(createTitle()), size: 40 }]);
+  const buttons = createButtons([{ label: 'TITLE', x: W / 2, y: 690, run: goToTitle, size: 40 }]);
   return {
     background: '#FFC93C',
     enter() { sound.play('weekend'); },

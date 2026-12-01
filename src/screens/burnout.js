@@ -6,17 +6,16 @@ import { drawDisplayText, drawBodyText } from '../engine/text.js';
 import { createParticles, ease, shake, boil } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
-import { nav } from '../engine/nav.js';
 import { DAY_NAMES, clockLabel, GAMES_PER_DAY } from '../engine/session.js';
 import { startDay } from './runner.js';
-import { createTitle } from './title.js';
+import { goToTitle } from './title.js';
 
 export function createBurnout(s) {
   const particles = createParticles();
   let t = 0, smoke = 0;
   const buttons = createButtons([
     // Same order as the day complete screen: quiet Title on the left, the main action on the right.
-    { label: 'TITLE', x: 337, y: 612, run: () => nav.go(createTitle()), quiet: 'light', size: 32, w: 200, h: 72 },
+    { label: 'TITLE', x: 337, y: 612, run: goToTitle, quiet: 'light', size: 32, w: 200, h: 72 },
     { label: 'RETRY DAY', x: 627, y: 612, run: () => startDay(s.day) },
   ]);
 

@@ -1,6 +1,5 @@
 // The rules of a workday, in one place (CLAUDE.md §4). Pure data + small helpers; no drawing here.
 
-import { loadValue, saveValue } from './storage.js';
 import { createRng } from './rng.js';
 
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -66,13 +65,23 @@ export function createSession({ day, ids, seed, finaleId = null }) {
   };
 }
 
-export const getUnlockedDay = () => loadValue('unlockedDay', 1);
-export const isDayDone = (day) => day < getUnlockedDay() || (day === 5 && loadValue('weekDone', false));
-/** Call at 5 PM: remembers that the day was finished and opens the next one. */
+// Story progress lasts only for one player (decided 2026-12-01, after user testing). It isn't saved, and
+// going back to the title clocks the player out and starts the story over, so the next visitor
+// at the installation always starts on Monday.
+const story = { nextDay: 1, weekDone: false, done: new Set() };
+
+/** The day story mode continues on. */
+export const getStoryDay = () => story.nextDay;
+/** True if this player finished that day. */
+export const isDayDone = (day) => story.done.has(day);
+export const isWeekDone = () => story.weekDone;
+/** Call at 5 PM: remembers that the day was finished and moves the story on. */
 export function finishedDay(day) {
-  if (day >= 5) saveValue('weekDone', true);
-  unlockDay(day + 1);
+  story.done.add(day);
+  if (day >= 5) story.weekDone = true;
+  if (day + 1 > story.nextDay) story.nextDay = Math.min(5, day + 1);
 }
-export function unlockDay(day) {
-  if (day > getUnlockedDay()) saveValue('unlockedDay', Math.min(5, day));
+/** A new player: back to Monday. */
+export function resetStory() {
+  story.nextDay = 1; story.weekDone = false; story.done.clear();
 }

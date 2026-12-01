@@ -1,4 +1,4 @@
-// Shown at 17:00 after the 15th game. Unlocks the next day (the runner already saved that).
+// Shown at 17:00 after the 15th game. The runner has already moved the story on to the next day.
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
@@ -6,10 +6,9 @@ import { drawDisplayText, drawBodyText } from '../engine/text.js';
 import { createParticles, createSquash, ease, shake, boil } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
-import { nav } from '../engine/nav.js';
 import { DAY_NAMES, GAMES_PER_DAY, clockLabel } from '../engine/session.js';
 import { startDay } from './runner.js';
-import { createTitle } from './title.js';
+import { goToTitle } from './title.js';
 
 export function createDayComplete(s) {
   const particles = createParticles();
@@ -17,7 +16,7 @@ export function createDayComplete(s) {
   let t = 0, stamped = false, sparkleTimer = 0;
   const buttons = createButtons([
     // The main action sits on the right; going back to the title is a quiet second choice.
-    { label: 'TITLE', x: 190, y: 660, run: () => nav.go(createTitle()), quiet: true, size: 32, w: 200, h: 72 },
+    { label: 'TITLE', x: 190, y: 660, run: goToTitle, quiet: true, size: 32, w: 200, h: 72 },
     { label: 'NEXT DAY', x: 480, y: 660, run: () => startDay(s.day + 1) },
   ]);
 

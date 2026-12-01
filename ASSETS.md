@@ -48,7 +48,6 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top | 🤖 |
 | `btn_menu` | 68 × 68 | centre | Corner button: sound and shake settings, quit | 🤖 |
 | `btn_pause` | 68 × 68 | centre | The same button during a day: pause | 🤖 |
-| `lock` | 90 × 110 | centre | Padlock on days that are still locked | 🤖 |
 | `rotate_device` | 300 × 300 | centre | The tablet on the "Rotate your iPad" screen, upright (it turns). `index.html` shows the pixel-style PNG directly | 🤖 |
 | `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |
 | `worker_idle` | 240 × 320 | bottom-centre | Player character, neutral | 🤖 |
@@ -144,7 +143,7 @@ checkboxes centred 98 px from the left edge and text starting 152 px from it. Ke
 | `highlighter_green` | 56 × 200 | centre | | 🤖 |
 
 Drawing notes: draw all pens **upright with the tip at the bottom** (the game rotates them; in the case they lie flat, tip to the right;
-shadows are drawn by code). `desk_top` covers the whole screen, so keep its middle calm. `case_front` must be transparent except the
+shadows are drawn by code). `desk_top` covers the whole screen. Keep it plain: no post-its, paperclips or other objects (players tried to tap them). `case_front` must be transparent except the
 two end pockets and the bottom rim, so the pens show through. `case_closed` should have its zip line about 54 px from the top and a
 silhouette close to `case_back`'s; during the zip it is stretched to 1.3× height, then settles to its real size.
 

@@ -6,7 +6,7 @@ import { nav } from '../engine/nav.js';
 import { ALL_GAMES } from '../games/registry.js';
 import { startDay, startSingle, startStyleLab } from './runner.js';
 import { theme, DEFAULT_STYLE } from '../engine/theme.js';
-import { createTitle } from './title.js';
+import { goToTitle } from './title.js';
 import { createPayday } from './payday.js';
 import { createBadgeIn } from './badge-in.js';
 import { createDaySelect } from './day-select.js';
@@ -78,7 +78,7 @@ export function createDevMenu() {
       $('dv-mic-v').textContent = `${level.toFixed(2)} (${rms.toFixed(3)} / room ${floor.toFixed(3)})`;
     }, 100);
   };
-  $('dv-title').onclick = () => { nav.go(createTitle()); blur(); };
+  $('dv-title').onclick = () => { goToTitle(); blur(); };
   $('dv-payday').onclick = () => { nav.go(createPayday()); blur(); };
   $('dv-badge-screen').onclick = () => { nav.go(createBadgeIn()); blur(); };
   $('dv-days').onclick = () => { nav.go(createDaySelect()); blur(); };

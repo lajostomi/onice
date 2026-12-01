@@ -37,13 +37,14 @@ export default {
 
     // ---- Difficulty: less forgiving, faster pour, a wobbly flow late in the day ----
     // One line to aim for; releasing a little above or below it still counts.
-    const tolerance = lerp(0.1, 0.065, difficulty);       // share of the mug, either side of the line
+    // Tightened 2026-12-01 (was 0.1 → 0.065): in user testing releasing almost anywhere near the line counted.
+    const tolerance = lerp(0.055, 0.04, difficulty);      // share of the mug, either side of the line
     const center = rng.range(0.62, 0.78);
     const band = { lo: center - tolerance, hi: center + tolerance };   // the accepted levels (not drawn)
     // Seconds to fill the whole mug. Capped so the line is always reached within ~65 % of the timer.
     const fillTime = Math.min(lerp(2.4, 1.6, difficulty), (api.duration * 0.65) / center);
     const wobble = 0.22 * clamp((difficulty - 0.7) / 0.3, 0, 1);
-    const perfectRange = Math.max(0.022, tolerance * 0.3);
+    const perfectRange = Math.max(0.014, tolerance * 0.35);
 
     // ---- State ----
     let phase = 'play', endT = 0, t = 0, pourT = 0;

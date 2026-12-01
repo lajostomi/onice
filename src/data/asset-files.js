@@ -135,7 +135,6 @@ export const ASSET_FILES = [
   "./assets/sprites/ui/fx_puff.svg",
   "./assets/sprites/ui/fx_sparkle.svg",
   "./assets/sprites/ui/fx_star.svg",
-  "./assets/sprites/ui/lock.svg",
   "./assets/sprites/ui/lunch_sign.svg",
   "./assets/sprites/ui/office_bg.svg",
   "./assets/sprites/ui/pay_coin.svg",

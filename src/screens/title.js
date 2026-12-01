@@ -12,7 +12,7 @@ import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
 import { player } from '../engine/player.js';
 import { askForCameraAndMic } from '../engine/permissions.js';
-import { DAY_NAMES, getUnlockedDay, isDayDone } from '../engine/session.js';
+import { DAY_NAMES, getStoryDay, isWeekDone } from '../engine/session.js';
 import { createBadgeIn } from './badge-in.js';
 import { createDaySelect } from './day-select.js';
 import { startDay } from './runner.js';
@@ -21,6 +21,12 @@ const MAIN_X = 390;              // the buttons sit left of the worker
 
 export function createTitle() {
   return player.badgedIn ? createMenu() : createWelcome();
+}
+
+/** Every TITLE / QUIT TO TITLE button: the player clocks out, so the next one badges in and starts on Monday. */
+export function goToTitle() {
+  player.clockOut();
+  nav.go(createTitle());
 }
 
 /** What both states share: the logo, the worker and the buttons. */
@@ -76,7 +82,7 @@ function createWelcome() {
 }
 
 function createMenu() {
-  const next = getUnlockedDay(), weekDone = isDayDone(5);
+  const next = getStoryDay(), weekDone = isWeekDone();
   // Story mode plays the week in order. The line above it says where it will start. STORY MODE lines up with
   // the worker's torso, like CLOCK IN on the screen before, so the main button doesn't jump; the line goes above
   // it because below there's only room for DAY PICKER.

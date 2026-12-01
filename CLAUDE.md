@@ -32,7 +32,7 @@ in a small burst of satisfaction and an affirmative message.
 - **Paths:** relative paths only (`./assets/...`) so GitHub Pages subfolder hosting works.
 - **Run locally:** `python3 -m http.server 8000` in the project folder, then open `http://localhost:8000`.
   Keep this in `README.md`.
-- **Save data:** `localStorage` (unlocked days, best runs, settings). Always wrap it in try/catch and
+- **Save data:** `localStorage` (settings only; story progress is deliberately not saved, see §4). Always wrap it in try/catch and
   fall back to in-memory storage.
 
 ### Folder structure
@@ -88,7 +88,7 @@ assets/
 - **Speed rises through the day:** `speed = dayBaseSpeed + 0.6 * dayProgress` (dayProgress 0 → 1).
   9 AM is calm and leaves time to enjoy the satisfying finish. 4:59 PM is chaos. Every game must work at both ends.
 - **Lunch break** at the first game that crosses 12:30: a short interstitial that **refills 1 coffee** (max 3).
-- At 17:00: Day Complete screen, which unlocks the next day. Friday's 17:00 ends the week: **Payday** (tap the pay envelope
+- At 17:00: Day Complete screen, which moves the story on to the next day. Friday's 17:00 ends the week: **Payday** (tap the pay envelope
   until it bursts into money; no timer, no fail, the same pay whatever the performance), then the weekend ending screen.
 - *Future (not now):* a longer "boss" microgame at 16:59 each day.
 
@@ -119,7 +119,9 @@ assets/
   (changed 2026-12-01: it's an installation, the presenter accepts the browser prompt beforehand). No separate microphone question.
 - **Badge reader:** the camera starts by itself; the player covers the front camera with their office magnet card.
   A small **Badge in manually** button is the secondary action.
-- **Main menu:** **Story mode** (the week in order, with a line saying which day comes next) or **Day picker**.
+- **Main menu:** **Story mode** (the week in order, with a line saying which day comes next) or **Day picker** (all days open).
+- **One player at a time** (decided 2026-12-01, after user testing): going back to the title clocks the player out, so the
+  next one has to badge in again and story mode restarts on Monday. Story progress is kept in memory only, never saved.
 - **Corner button on every screen:** sound and shake settings; during a day it pauses, with quit to title.
 - Detection: request the front camera (`facingMode: 'user'`, low resolution).
   Every ~100 ms, draw the frame to a tiny offscreen canvas (e.g. 32×24) and compute mean luminance.
