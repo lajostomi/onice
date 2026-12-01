@@ -10,6 +10,7 @@ import { nav } from './engine/nav.js';
 import { dev } from './engine/dev.js';
 import { SPRITE_SPECS } from './data/sprite-specs.js';
 import { createTitle } from './screens/title.js';
+import { createCornerMenu } from './screens/corner-menu.js';
 import { createStyleSheet } from './screens/style-sheet.js';
 import { createDevMenu } from './screens/dev-menu.js';
 import { startStyleLab } from './screens/runner.js';
@@ -57,17 +58,22 @@ const loading = {
 };
 let screen = loading;
 function setScreen(next) {
+  menu.close(false);
   screen.destroy?.();
   screen = next;
   screen.enter?.();
 }
 nav.go = setScreen;
 
+// The corner button (sound, shake, pause, quit) sits above every screen except loading and the style sheet.
+const menu = createCornerMenu(() => screen);
+const hasMenu = () => screen !== loading && !dev.styleSheet;
+
 const input = createInput(canvas, {
   // iOS only starts audio inside a user gesture, so unlock on every press (it's a no-op once running).
-  onDown: (p) => { sound.unlock(); screen.onDown?.(p); },
-  onMove: (p) => screen.onMove?.(p),
-  onUp:   (p) => screen.onUp?.(p),
+  onDown: (p) => { sound.unlock(); if (!(hasMenu() && menu.down(p))) screen.onDown?.(p); },
+  onMove: (p) => { if (!menu.move()) screen.onMove?.(p); },
+  onUp:   (p) => { if (!menu.up(p)) screen.onUp?.(p); },
   onWheel: (dy) => screen.onWheel?.(dy),
 });
 
@@ -75,9 +81,14 @@ window.addEventListener('keydown', (e) => {
   if (['SELECT', 'TEXTAREA'].includes(e.target.tagName) || e.repeat || e.metaKey || e.ctrlKey) return;
   if (e.key === ' ') e.preventDefault();
   sound.unlock();
+  if (hasMenu() && menu.key(e.key)) return;
   screen.onKey?.(e.key);
 });
-window.addEventListener('keyup', (e) => screen.onKeyUp?.(e.key));
+window.addEventListener('keyup', (e) => { if (!menu.keyUp(e.key)) screen.onKeyUp?.(e.key); });
+// A day pauses itself when the game goes into the background or the iPad is turned upright.
+const autoPause = () => { if (screen.pausable) menu.open(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) autoPause(); });
+window.matchMedia('(orientation: portrait)').addEventListener('change', (e) => { if (e.matches) autoPause(); });
 // Some iOS versions only start audio when the finger LIFTS, so unlock then as well.
 window.addEventListener('pointerup', () => sound.unlock());
 // No long-press / right-click menu and no pinch zoom (Safari ignores the viewport setting for pinches).
@@ -90,10 +101,12 @@ let lastBackground = '';
 startLoop(
   (dt) => {
     dev.fps += (1 / Math.max(dt, 0.001) - dev.fps) * 0.05;
-    screen.update(dt * dev.timeScale);
+    if (menu.isOpen) menu.update(dt);        // everything underneath stands still
+    else screen.update(dt * dev.timeScale);
   },
   () => {
     screen.draw(g);
+    if (hasMenu()) menu.draw(g);
     drawFrame(g);
     if (dev.showTrail && input.trail.length > 1) {
       g.save(); g.strokeStyle = 'rgba(255,0,255,0.8)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();

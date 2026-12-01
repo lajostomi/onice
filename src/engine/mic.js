@@ -1,7 +1,7 @@
 // The microphone, used only to measure LOUDNESS (for blowing). Nothing is recorded, stored or sent.
 //
-// Permission is asked once, when the game starts (screens/mic-ask.js), so the browser's prompt never
-// appears in the middle of a timer. The stream is only open while a game is listening.
+// Permission is asked once, together with the camera, on the first screen (engine/permissions.js), so the
+// browser's prompt never appears in the middle of a timer. The stream is only open while a game is listening.
 // Needs HTTPS or localhost; everywhere else the games just use their touch / keyboard fallback.
 
 import { sound } from './sound.js';
@@ -11,7 +11,7 @@ const MARGIN = 0.015;       // ignored: small noises just above the room noise
 
 let status = 'unasked';     // 'unasked' | 'on' | 'off'
 
-const constraints = {
+export const micConstraints = {
   // The browser's clean-up filters treat blowing as noise and remove it, so they are switched off.
   audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
 };
@@ -20,15 +20,14 @@ const stopTracks = (stream) => stream.getTracks().forEach((t) => t.stop());
 
 export const mic = {
   get status() { return status; },
-  /** True if the start-of-game card still needs to be shown. */
-  shouldAsk() { return status === 'unasked' && supported(); },
+  grant() { status = 'on'; },
   decline() { status = 'off'; },
 
   /** Show the browser's permission prompt (call from a tap or key press). Resolves true if allowed. */
   async request() {
     if (!supported()) { status = 'off'; return false; }
     try {
-      stopTracks(await navigator.mediaDevices.getUserMedia(constraints));   // only the permission is wanted now
+      stopTracks(await navigator.mediaDevices.getUserMedia(micConstraints));   // only the permission is wanted now
       status = 'on';
     } catch (_) { status = 'off'; }
     return status === 'on';
@@ -64,7 +63,7 @@ export const mic = {
     };
     const context = status === 'on' ? sound.context() : null;
     if (context) {
-      navigator.mediaDevices.getUserMedia(constraints).then((s) => {
+      navigator.mediaDevices.getUserMedia(micConstraints).then((s) => {
         if (stopped) { stopTracks(s); return; }
         stream = s;
         source = context.createMediaStreamSource(s);

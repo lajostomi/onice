@@ -114,8 +114,14 @@ assets/
 4. Back to 1.
 
 ### Start: badge in with a magnet card
-- Title screen → **"Badge in to start"**: the player covers the iPad's front camera with their office magnet card.
-- Detection: after the player taps "Use badge reader", request the front camera (`facingMode: 'user'`, low resolution).
+(Flow decided 2026-12-01: as few taps as possible.)
+- **First screen:** the logo, one short notice saying why the camera and microphone are wanted, and one button that asks
+  for both permissions together. No separate microphone question.
+- **Badge reader:** the camera starts by itself; the player covers the front camera with their office magnet card.
+  A small **Badge in manually** button is the secondary action.
+- **Main menu:** **Start the week** (days in order; "Continue: <day>" once under way) or **Pick a day**.
+- **Corner button on every screen:** sound and shake settings; during a day it pauses, with quit to title.
+- Detection: request the front camera (`facingMode: 'user'`, low resolution).
   Every ~100 ms, draw the frame to a tiny offscreen canvas (e.g. 32×24) and compute mean luminance.
   Re-measure the room brightness continuously and react only to a SUDDEN change (changed 2026-11-28): accept the badge
   when luminance quickly drops to under ~55% of the recent room value (and by a clear amount) and stays there for

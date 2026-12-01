@@ -10,6 +10,7 @@ import { queued } from './load-queue.js';
 
 let ctx = null;
 let master = null;          // master volume (user setting)
+let gameBus = null;         // everything the game plays; silenced while paused (menu sounds go round it)
 let bus = null;             // gentle compressor so loud sounds never clip or sound harsh
 let noiseBuf = null;
 const overrides = new Map();   // name -> decoded AudioBuffer (if a file exists)
@@ -29,6 +30,8 @@ function ensureContext() {
   master = ctx.createGain();
   master.gain.value = state.muted ? 0 : state.volume;
   master.connect(bus).connect(ctx.destination);
+  gameBus = ctx.createGain();
+  gameBus.connect(master);
   // One second of white noise, reused by every noise-based recipe.
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
@@ -554,7 +557,10 @@ export const sound = {
     }));
   },
 
-  /** Play a one-shot sound by name. opts: pitch (multiplier), vol (multiplier). */
+  /** Silence the game's sounds (the pause menu). Sounds played with { ui: true } are still heard. */
+  setPaused(paused) { if (gameBus) gameBus.gain.value = paused ? 0 : 1; },
+
+  /** Play a one-shot sound by name. opts: pitch (multiplier), vol (multiplier), ui (heard while paused). */
   play(name, opts = {}) {
     const c = ensureContext();
     if (!c || state.muted) return;
@@ -562,7 +568,7 @@ export const sound = {
     const o = { pitch: 1, vol: 1, ...opts };
     const out = c.createGain();
     out.gain.value = o.vol;
-    out.connect(master);
+    out.connect(o.ui ? master : gameBus);
     if (overrides.has(name)) {
       const src = c.createBufferSource();
       src.buffer = overrides.get(name);
@@ -584,7 +590,7 @@ export const sound = {
     if (c.state !== 'running') c.resume();
     const out = c.createGain();
     out.gain.value = MIX[name] ?? 1;
-    out.connect(master);
+    out.connect(gameBus);
     const handle = LOOPS[name](out, params);
     return {
       set: (p) => handle.set(p),

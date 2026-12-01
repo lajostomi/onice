@@ -18,7 +18,8 @@ function drawQuiet(g, b, scale) {
   g.restore();
 }
 
-export function createButtons(list) {
+// `ui: true` makes their click audible even while the game is paused.
+export function createButtons(list, { ui = false } = {}) {
   const items = list.map((b) => ({ w: 320, h: 100, pressed: false, pop: 0, t: Math.random() * 6, ...b }));
   const inside = (b, p) => Math.abs(p.x - b.x) <= b.w / 2 && Math.abs(p.y - b.y) <= b.h / 2;
   return {
@@ -31,7 +32,7 @@ export function createButtons(list) {
     },
     up(p) {
       for (const b of items) {
-        if (b.pressed && !b.hidden && inside(b, p)) { b.pop = 1; sound.play('ui_tap'); b.run?.(); }
+        if (b.pressed && !b.hidden && inside(b, p)) { b.pop = 1; sound.play('ui_tap', { ui }); b.run?.(); }
         b.pressed = false;
       }
     },

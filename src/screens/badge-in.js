@@ -1,6 +1,6 @@
-// Badge in: hold your magnet card over the front camera, or press the button.
-// The camera picture is never shown; a card reader illustration reacts to how dark it gets. Where to hold the
-// card is not drawn on screen: a printed badge reader mounted on the iPad shows that.
+// Badge in: hold your magnet card over the front camera. The camera starts by itself; a small button badges
+// in by hand. The camera picture is never shown; a card reader illustration reacts to how dark it gets.
+// Where to hold the card is not drawn on screen: a printed badge reader mounted on the iPad shows that.
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
@@ -8,12 +8,13 @@ import { drawDisplayText, drawBodyText } from '../engine/text.js';
 import { createParticles, createSquash, ease, clamp, lerp, shake } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { drawBackdrop } from '../engine/theme.js';
-import { watchCamera, cameraSupported } from '../engine/camera.js';
+import { watchCamera } from '../engine/camera.js';
 import { sound } from '../engine/sound.js';
 import { nav } from '../engine/nav.js';
-import { createDaySelect } from './day-select.js';
+import { player } from '../engine/player.js';
+import { createTitle } from './title.js';
 
-const READER = { x: 512, y: 375, scale: 1.3 };
+const READER = { x: 512, y: 380, scale: 1.4 };
 const LIGHT_Y = READER.y - 70 * READER.scale;    // the lights sit in the reader's dark window
 const LEAVE_AFTER = 1.1;                          // s of "Access granted" before moving on
 const FALLBACK_AFTER = 1.8;                       // s of reading why the camera failed
@@ -23,27 +24,14 @@ const HINT_AFTER = 10;                            // s of watching before sugges
 export function createBadgeIn() {
   const particles = createParticles();
   const squash = createSquash();
-  let t = 0, state = 'idle';       // idle → camera → granted   (or failed → granted)
+  let t = 0, state = 'camera';     // camera → granted   (or failed → granted)
   let since = 0, camera = null, reading = null, near = 0;
 
   const buttons = createButtons([
-    { label: 'USE BADGE READER', x: 345, y: 668, w: 450, h: 92, size: 40, run: useReader },
-    { label: 'BADGE IN MANUALLY', x: 775, y: 668, w: 330, h: 80, size: 28, quiet: true, run: manual },
+    { label: 'BADGE IN MANUALLY', x: W / 2, y: 680, w: 320, h: 68, size: 28, quiet: true, run: manual },
   ]);
-  const [readerButton, manualButton] = buttons.items;
-  if (!cameraSupported()) { readerButton.hidden = true; manualButton.x = W / 2; }
 
   function go(next) { state = next; since = 0; }
-
-  function useReader() {
-    if (state !== 'idle') return;
-    go('camera');
-    readerButton.hidden = true; manualButton.x = W / 2;
-    camera = watchCamera({
-      onCovered: grant,
-      onError: () => { go('failed'); sound.play('badge_beep_error'); },
-    });
-  }
 
   function manual() { if (state !== 'granted') grant(); }
 
@@ -51,7 +39,8 @@ export function createBadgeIn() {
     camera?.stop();
     go('granted');
     near = 1;
-    manualButton.hidden = true; readerButton.hidden = true;
+    buttons.items[0].hidden = true;
+    player.badgeIn();
     sound.play('badge_beep_ok'); shake.add(8); squash.hit(0.8);
     particles.burst(READER.x, LIGHT_Y, { kind: 'star', count: 16, speed: 520, life: 0.7 });
   }
@@ -60,19 +49,26 @@ export function createBadgeIn() {
   function message() {
     if (state === 'granted') return 'Welcome back.';
     if (state === 'failed') return 'No camera. Badging you in by hand…';
-    if (state === 'idle') return cameraSupported() ? 'Your office magnet card works here.' : 'The camera needs a secure page. Use the button.';
     if (!reading || reading.phase === 'asking') return 'Waiting for the camera…';
-    if (reading.phase === 'warming') return 'Hold on… keep the camera clear.';
     if (reading.phase === 'too-dim') return 'Too dark to read the card. Use the button.';
     if (reading.held > 0) return 'Reading…';
-    return since > HINT_AFTER ? 'Not reading? The button below always works.' : 'Hold your card to the reader.';
+    return since > HINT_AFTER ? 'Not reading? Badge in manually below.' : 'Hold your card to the reader.';
   }
 
   return {
     background: '#5CCBFF',
+    enter() {
+      camera = watchCamera({
+        onCovered: grant,
+        onError: () => { go('failed'); sound.play('badge_beep_error'); },
+      });
+    },
     onDown(p) { buttons.down(p); },
     onUp(p) { buttons.up(p); },
     onKey(key) { if (key === ' ' || key === 'Enter') manual(); },
+    // The corner menu pauses the reader too: no badging in behind it.
+    onPause() { if (state === 'camera') { camera.stop(); } },
+    onResume() { if (state === 'camera') this.enter(); },
     destroy() { camera?.stop(); particles.clear(); },
 
     update(dt) {
@@ -86,7 +82,7 @@ export function createBadgeIn() {
       }
       if (state !== 'granted') near += (target - near) * Math.min(1, dt * 12);
       if (state === 'failed' && since >= FALLBACK_AFTER) grant();
-      if (state === 'granted' && since >= LEAVE_AFTER) nav.go(createDaySelect());
+      if (state === 'granted' && since >= LEAVE_AFTER) nav.go(createTitle());      // on to the main menu
     },
 
     draw(g) {
@@ -104,18 +100,17 @@ export function createBadgeIn() {
 
       // Your card: waits beside the reader, slides in as the lens darkens.
       const k = ease.outCubic(near);
-      const cardX = lerp(800, 668, k), cardY = lerp(405, 375, k) + (done ? 0 : Math.sin(t * 2.4) * 10 * (1 - k));
-      drawSprite(g, 'ui/badge_card', cardX, cardY, { scale: 1.05, rot: lerp(0.18, -0.06, k) });
+      const cardX = lerp(810, 678, k), cardY = lerp(410, 380, k) + (done ? 0 : Math.sin(t * 2.4) * 10 * (1 - k));
+      drawSprite(g, 'ui/badge_card', cardX, cardY, { scale: 1.1, rot: lerp(0.18, -0.06, k) });
 
-      drawDisplayText(g, message(), W / 2, 592, { size: 32 });
+      drawDisplayText(g, message(), W / 2, 598, { size: 40 });
       buttons.draw(g);
       particles.draw(g);
-      if (!done) drawBodyText(g, 'Only brightness is measured. Nothing is shown, saved or sent.', W / 2, 738, { align: 'center', size: 20, weight: 500 });
 
       // Hidden tuning aid: add ?calibrate to the address to see what the camera measures.
       if (CALIBRATE && reading) {
         drawBodyText(g, `${reading.phase} · light ${reading.light.toFixed(0)} · room ${reading.baseline.toFixed(0)} · covered below ${reading.threshold.toFixed(0)}`,
-          W / 2, 190, { align: 'center', size: 24 });
+          W / 2, 180, { align: 'center', size: 24 });
       }
       shake.restore(g);
     },

@@ -44,6 +44,8 @@ Status key: 🤖 Claude's placeholder · ✏️ hand-drawn by you
 | `badge_reader_light_red` | 40 × 40 | centre | Light: waiting | 🤖 |
 | `badge_reader_light_green` | 40 × 40 | centre | Light: access granted | 🤖 |
 | `badge_card` | 220 × 140 | centre | The magnet card, lanyard hole at top | 🤖 |
+| `btn_menu` | 68 × 68 | centre | Corner button: sound and shake settings, quit | 🤖 |
+| `btn_pause` | 68 × 68 | centre | The same button during a day: pause | 🤖 |
 | `lock` | 90 × 110 | centre | Padlock on days that are still locked | 🤖 |
 | `rotate_device` | 300 × 300 | centre | The tablet on the "Rotate your iPad" screen, upright (it turns). `index.html` shows the pixel-style PNG directly | 🤖 |
 | `office_bg` | 1024 × 768 | top-left | Interstitial desk/office scene | 🤖 |

@@ -73,15 +73,18 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 All five days (25 games) are built.
 
-**Start:** **BADGE IN** on the title → (first time) the microphone question → the badge reader → **day select**.
-Finishing a day unlocks the next (saved in the browser). **NEXT DAY** on the day-complete screen continues directly.
+**Start:** the first screen explains the camera and microphone; **ALLOW AND CLOCK IN** asks for both at once. Hold your
+card to the badge reader (or tap the small **BADGE IN MANUALLY**), and you reach the main menu:
+- **START THE WEEK** plays Monday to Friday in order (later **CONTINUE: <day>**, after Friday **START A NEW WEEK**).
+- **PICK A DAY** shows all five; finishing a day unlocks the next (saved in the browser).
 
-**Settings** (bottom of the title screen, saved): **SOUND** loud / quiet / off, **SHAKE** full / less (also stops the line
-wobble).
+**Corner button** (top right, every screen): **SOUND** loud / quiet / off and **SHAKE** full / less (saved; less also stops
+the line wobble). During a day it is a pause button, and **QUIT TO TITLE** needs a second tap. **Esc** or **P** do the same.
+A day also pauses itself if the game goes into the background or the iPad is turned upright.
 
 ### Badge reader (camera)
-- **USE BADGE READER** asks for the front camera. Cover the lens with a card for about half a second.
-- **BADGE IN MANUALLY** (or Space / Enter) always works, and is used automatically if the camera is refused or missing.
+- It starts by itself. Cover the lens with a card and it accepts the sudden darkening (about a third of a second).
+- If the camera is refused or missing, you are badged in by hand automatically.
 - Only the average brightness of a 32 × 24 copy is measured; nothing is shown, saved or sent.
 - The camera needs `localhost` or HTTPS. On the iPad over Wi-Fi (`http://192.168…`) only the manual button works.
 - Test it on this computer: <http://localhost:8000/?dev>, open **Badge reader** in the DEV panel. Tuning values are at
@@ -100,9 +103,9 @@ Friday's 15th game is always Turn the Clock.
 
 ## Microphone (Friday: Dust the Keyboard)
 
-- The first press of **START** shows a card: **Allow** or **No thanks** (Enter / Esc). Only loudness is measured; nothing is recorded or sent.
+- It is asked for on the first screen, together with the camera. Only loudness is measured; nothing is recorded or sent.
 - Rubbing the keys or mashing **Space** always works too.
-- It needs `localhost` or HTTPS, so on the iPad over Wi-Fi the card is skipped until the game is published (step 12).
+- It needs `localhost` or HTTPS, so on the iPad over Wi-Fi it is unavailable until the game is published.
 - In `?dev`, **Test mic** grants permission and shows the live level (and the room noise) for tuning.
   Starting a day from the DEV panel does not ask by itself.
 
