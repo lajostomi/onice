@@ -6,7 +6,6 @@
 const PAPER = { x: 470, y: 400, left: 110, right: 830, top: 160, bottom: 645 };
 const METER = { x: 918, y: 200, w: 52, h: 420 };
 const PX_PER_S = 600;           // a relaxed drawing pace: the target never asks for more than the timer allows
-const LIFT = 60;                // on touch the nib sits above the finger
 const HINT = { x: 470, y: 510 };         // on the empty part of the paper: draw here
 const DRY = 0.35;               // share of the drawing that leaves no mark at all
 const BLUE = '#1E5ADC';
@@ -76,6 +75,7 @@ export default {
     const bow = fx.createSquash();
     const scratch = sound.loop('dry_scratch');
 
+    // The ink goes exactly where the finger is (changed 2026-12-01: a lift above the finger looked misaligned in user testing).
     const onPaper = (q) => ({ x: clamp(q.x, PAPER.left, PAPER.right), y: clamp(q.y, PAPER.top, PAPER.bottom) });
 
     function stroke(from, to) {
@@ -95,7 +95,7 @@ export default {
     }
 
     function move(p) {
-      const next = onPaper({ x: p.x, y: p.y - (p.type === 'touch' ? LIFT : 0) });
+      const next = onPaper(p);
       const dist = Math.hypot(next.x - pen.x, next.y - pen.y);
       const seconds = clamp((p.time - last) / 1000, 0.004, 0.1);
       last = p.time;
@@ -172,7 +172,7 @@ export default {
 
       pointerDown(p) {
         if (phase !== 'play') return;
-        pen = onPaper({ x: p.x, y: p.y - (p.type === 'touch' ? LIFT : 0) }); last = p.time; speed = 0;
+        pen = onPaper(p); last = p.time; speed = 0;
       },
       pointerMove(p) { if (last !== null && phase === 'play' && api.timeLeft() > 0) move(p); },
       pointerUp() { last = null; },

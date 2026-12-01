@@ -196,7 +196,7 @@ must also be winnable on the shortest timer (`baseDuration / speed`, never under
   · `folder` 820 × 300 bottom-centre · `stamp_approved` 280 × 130 centre. *(The squiggle and ink are drawn by the game.)*
 - **As built:** 2 → 4 loops, reduced if the path would need more than 420 px per second of timer. Ink starts only at the green dot and
   you advance by passing near the next points, so shortcuts don't count. Win at 96 % of the path.
-  **Added:** on touch the nib sits 50 px above the finger.
+  The ink goes exactly under the finger (a 50 px lift on touch was removed after user testing, 2026-12-01).
 
 ### Tape Dispenser — `tape-dispenser` ☑
 - Verb: **"TAPE!"** · Gesture: drag · Base duration: 4 s · Timeout = fail · Background: lime `#A6E22E`
@@ -434,10 +434,10 @@ It still shows up earlier in the day as a normal game.
 - Satisfying finish: the pen finishes the word by itself, WEEKEND, underlines it proudly and does a little bow.
 - Sounds: `dry_scratch` (looping), `ink_return`, `signature_flourish`, `success_jingle`.
 - Success lines: "It lives!", "Never give up on a pen.", "Ink-redible."
-- Desktop note: click-drag to draw. On touch the nib sits 60 px above the finger.
+- Desktop note: click-drag to draw. The ink goes exactly under the finger (a 60 px lift on touch was removed after user testing, 2026-12-01).
 - Assets: `scrap_paper` 760 × 540 centre · `ballpoint` 60 × 240 bottom-centre (tip). *(The word and ink are drawn by the game.)*
 - **As built:** ink needed = `lerp(1200, 2200)` px, capped at 600 px per second of timer; the meter never drains. "DRAW ANYTHING!" shows until
-  the first movement. On touch the nib sits 60 px above the finger.
+  the first movement.
   The first 35 % of the drawing leaves no mark at all (only the meter rises); after that blue blips grow into a solid line.
   **Changed after playtest:** the first version needed fast scribbling (with a speed threshold and a leaking meter), which was hard to understand.
 

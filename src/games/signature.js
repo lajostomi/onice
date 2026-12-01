@@ -6,7 +6,6 @@
 
 const PAPER = { x: 512, y: 370 };
 const BOX = { x: 512, y: 458, w: 590, h: 220 };
-const TOUCH_LIFT = 50;           // on touch the nib sits above the finger
 const SAMPLES = 220;
 const LOOK_AHEAD = 14;           // points
 const WIN_AT = 0.96;             // share of the squiggle that counts as "reached the flag"
@@ -64,7 +63,8 @@ export default {
     const particles = fx.createParticles();
     const scratch = sound.loop('pen_scratch');
 
-    const penPoint = (p) => ({ x: p.x, y: p.y - (p.type === 'touch' ? TOUCH_LIFT : 0) });
+    // The ink goes exactly where the finger is (changed 2026-12-01: a lift above the finger looked misaligned in user testing).
+    const penPoint = (p) => ({ x: p.x, y: p.y });
     const inside = (q) => q.x >= box.l && q.x <= box.r && q.y >= box.t && q.y <= box.b;
     const near = (q, i) => Math.hypot(q.x - pts[i].x, q.y - pts[i].y) <= tolerance;
 
