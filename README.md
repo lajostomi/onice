@@ -78,7 +78,7 @@ Open <http://localhost:8000/?dev>. A small **DEV** tab appears top-left (click t
 
 All five days (25 games) are built.
 
-**Start:** the first screen explains the camera and microphone; **ALLOW AND CLOCK IN** asks for both at once. Hold your
+**Start:** the first screen has one **CLOCK IN** button; it asks for the camera and microphone at once. Hold your
 card to the badge reader (or tap the small **BADGE IN MANUALLY**), and you reach the main menu:
 - **STORY MODE** plays Monday to Friday in order; the line under it says which day comes next.
 - **DAY PICKER** shows all five; finishing a day unlocks the next (saved in the browser).

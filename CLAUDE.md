@@ -115,8 +115,8 @@ assets/
 
 ### Start: badge in with a magnet card
 (Flow decided 2026-12-01: as few taps as possible.)
-- **First screen:** the logo, one short notice saying why the camera and microphone are wanted, and one button that asks
-  for both permissions together. No separate microphone question.
+- **First screen:** the logo and one **CLOCK IN** button that asks for camera and microphone together. No notice
+  (changed 2026-12-01: it's an installation, the presenter accepts the browser prompt beforehand). No separate microphone question.
 - **Badge reader:** the camera starts by itself; the player covers the front camera with their office magnet card.
   A small **Badge in manually** button is the secondary action.
 - **Main menu:** **Story mode** (the week in order, with a line saying which day comes next) or **Day picker**.

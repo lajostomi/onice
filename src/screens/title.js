@@ -1,17 +1,17 @@
 // The home screen, in two states:
-//   welcome  (not badged in yet)  one notice about the camera and microphone, one button → badge reader
+//   welcome  (not badged in yet)  one CLOCK IN button → badge reader (it also asks for camera + mic)
 //   menu     (badged in)          STORY MODE (the week in order) or DAY PICKER
 
 import { LOGICAL_W as W, LOGICAL_H as H } from '../engine/input.js';
 import { drawSprite } from '../engine/sprites.js';
-import { drawDisplayText, drawBodyText } from '../engine/text.js';
+import { drawDisplayText } from '../engine/text.js';
 import { createSquash, boil } from '../engine/fx.js';
 import { createButtons } from '../engine/ui.js';
 import { sound } from '../engine/sound.js';
 import { dev } from '../engine/dev.js';
 import { nav } from '../engine/nav.js';
 import { player } from '../engine/player.js';
-import { askForCameraAndMic, devicesSupported } from '../engine/permissions.js';
+import { askForCameraAndMic } from '../engine/permissions.js';
 import { DAY_NAMES, getUnlockedDay, isDayDone } from '../engine/session.js';
 import { createBadgeIn } from './badge-in.js';
 import { createDaySelect } from './day-select.js';
@@ -63,22 +63,15 @@ function createWelcome() {
     await askForCameraAndMic();
     toBadge();
   }
-  const label = devicesSupported() ? 'ALLOW AND CLOCK IN' : 'CLOCK IN';
-  const buttons = createButtons([{ label, x: MAIN_X, y: 640, w: 480, h: 100, size: 42, run: clockIn }]);
+  // No notice (decided 2026-12-01): it's an installation, so the browser's own consent prompt is enough.
+  // The button sits where STORY MODE sits on the next screen.
+  const buttons = createButtons([{ label: 'CLOCK IN', x: MAIN_X, y: 480, w: 520, h: 112, size: 46, run: clockIn }]);
   const button = buttons.items[0];
-  const notice = devicesSupported()
-    ? ['Your camera reads your badge card.', 'Your microphone lets you blow crumbs', 'off a keyboard on Friday.']
-    : ['The camera and microphone need a', 'secure (https) address. You can', 'badge in by hand instead.'];
 
   return homeScreen({
     buttons,
     onKey(key) { if (key === ' ' || key === 'Enter') clockIn(); },
-    drawExtra(g) {
-      g.fillStyle = '#FFFDF6'; g.strokeStyle = '#1A1A1A'; g.lineWidth = 6;
-      g.beginPath(); g.roundRect(MAIN_X - 290, 374, 580, 190, 24); g.fill(); g.stroke();
-      notice.forEach((line, i) => drawBodyText(g, line, MAIN_X, 420 + i * 34, { align: 'center', size: 28 }));
-      drawBodyText(g, 'Nothing is recorded, saved or sent.', MAIN_X, 538, { align: 'center', size: 22, weight: 500 });
-    },
+    drawExtra() {},
   });
 }
 
