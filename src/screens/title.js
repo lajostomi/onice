@@ -64,8 +64,8 @@ function createWelcome() {
     toBadge();
   }
   // No notice (decided 2026-12-01): it's an installation, so the browser's own consent prompt is enough.
-  // The button sits where STORY MODE sits on the next screen.
-  const buttons = createButtons([{ label: 'CLOCK IN', x: MAIN_X, y: 480, w: 520, h: 112, size: 46, run: clockIn }]);
+  // The button lines up with the worker's torso (the vest), not with the menu's buttons.
+  const buttons = createButtons([{ label: 'CLOCK IN', x: MAIN_X, y: 565, w: 520, h: 112, size: 46, run: clockIn }]);
   const button = buttons.items[0];
 
   return homeScreen({
